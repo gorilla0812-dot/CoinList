@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>現行流通硬幣檢視系統</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="data/coins.js" defer></script>
+    <script src="data/coin-images.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Circulating Coin Viewer</p>
+        <h1 data-i18n="appTitle">現行流通硬幣檢視系統</h1>
+      </div>
+      <div class="top-actions">
+        <div class="language-toggle" aria-label="Language">
+          <button class="lang-button active" data-lang="zh" type="button">中文</button>
+          <button class="lang-button" data-lang="en" type="button">EN</button>
+        </div>
+        <button class="ghost-button" id="exportCsv" type="button" title="匯出目前篩選結果" data-i18n-title="exportTitle">CSV</button>
+        <button class="ghost-button" id="resetFilters" type="button" title="清除所有篩選" data-i18n="reset" data-i18n-title="resetTitle">重設</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <section class="panel">
+          <div class="metric-grid" id="metrics"></div>
+        </section>
+
+        <section class="panel controls">
+          <label>
+            <span data-i18n="search">搜尋</span>
+            <input id="searchBox" type="search" placeholder="國家、面值、圖樣、材質" data-i18n-placeholder="searchPlaceholder">
+          </label>
+          <label>
+            <span data-i18n="region">地區</span>
+            <select id="regionFilter"></select>
+          </label>
+          <label>
+            <span data-i18n="source">來源</span>
+            <select id="sourceFilter">
+              <option value="all">全部</option>
+              <option value="official">官方來源</option>
+              <option value="secondary">次級來源</option>
+            </select>
+          </label>
+          <label>
+            <span data-i18n="sort">排序</span>
+            <select id="sortBy">
+              <option value="country">國家/地區</option>
+              <option value="value">面值</option>
+              <option value="date">年代區間</option>
+            </select>
+          </label>
+        </section>
+
+        <section class="panel country-panel">
+          <div class="panel-heading">
+            <h2 data-i18n="countries">國家/地區</h2>
+            <span id="countryCount"></span>
+          </div>
+          <div class="country-list" id="countryList"></div>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <div class="workspace-head">
+          <div>
+            <h2 id="resultTitle" data-i18n="allCoins">全部硬幣</h2>
+            <p id="resultSubtitle"></p>
+          </div>
+          <div class="view-toggle" role="tablist" aria-label="檢視模式">
+            <button class="toggle-button active" data-view="cards" type="button" data-i18n="cards">卡片</button>
+            <button class="toggle-button" data-view="table" type="button" data-i18n="table">表格</button>
+            <button class="toggle-button" data-view="sources" type="button" data-i18n="sources">來源</button>
+          </div>
+        </div>
+
+        <div class="notice">
+          <strong data-i18n="noticeTitle">資料口徑</strong>
+          <span data-i18n="noticeText">年代區間指該圖樣或版本在硬幣上可見的鑄造年份；舊版法償硬幣仍可能同時流通。</span>
+        </div>
+
+        <div id="cardsView" class="coin-grid"></div>
+        <div id="tableView" class="table-wrap hidden"></div>
+        <div id="sourcesView" class="sources-wrap hidden"></div>
+      </section>
+
+      <aside class="detail-panel" id="detailPanel">
+        <div class="detail-empty" data-i18n="selectCoin">選取一枚硬幣查看圖樣、年代與來源。</div>
+      </aside>
+    </main>
+  </body>
+</html>
