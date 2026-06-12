@@ -559,7 +559,7 @@ function smallImage(image, label) {
   if (!image?.url) return "";
   return `
     <div class="coin-photo">
-      <img src="${escapeAttr(image.url)}" alt="${escapeAttr(localImageAlt(image))}" loading="lazy" referrerpolicy="no-referrer">
+      ${imageMarkup(image, "coin-image-small")}
       <small>${escapeHtml(label)}</small>
     </div>
   `;
@@ -705,11 +705,36 @@ function detailImageCard(label, image) {
   }
   return `
     <div class="detail-image-card">
-      <img src="${escapeAttr(image.url)}" alt="${escapeAttr(localImageAlt(image))}" loading="lazy" referrerpolicy="no-referrer">
+      ${imageMarkup(image, "coin-image-large")}
       <strong>${escapeHtml(label)}</strong>
       <small>${escapeHtml(localImageAlt(image))}</small>
     </div>
   `;
+}
+
+function imageMarkup(image, className) {
+  const alt = localImageAlt(image);
+  if (image.crop) {
+    return `<span class="coin-image-crop ${escapeAttr(className)}" role="img" aria-label="${escapeAttr(alt)}" style="${cropStyle(image)}"></span>`;
+  }
+  return `<img class="${escapeAttr(className)}" src="${escapeAttr(image.url)}" alt="${escapeAttr(alt)}" loading="lazy" referrerpolicy="no-referrer">`;
+}
+
+function cropStyle(image) {
+  const { crop } = image;
+  const sourceWidth = Number(crop.sourceWidth) || 1;
+  const sourceHeight = Number(crop.sourceHeight) || 1;
+  const cropWidth = Number(crop.width) || sourceWidth;
+  const cropHeight = Number(crop.height) || sourceHeight;
+  const x = Number(crop.x) || 0;
+  const y = Number(crop.y) || 0;
+  const positionX = cropWidth >= sourceWidth ? 50 : (x / (sourceWidth - cropWidth)) * 100;
+  const positionY = cropHeight >= sourceHeight ? 50 : (y / (sourceHeight - cropHeight)) * 100;
+  return [
+    `background-image: url('${cssUrl(image.url)}')`,
+    `background-size: ${(sourceWidth / cropWidth) * 100}% ${(sourceHeight / cropHeight) * 100}%`,
+    `background-position: ${positionX}% ${positionY}%`
+  ].join(";");
 }
 
 function imageCredit(images) {
@@ -848,6 +873,13 @@ function escapeHtml(value) {
 
 function escapeAttr(value) {
   return escapeHtml(value);
+}
+
+function cssUrl(value) {
+  return String(value ?? "")
+    .replaceAll("\\", "\\\\")
+    .replaceAll("'", "\\'")
+    .replaceAll("\n", "");
 }
 
 init();
