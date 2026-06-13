@@ -49,35 +49,40 @@ window.COIN_IMAGES = {
     "NT$50"
   ),
 
-  "sgd-0-05": thirdPartyReferenceCombined(
-    "CGB Numismatics",
-    "https://www.cgb.fr/singapour-5-cents-armes-de-singapour-esplanade-des-theatres-2013-spl%2Cfwo_329871%2Ca.html",
-    "assets/coin-images/sgd-0-05-combined.jpg",
-    "Singapore 5 cents 2013"
+  "sgd-0-05": localOfficialPair(
+    "Monetary Authority of Singapore",
+    "https://www.mas.gov.sg/currency/circulation-currency/circulation-currency-coins",
+    "assets/coin-images/sgd-0-05-obverse.jpg",
+    "assets/coin-images/sgd-0-05-reverse.jpg",
+    "Singapore 5 cents"
   ),
-  "sgd-0-10": thirdPartyReferenceCombined(
-    "CGB Numismatics",
-    "https://www.cgb.fr/singapour-10-cents-armes-de-singapour-immeubles-2013-spl%2Cfwo_329869%2Ca.html",
-    "assets/coin-images/sgd-0-10-combined.jpg",
-    "Singapore 10 cents 2013"
+  "sgd-0-10": localOfficialPair(
+    "Monetary Authority of Singapore",
+    "https://www.mas.gov.sg/currency/circulation-currency/circulation-currency-coins",
+    "assets/coin-images/sgd-0-10-obverse.jpg",
+    "assets/coin-images/sgd-0-10-reverse.jpg",
+    "Singapore 10 cents"
   ),
-  "sgd-0-20": thirdPartyReferenceCombined(
-    "CGB Numismatics",
-    "https://www.cgb.fr/singapour-20-cents-armes-de-singapour-aeroport-de-changi-2013-spl%2Cfwo_329863%2Ca.html",
-    "assets/coin-images/sgd-0-20-combined.jpg",
-    "Singapore 20 cents 2013"
+  "sgd-0-20": localOfficialPair(
+    "Monetary Authority of Singapore",
+    "https://www.mas.gov.sg/currency/circulation-currency/circulation-currency-coins",
+    "assets/coin-images/sgd-0-20-obverse.jpg",
+    "assets/coin-images/sgd-0-20-reverse.jpg",
+    "Singapore 20 cents"
   ),
-  "sgd-0-50": thirdPartyReferenceCombined(
-    "CGB Numismatics",
-    "https://www.cgb.fr/singapour-50-cents-armes-port-de-singapour-2013-spl%2Cfwo_329849%2Ca.html",
-    "assets/coin-images/sgd-0-50-combined.jpg",
-    "Singapore 50 cents 2013"
+  "sgd-0-50": localOfficialPair(
+    "Monetary Authority of Singapore",
+    "https://www.mas.gov.sg/currency/circulation-currency/circulation-currency-coins",
+    "assets/coin-images/sgd-0-50-obverse.jpg",
+    "assets/coin-images/sgd-0-50-reverse.jpg",
+    "Singapore 50 cents"
   ),
-  "sgd-1": thirdPartyReferenceCombined(
-    "CGB Numismatics",
-    "https://www.cgbfr.com/singapour-1-dollar-armes-de-singapour-merlion-2013-singapour-spl%2Cfwo_329805%2Ca.html",
-    "assets/coin-images/sgd-1-combined.jpg",
-    "Singapore 1 dollar 2013"
+  "sgd-1": localOfficialPair(
+    "Monetary Authority of Singapore",
+    "https://www.mas.gov.sg/currency/circulation-currency/circulation-currency-coins",
+    "assets/coin-images/sgd-1-obverse.jpg",
+    "assets/coin-images/sgd-1-reverse.jpg",
+    "Singapore 1 dollar"
   ),
 
   "jpy-1": officialPair(
@@ -166,42 +171,12 @@ window.COIN_IMAGES = {
     "500 won"
   ),
 
-  "aud-0-05": officialSingle(
-    "Royal Australian Mint",
-    "https://www.ramint.gov.au/collect/national-coin-collection/circulating-coins",
-    "assets/coin-images/aud-0-05-reverse.jpg",
-    "5 cents standard design"
-  ),
-  "aud-0-10": officialSingle(
-    "Royal Australian Mint",
-    "https://www.ramint.gov.au/collect/national-coin-collection/circulating-coins",
-    "assets/coin-images/aud-0-10-reverse.jpg",
-    "10 cents standard design"
-  ),
-  "aud-0-20": officialSingle(
-    "Royal Australian Mint",
-    "https://www.ramint.gov.au/collect/national-coin-collection/circulating-coins",
-    "assets/coin-images/aud-0-20-reverse.jpg",
-    "20 cents standard design"
-  ),
-  "aud-0-50": officialSingle(
-    "Royal Australian Mint",
-    "https://www.ramint.gov.au/collect/national-coin-collection/circulating-coins",
-    "assets/coin-images/aud-0-50-reverse.jpg",
-    "50 cents standard design"
-  ),
-  "aud-1": officialSingle(
-    "Royal Australian Mint",
-    "https://www.ramint.gov.au/collect/national-coin-collection/circulating-coins",
-    "assets/coin-images/aud-1-reverse.jpg",
-    "1 dollar standard design"
-  ),
-  "aud-2": officialSingle(
-    "Royal Australian Mint",
-    "https://www.ramint.gov.au/collect/national-coin-collection/circulating-coins",
-    "assets/coin-images/aud-2-reverse.jpg",
-    "2 dollars standard design"
-  ),
+  "aud-0-05": ramPair("Australia 5 cents", "assets/coin-images/aud-0-05-reverse.jpg"),
+  "aud-0-10": ramPair("Australia 10 cents", "assets/coin-images/aud-0-10-reverse.jpg"),
+  "aud-0-20": ramPair("Australia 20 cents", "assets/coin-images/aud-0-20-reverse.jpg"),
+  "aud-0-50": ramPair("Australia 50 cents", "assets/coin-images/aud-0-50-reverse.jpg"),
+  "aud-1": ramPair("Australia 1 dollar", "assets/coin-images/aud-1-reverse.jpg"),
+  "aud-2": ramPair("Australia 2 dollars", "assets/coin-images/aud-2-reverse.jpg"),
 
   "eur-common-0-01": officialSingle(
     "European Central Bank",
@@ -363,88 +338,93 @@ window.COIN_IMAGES = {
     "Bangko Sentral ng Pilipinas",
     "https://www.bsp.gov.ph/Pages/CoinsAndNotes/Coins/NewGenerationCurrencyCoinSeries.aspx",
     "assets/coin-images/php-0-01-obverse.png",
-    crop(2048, 932, 1804, 357, 136, 136),
-    crop(2048, 932, 1805, 620, 134, 134),
+    crop(2048, 932, 1803, 348, 151, 151),
+    crop(2048, 932, 1804, 536, 150, 150),
     "1 sentimo"
   ),
   "php-0-05": officialCroppedPair(
     "Bangko Sentral ng Pilipinas",
     "https://www.bsp.gov.ph/Pages/CoinsAndNotes/Coins/NewGenerationCurrencyCoinSeries.aspx",
     "assets/coin-images/php-0-01-obverse.png",
-    crop(2048, 932, 1646, 347, 146, 146),
-    crop(2048, 932, 1645, 613, 148, 148),
+    crop(2048, 932, 1631, 337, 163, 163),
+    crop(2048, 932, 1632, 536, 161, 161),
     "5 sentimo"
   ),
   "php-0-25": officialCroppedPair(
     "Bangko Sentral ng Pilipinas",
     "https://www.bsp.gov.ph/Pages/CoinsAndNotes/Coins/NewGenerationCurrencyCoinSeries.aspx",
     "assets/coin-images/php-0-01-obverse.png",
-    crop(2048, 932, 1439, 309, 182, 182),
-    crop(2048, 932, 1439, 590, 182, 182),
+    crop(2048, 932, 1419, 298, 203, 203),
+    crop(2048, 932, 1418, 534, 204, 204),
     "25 sentimo"
   ),
   "php-1": officialCroppedPair(
     "Bangko Sentral ng Pilipinas",
     "https://www.bsp.gov.ph/Pages/CoinsAndNotes/Coins/NewGenerationCurrencyCoinSeries.aspx",
     "assets/coin-images/php-0-01-obverse.png",
-    crop(2048, 932, 1190, 282, 214, 214),
-    crop(2048, 932, 1191, 572, 212, 212),
+    crop(2048, 932, 1180, 270, 232, 232),
+    crop(2048, 932, 1180, 532, 233, 233),
     "1 piso"
   ),
   "php-5": officialCroppedPair(
     "Bangko Sentral ng Pilipinas",
     "https://www.bsp.gov.ph/Pages/CoinsAndNotes/Coins/NewGenerationCurrencyCoinSeries.aspx",
     "assets/coin-images/php-0-01-obverse.png",
-    crop(2048, 932, 655, 264, 248, 232),
-    crop(2048, 932, 659, 568, 240, 230),
+    crop(2048, 932, 646, 252, 251, 251),
+    crop(2048, 932, 646, 532, 251, 251),
     "5 piso"
   ),
   "php-10": officialCroppedPair(
     "Bangko Sentral ng Pilipinas",
     "https://www.bsp.gov.ph/Pages/CoinsAndNotes/Coins/NewGenerationCurrencyCoinSeries.aspx",
     "assets/coin-images/php-0-01-obverse.png",
-    crop(2048, 932, 390, 242, 252, 252),
-    crop(2048, 932, 390, 550, 252, 252),
+    crop(2048, 932, 371, 230, 274, 274),
+    crop(2048, 932, 371, 530, 273, 273),
     "10 piso"
   ),
   "php-20": officialCroppedPair(
     "Bangko Sentral ng Pilipinas",
     "https://www.bsp.gov.ph/Pages/CoinsAndNotes/Coins/NewGenerationCurrencyCoinSeries.aspx",
     "assets/coin-images/php-0-01-obverse.png",
-    crop(2048, 932, 70, 208, 292, 292),
-    crop(2048, 932, 77, 538, 278, 278),
+    crop(2048, 932, 62, 201, 303, 303),
+    crop(2048, 932, 63, 530, 302, 302),
     "20 piso"
   ),
 
-  "cad-0-05": officialSingle(
-    "Royal Canadian Mint",
-    "https://www.mint.ca/en/discover/canadian-circulation",
-    "assets/coin-images/cad-0-05-reverse.webp",
-    "5 cents reverse"
+  "cad-0-05": commonsPdPair(
+    "Münzkabinett Berlin / Wikimedia Commons",
+    "https://commons.wikimedia.org/wiki/File:Kanada-_2010_-_M%C3%BCnzkabinett,_Berlin_-_5506922.jpg",
+    "assets/coin-images/cad-0-05-obverse.jpg",
+    "assets/coin-images/cad-0-05-reverse.jpg",
+    "Canada 5 cents"
   ),
-  "cad-0-10": officialSingle(
-    "Royal Canadian Mint",
-    "https://www.mint.ca/en/discover/canadian-circulation",
-    "assets/coin-images/cad-0-10-reverse.webp",
-    "10 cents reverse"
+  "cad-0-10": commonsPdPair(
+    "Münzkabinett Berlin / Wikimedia Commons",
+    "https://commons.wikimedia.org/wiki/File:Kanada-_2010_-_M%C3%BCnzkabinett,_Berlin_-_5506925.jpg",
+    "assets/coin-images/cad-0-10-obverse.jpg",
+    "assets/coin-images/cad-0-10-reverse.jpg",
+    "Canada 10 cents"
   ),
-  "cad-0-25": officialSingle(
-    "Royal Canadian Mint",
-    "https://www.mint.ca/en/discover/canadian-circulation",
-    "assets/coin-images/cad-0-25-reverse.webp",
-    "25 cents reverse"
+  "cad-0-25": commonsPdPair(
+    "Münzkabinett Berlin / Wikimedia Commons",
+    "https://commons.wikimedia.org/wiki/File:Kanada-_2010_-_M%C3%BCnzkabinett,_Berlin_-_5506928.jpg",
+    "assets/coin-images/cad-0-25-obverse.jpg",
+    "assets/coin-images/cad-0-25-reverse.jpg",
+    "Canada 25 cents"
   ),
-  "cad-0-50": officialSingle(
-    "Royal Canadian Mint",
-    "https://www.mint.ca/en/discover/canadian-circulation",
-    "assets/coin-images/cad-0-50-reverse.webp",
-    "50 cents reverse"
+  "cad-0-50": commonsPdPair(
+    "Münzkabinett Berlin / Wikimedia Commons",
+    "https://commons.wikimedia.org/wiki/File:Kanada-_2010_-_M%C3%BCnzkabinett,_Berlin_-_5506931.jpg",
+    "assets/coin-images/cad-0-50-obverse.jpg",
+    "assets/coin-images/cad-0-50-reverse.jpg",
+    "Canada 50 cents"
   ),
-  "cad-1": officialSingle(
-    "Royal Canadian Mint",
-    "https://www.mint.ca/en/discover/canadian-circulation",
-    "assets/coin-images/cad-1-reverse.webp",
-    "1 dollar reverse"
+  "cad-1": commonsPdPair(
+    "Münzkabinett Berlin / Wikimedia Commons",
+    "https://commons.wikimedia.org/wiki/File:Kanada-_2010_-_M%C3%BCnzkabinett,_Berlin_-_5506934.jpg",
+    "assets/coin-images/cad-1-obverse.jpg",
+    "assets/coin-images/cad-1-reverse.jpg",
+    "Canada 1 dollar"
   ),
   "cad-2": officialSingle(
     "Royal Canadian Mint",
@@ -460,12 +440,14 @@ window.COIN_IMAGES = {
     "assets/coin-images/hkd-0-10-reverse.png",
     "Hong Kong 10 cents"
   ),
-  "hkd-0-20": localOfficialPair(
-    "Hong Kong Monetary Authority",
-    "https://www.hkma.gov.hk/media/eng/doc/key-functions/monetary-stability/notes-and-coins/Leaflet_e.pdf",
+  "hkd-0-20": referencePair(
+    "HKMA (obverse) / English Wikipedia (reverse)",
+    "https://en.wikipedia.org/wiki/Hong_Kong_twenty-cent_coin",
     "assets/coin-images/hkd-0-20-obverse.png",
     "assets/coin-images/hkd-0-20-reverse.png",
-    "Hong Kong 20 cents"
+    "Hong Kong 20 cents",
+    "Obverse: HKMA leaflet. Reverse: English Wikipedia reference image (non-free)",
+    "third-party"
   ),
   "hkd-0-50": localOfficialPair(
     "Hong Kong Monetary Authority",
@@ -474,65 +456,73 @@ window.COIN_IMAGES = {
     "assets/coin-images/hkd-0-50-reverse.png",
     "Hong Kong 50 cents"
   ),
-  "hkd-1": localOfficialPair(
-    "Hong Kong Monetary Authority",
-    "https://www.hkma.gov.hk/media/eng/doc/key-functions/monetary-stability/notes-and-coins/Leaflet_e.pdf",
+  "hkd-1": referencePair(
+    "English Wikipedia",
+    "https://en.wikipedia.org/wiki/Hong_Kong_one-dollar_coin",
     "assets/coin-images/hkd-1-obverse.png",
     "assets/coin-images/hkd-1-reverse.png",
-    "Hong Kong 1 dollar"
+    "Hong Kong 1 dollar",
+    "Third-party reference image (English Wikipedia, non-free); see source page",
+    "third-party"
   ),
-  "hkd-2": localOfficialPair(
-    "Hong Kong Monetary Authority",
-    "https://www.hkma.gov.hk/media/eng/doc/key-functions/monetary-stability/notes-and-coins/Leaflet_e.pdf",
+  "hkd-2": referencePair(
+    "HKMA (obverse) / English Wikipedia (reverse)",
+    "https://en.wikipedia.org/wiki/Hong_Kong_two-dollar_coin",
     "assets/coin-images/hkd-2-obverse.png",
     "assets/coin-images/hkd-2-reverse.png",
-    "Hong Kong 2 dollars"
+    "Hong Kong 2 dollars",
+    "Obverse: HKMA leaflet (coin edge clipped in source). Reverse: English Wikipedia reference image (non-free)",
+    "third-party"
   ),
-  "hkd-5": localOfficialPair(
-    "Hong Kong Monetary Authority",
-    "https://www.hkma.gov.hk/media/eng/doc/key-functions/monetary-stability/notes-and-coins/Leaflet_e.pdf",
+  "hkd-5": referencePair(
+    "HKMA (obverse) / Wikimedia Commons (reverse)",
+    "https://commons.wikimedia.org/wiki/File:Reverse_of_the_Hong_Kong_Five-Dollar_coin_1997.jpg",
     "assets/coin-images/hkd-5-obverse.png",
     "assets/coin-images/hkd-5-reverse.png",
-    "Hong Kong 5 dollars"
+    "Hong Kong 5 dollars",
+    "Obverse: HKMA leaflet (coin edge clipped in source). Reverse: CC BY-SA 4.0 (Wikimedia Commons)",
+    "third-party"
   ),
-  "hkd-10": localOfficialPair(
-    "Hong Kong Monetary Authority",
-    "https://www.hkma.gov.hk/media/eng/doc/key-functions/monetary-stability/notes-and-coins/Leaflet_e.pdf",
+  "hkd-10": referencePair(
+    "Wikimedia Commons (obverse) / English Wikipedia (reverse)",
+    "https://commons.wikimedia.org/wiki/File:Hong_Kong_uncirculated_1993_ten_dollars_coin_(52213108053).jpg",
     "assets/coin-images/hkd-10-obverse.png",
     "assets/coin-images/hkd-10-reverse.png",
-    "Hong Kong 10 dollars"
+    "Hong Kong 10 dollars",
+    "Obverse: CC BY 2.0 (Wikimedia Commons). Reverse: English Wikipedia reference image (non-free)",
+    "third-party"
   ),
 
   "myr-0-05": officialCroppedPair(
     "Bank Negara Malaysia (archived official microsite)",
     "https://web.archive.org/web/20180924174543/http://www.bnm.gov.my/microsites/2011/coins/04_5sen.htm",
     "assets/coin-images/myr-0-05-obverse.png",
-    crop(407, 126, 0, 0, 126, 126),
-    crop(407, 126, 110, 0, 126, 126),
+    crop(407, 126, 16, 20, 84, 84),
+    crop(407, 126, 126, 20, 84, 84),
     "Malaysian 5 sen"
   ),
   "myr-0-10": officialCroppedPair(
     "Bank Negara Malaysia (archived official microsite)",
     "https://web.archive.org/web/20180924174320/http://www.bnm.gov.my/microsites/2011/coins/03_10sen.htm",
     "assets/coin-images/myr-0-10-obverse.png",
-    crop(407, 126, 0, 0, 126, 126),
-    crop(407, 126, 110, 0, 126, 126),
+    crop(407, 126, 12, 18, 89, 89),
+    crop(407, 126, 124, 18, 90, 90),
     "Malaysian 10 sen"
   ),
   "myr-0-20": officialCroppedPair(
     "Bank Negara Malaysia (archived official microsite)",
     "https://web.archive.org/web/20180929043719/http://www.bnm.gov.my/microsites/2011/coins/02_20sen.htm",
     "assets/coin-images/myr-0-20-obverse.png",
-    crop(407, 126, 0, 0, 126, 126),
-    crop(407, 126, 110, 0, 126, 126),
+    crop(407, 126, 7, 14, 99, 99),
+    crop(407, 126, 118, 14, 99, 99),
     "Malaysian 20 sen"
   ),
   "myr-0-50": officialCroppedPair(
     "Bank Negara Malaysia (archived official microsite)",
     "https://web.archive.org/web/20180929041122/http://www.bnm.gov.my/microsites/2011/coins/01_50sen.htm",
     "assets/coin-images/myr-0-50-obverse.png",
-    crop(407, 126, 0, 0, 126, 126),
-    crop(407, 126, 110, 0, 126, 126),
+    crop(407, 126, 1, 8, 110, 110),
+    crop(407, 126, 112, 8, 110, 110),
     "Malaysian 50 sen"
   ),
 
@@ -826,6 +816,31 @@ function commonsFreePair(sourceLabel, sourceUrl, obverseUrl, reverseUrl, label) 
   item.license = "Free Wikimedia Commons coin photo; see source files for CC terms";
   item.sourceType = "free-license";
   return item;
+}
+
+function commonsPdPair(sourceLabel, sourceUrl, obverseUrl, reverseUrl, label) {
+  const item = officialPair(sourceLabel, sourceUrl, obverseUrl, reverseUrl, label);
+  item.license = "Public domain coin photo via Wikimedia Commons";
+  item.sourceType = "public-domain";
+  return item;
+}
+
+function referencePair(sourceLabel, sourceUrl, obverseUrl, reverseUrl, label, license, sourceType) {
+  const item = officialPair(sourceLabel, sourceUrl, obverseUrl, reverseUrl, label);
+  item.license = license;
+  item.sourceType = sourceType;
+  return item;
+}
+
+function ramPair(label, reverseUrl) {
+  return officialMixedPair(
+    "Royal Australian Mint",
+    "https://www.ramint.gov.au/collect/national-coin-collection/circulating-coins",
+    "assets/coin-images/aud-obverse-charles.jpg",
+    reverseUrl,
+    label,
+    "Reverse: official RAM design (stored locally). Obverse: RAM King Charles III effigy, via Change Checker reproduction"
+  );
 }
 
 function thirdPartyReferencePair(sourceLabel, sourceUrl, obverseUrl, reverseUrl, label) {
