@@ -21,6 +21,7 @@
           <button class="lang-button active" data-lang="zh" type="button">中文</button>
           <button class="lang-button" data-lang="en" type="button">EN</button>
         </div>
+        <button class="ghost-button theme-toggle" id="themeToggle" type="button" title="切換深色/淺色模式" data-i18n-title="themeToggleTitle" aria-label="Toggle theme">🌙</button>
         <button class="ghost-button" id="exportCsv" type="button" title="匯出目前篩選結果" data-i18n-title="exportTitle">CSV</button>
         <button class="ghost-button" id="resetFilters" type="button" title="清除所有篩選" data-i18n="reset" data-i18n-title="resetTitle">重設</button>
       </div>
@@ -77,6 +78,7 @@
           <div class="view-toggle" role="tablist" aria-label="檢視模式">
             <button class="toggle-button active" data-view="cards" type="button" data-i18n="cards">卡片</button>
             <button class="toggle-button" data-view="table" type="button" data-i18n="table">表格</button>
+            <button class="toggle-button" data-view="scale" type="button" data-i18n="scale">比例</button>
             <button class="toggle-button" data-view="sources" type="button" data-i18n="sources">來源</button>
           </div>
         </div>
@@ -88,6 +90,7 @@
 
         <div id="cardsView" class="coin-grid"></div>
         <div id="tableView" class="table-wrap hidden"></div>
+        <div id="scaleView" class="scale-wrap hidden"></div>
         <div id="sourcesView" class="sources-wrap hidden"></div>
       </section>
 

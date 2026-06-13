@@ -10,7 +10,8 @@ const state = {
   country: "all",
   view: "cards",
   selectedId: null,
-  language: localStorage.getItem("coinViewerLanguage") || "zh"
+  language: localStorage.getItem("coinViewerLanguage") || "zh",
+  theme: localStorage.getItem("coinViewerTheme") || "light"
 };
 
 const translations = {
@@ -93,6 +94,10 @@ const translations = {
     missingValue: "未填",
     missingImage: "尚未帶入可靠圖片",
     imagePending: "圖片待補",
+    scale: "比例",
+    scaleHint: "依硬幣實際直徑等比例排列（由小到大），可直接比較大小。",
+    scaleNoData: "目前篩選結果沒有可用的直徑資料。",
+    themeToggleTitle: "切換深色／淺色模式",
     records: (count) => `${count} 筆`,
     visibleCount: (count) => `${count}`,
     withImages: (count, total) => `${count}/${total}`
@@ -176,6 +181,10 @@ const translations = {
     missingValue: "Not filled",
     missingImage: "No reliable image added yet",
     imagePending: "Image pending",
+    scale: "Actual size",
+    scaleHint: "Coins laid out to true relative diameter (small to large) for direct size comparison.",
+    scaleNoData: "No diameter data is available for the current filter.",
+    themeToggleTitle: "Toggle dark / light mode",
     records: (count) => `${count} records`,
     visibleCount: (count) => `${count}`,
     withImages: (count, total) => `${count}/${total}`
@@ -257,10 +266,12 @@ const els = {
   resultSubtitle: document.getElementById("resultSubtitle"),
   cardsView: document.getElementById("cardsView"),
   tableView: document.getElementById("tableView"),
+  scaleView: document.getElementById("scaleView"),
   sourcesView: document.getElementById("sourcesView"),
   detailPanel: document.getElementById("detailPanel"),
   resetFilters: document.getElementById("resetFilters"),
   exportCsv: document.getElementById("exportCsv"),
+  themeToggle: document.getElementById("themeToggle"),
   langButtons: document.querySelectorAll("[data-lang]")
 };
 
@@ -268,9 +279,22 @@ const collatorZh = new Intl.Collator("zh-Hant");
 const collatorEn = new Intl.Collator("en");
 
 function init() {
+  applyTheme();
   applyLanguage();
   bindEvents();
   render();
+}
+
+function applyTheme() {
+  if (state.theme === "dark") {
+    document.documentElement.setAttribute("data-theme", "dark");
+  } else {
+    document.documentElement.removeAttribute("data-theme");
+  }
+  if (els.themeToggle) {
+    els.themeToggle.textContent = state.theme === "dark" ? "☀️" : "🌙";
+    els.themeToggle.setAttribute("aria-pressed", String(state.theme === "dark"));
+  }
 }
 
 function t(key) {
@@ -406,6 +430,14 @@ function bindEvents() {
   });
 
   els.exportCsv.addEventListener("click", () => exportCsv(getFilteredRows()));
+
+  if (els.themeToggle) {
+    els.themeToggle.addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      localStorage.setItem("coinViewerTheme", state.theme);
+      applyTheme();
+    });
+  }
 }
 
 function render() {
@@ -415,6 +447,7 @@ function render() {
   renderResultHeader(filteredRows);
   renderCards(filteredRows);
   renderTable(filteredRows);
+  renderScale(filteredRows);
   renderSources();
   renderDetail(filteredRows);
   switchView();
@@ -663,6 +696,46 @@ function tableRow(row) {
   `;
 }
 
+const SCALE_PX_PER_MM = 4;
+
+function renderScale(filteredRows) {
+  const scaled = filteredRows.filter((row) => row.specs?.diameterMm);
+  if (!scaled.length) {
+    els.scaleView.innerHTML = `<div class="empty-state">${escapeHtml(t("scaleNoData"))}</div>`;
+    return;
+  }
+  const ordered = [...scaled].sort((a, b) => a.specs.diameterMm - b.specs.diameterMm);
+  els.scaleView.innerHTML = `
+    <p class="scale-hint">${escapeHtml(t("scaleHint"))}</p>
+    <div class="scale-strip">
+      ${ordered.map((row) => scaleCoin(row)).join("")}
+    </div>
+  `;
+
+  els.scaleView.querySelectorAll("[data-id]").forEach((node) => {
+    node.addEventListener("click", () => {
+      state.selectedId = node.dataset.id;
+      renderDetail(filteredRows);
+      els.scaleView.querySelectorAll(".scale-coin").forEach((item) => {
+        item.classList.toggle("active", item.dataset.id === state.selectedId);
+      });
+    });
+  });
+}
+
+function scaleCoin(row) {
+  const tone = getTone(row);
+  const active = state.selectedId === row.id ? "active" : "";
+  const px = Math.round(row.specs.diameterMm * SCALE_PX_PER_MM);
+  const title = `${countryLabel(row)} ${row.denomination}`;
+  return `
+    <button class="scale-coin ${tone} ${active}" type="button" data-id="${escapeAttr(row.id)}" title="${escapeAttr(title)}">
+      <span class="scale-disc" style="width:${px}px;height:${px}px;">${shortLabel(row.denomination)}</span>
+      <span class="scale-caption">${escapeHtml(row.denomination)}<br><small>${escapeHtml(formatMm(row.specs.diameterMm))}</small></span>
+    </button>
+  `;
+}
+
 function renderSources() {
   els.sourcesView.innerHTML = data.sources
     .map((source) => {
@@ -891,6 +964,7 @@ function formatNumber(value) {
 function switchView() {
   els.cardsView.classList.toggle("hidden", state.view !== "cards");
   els.tableView.classList.toggle("hidden", state.view !== "table");
+  els.scaleView.classList.toggle("hidden", state.view !== "scale");
   els.sourcesView.classList.toggle("hidden", state.view !== "sources");
 }
 
