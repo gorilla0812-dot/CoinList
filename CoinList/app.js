@@ -1,4 +1,5 @@
 const data = window.COIN_DATA;
+const specsData = window.COIN_SPECS || {};
 const imageData = window.COIN_IMAGES || {};
 
 const state = {
@@ -71,6 +72,24 @@ const translations = {
     dataNotes: "資料備註",
     imageSource: "圖片來源",
     license: "授權/口徑",
+    specs: "規格",
+    coinSize: "尺寸",
+    diameter: "直徑",
+    weight: "重量",
+    thickness: "厚度",
+    shape: "形狀",
+    mintYear: "鑄造年份",
+    mintYearPresent: "有年份",
+    mintYearAbsent: "未見年份",
+    mintYearUnknown: "待確認",
+    sourceType: "來源類型",
+    officialSpec: "官方規格",
+    secondarySpec: "次級規格",
+    mixedSpec: "混合來源",
+    thirdPartyImage: "第三方圖片",
+    publicDomainImage: "公有領域圖片",
+    freeLicenseImage: "自由授權圖片",
+    officialImage: "官方圖片",
     missingValue: "未填",
     missingImage: "尚未帶入可靠圖片",
     imagePending: "圖片待補",
@@ -136,6 +155,24 @@ const translations = {
     dataNotes: "Data notes",
     imageSource: "Image source",
     license: "License / scope",
+    specs: "Specifications",
+    coinSize: "Size",
+    diameter: "Diameter",
+    weight: "Weight",
+    thickness: "Thickness",
+    shape: "Shape",
+    mintYear: "Mint year",
+    mintYearPresent: "Year shown",
+    mintYearAbsent: "No year seen",
+    mintYearUnknown: "To confirm",
+    sourceType: "Source type",
+    officialSpec: "Official specification",
+    secondarySpec: "Secondary specification",
+    mixedSpec: "Mixed sources",
+    thirdPartyImage: "Third-party image",
+    publicDomainImage: "Public-domain image",
+    freeLicenseImage: "Free-license image",
+    officialImage: "Official image",
     missingValue: "Not filled",
     missingImage: "No reliable image added yet",
     imagePending: "Image pending",
@@ -194,6 +231,7 @@ const rows = jurisdictions.flatMap((jurisdiction) => {
   return jurisdiction.coins.map((coin) => ({
     ...coin,
     images: imageData[coin.id] || null,
+    specs: specsData[coin.id] || null,
     jurisdictionId: jurisdiction.id,
     countryZh: jurisdiction.countryZh,
     countryEn: jurisdiction.countryEn,
@@ -425,7 +463,12 @@ function searchable(row) {
     row.material,
     row.edge,
     row.issuer,
-    row.images?.sourceLabel
+    row.images?.sourceLabel,
+    row.specs?.shapeZh,
+    row.specs?.shapeEn,
+    formatCoinSize(row),
+    mintYearLabel(row),
+    specSourceLabel(row.specs)
   ].join(" "));
 }
 
@@ -528,6 +571,8 @@ function coinCard(row) {
         <div class="pill-row">
           <span class="pill">${escapeHtml(row.dateRangeOnCoin)}</span>
           <span class="pill">${escapeHtml(statusLabel(row.status))}</span>
+          ${sizePill(row)}
+          ${mintYearPill(row)}
           ${warning}
         </div>
         <p class="motif">${escapeHtml(row.obverse)} / ${escapeHtml(row.reverse)}</p>
@@ -578,6 +623,8 @@ function renderTable(filteredRows) {
           <th>${escapeHtml(t("countryRegion"))}</th>
           <th>${escapeHtml(t("denomination"))}</th>
           <th>${escapeHtml(t("imageStatus"))}</th>
+          <th>${escapeHtml(t("coinSize"))}</th>
+          <th>${escapeHtml(t("mintYear"))}</th>
           <th>${escapeHtml(t("dateRange"))}</th>
           <th>${escapeHtml(t("obverseDesign"))}</th>
           <th>${escapeHtml(t("reverseDesign"))}</th>
@@ -605,6 +652,8 @@ function tableRow(row) {
       <td>${escapeHtml(countryLabel(row))}<br><small>${escapeHtml(row.code)} · ${escapeHtml(regionLabel(row.region))}</small></td>
       <td><strong>${escapeHtml(row.denomination)}</strong><br><small>${escapeHtml(statusLabel(row.status))}</small></td>
       <td>${escapeHtml(imageStatusLabel(row))}</td>
+      <td>${escapeHtml(formatCoinSize(row))}</td>
+      <td>${escapeHtml(mintYearLabel(row))}</td>
       <td>${escapeHtml(row.dateRangeOnCoin)}<br><small>${escapeHtml(row.dateSystem)}</small></td>
       <td>${escapeHtml(row.obverse)}</td>
       <td>${escapeHtml(row.reverse)}</td>
@@ -653,6 +702,8 @@ function renderDetail(filteredRows) {
       <span class="pill">${escapeHtml(statusLabel(selected.status))}</span>
       <span class="pill">${escapeHtml(sourceStatusLabel(selected.sourceStatus))}</span>
       <span class="pill">${escapeHtml(imageStatusLabel(selected))}</span>
+      ${sizePill(selected)}
+      ${mintYearPill(selected)}
     </div>
     <h3>${escapeHtml(t("patternAndDate"))}</h3>
     <div class="detail-list">
@@ -662,6 +713,15 @@ function renderDetail(filteredRows) {
       ${detailRow(t("reverse"), selected.reverse)}
       ${detailRow(t("material"), selected.material)}
       ${detailRow(t("edge"), selected.edge)}
+    </div>
+    <h3>${escapeHtml(t("specs"))}</h3>
+    <div class="detail-list">
+      ${detailRow(t("diameter"), formatMm(selected.specs?.diameterMm))}
+      ${detailRow(t("weight"), formatGram(selected.specs?.weightG))}
+      ${detailRow(t("thickness"), formatMm(selected.specs?.thicknessMm))}
+      ${detailRow(t("shape"), localSpecText(selected.specs, "shape"))}
+      ${detailRow(t("mintYear"), mintYearLabel(selected))}
+      ${detailRow(t("sourceType"), specSourceLabel(selected.specs))}
     </div>
     <h3>${escapeHtml(t("issueData"))}</h3>
     <div class="detail-list">
@@ -741,7 +801,8 @@ function imageCredit(images) {
   const source = images.sourceUrl
     ? `<a href="${escapeAttr(images.sourceUrl)}" target="_blank" rel="noreferrer">${escapeHtml(images.sourceLabel)}</a>`
     : escapeHtml(images.sourceLabel || t("imageSource"));
-  return `<p class="image-credit">${escapeHtml(t("imageSource"))}: ${source}<br>${escapeHtml(t("license"))}: ${escapeHtml(images.license || t("missingValue"))}</p>`;
+  const type = images.sourceType ? `<br>${escapeHtml(t("sourceType"))}: ${escapeHtml(imageSourceTypeLabel(images.sourceType))}` : "";
+  return `<p class="image-credit">${escapeHtml(t("imageSource"))}: ${source}${type}<br>${escapeHtml(t("license"))}: ${escapeHtml(images.license || t("missingValue"))}</p>`;
 }
 
 function detailRow(label, value) {
@@ -751,6 +812,80 @@ function detailRow(label, value) {
       <p>${escapeHtml(value || t("missingValue"))}</p>
     </div>
   `;
+}
+
+function sizePill(row) {
+  if (!row.specs?.diameterMm) return "";
+  return `<span class="pill spec">${escapeHtml(formatCoinSize(row))}</span>`;
+}
+
+function mintYearPill(row) {
+  const year = row.specs?.mintYear;
+  if (!year) return "";
+  const className = year.present === false ? "pill warn" : "pill spec";
+  return `<span class="${className}">${escapeHtml(mintYearShortLabel(row))}</span>`;
+}
+
+function formatCoinSize(row) {
+  const specs = row.specs;
+  if (!specs) return t("missingValue");
+  const parts = [];
+  if (specs.diameterMm) parts.push(`${t("diameter")} ${formatMm(specs.diameterMm)}`);
+  if (specs.weightG) parts.push(`${formatGram(specs.weightG)}`);
+  if (specs.thicknessMm) parts.push(`${t("thickness")} ${formatMm(specs.thicknessMm)}`);
+  return parts.join(" / ") || t("missingValue");
+}
+
+function mintYearShortLabel(row) {
+  const year = row.specs?.mintYear;
+  if (!year) return t("mintYearUnknown");
+  if (year.present === false) return t("mintYearAbsent");
+  if (year.present === true) return t("mintYearPresent");
+  return t("mintYearUnknown");
+}
+
+function mintYearLabel(row) {
+  const year = row.specs?.mintYear;
+  if (!year) return t("mintYearUnknown");
+  const side = state.language === "en" ? year.sideEn : year.sideZh;
+  const note = state.language === "en" ? year.noteEn : year.noteZh;
+  const status = year.present === false ? t("mintYearAbsent") : year.present === true ? t("mintYearPresent") : t("mintYearUnknown");
+  return [status, side, note].filter(Boolean).join(" · ");
+}
+
+function localSpecText(specs, key) {
+  if (!specs) return "";
+  return state.language === "en" ? specs[`${key}En`] || specs[`${key}Zh`] || "" : specs[`${key}Zh`] || specs[`${key}En`] || "";
+}
+
+function specSourceLabel(specs) {
+  if (!specs?.sourceType) return t("missingValue");
+  if (specs.sourceType === "official") return t("officialSpec");
+  if (specs.sourceType === "secondary") return t("secondarySpec");
+  if (specs.sourceType === "mixed") return t("mixedSpec");
+  return specs.sourceType;
+}
+
+function imageSourceTypeLabel(type) {
+  if (type === "official") return t("officialImage");
+  if (type === "third-party") return t("thirdPartyImage");
+  if (type === "public-domain") return t("publicDomainImage");
+  if (type === "free-license") return t("freeLicenseImage");
+  return type;
+}
+
+function formatMm(value) {
+  return value ? `${formatNumber(value)} mm` : "";
+}
+
+function formatGram(value) {
+  return value ? `${formatNumber(value)} g` : "";
+}
+
+function formatNumber(value) {
+  return Number(value).toLocaleString(state.language === "en" ? "en" : "zh-Hant", {
+    maximumFractionDigits: 3
+  });
 }
 
 function switchView() {
@@ -828,6 +963,9 @@ function exportCsv(filteredRows) {
     ["status", state.language === "en" ? "Status zh" : "流通狀態"],
     ["dateRangeOnCoin", t("coinDateRange")],
     ["dateSystem", t("dateSystem")],
+    ["coinSize", t("coinSize")],
+    ["mintYear", t("mintYear")],
+    ["specSource", t("sourceType")],
     ["obverse", t("obverseDesign")],
     ["reverse", t("reverseDesign")],
     ["material", t("material")],
@@ -855,6 +993,9 @@ function csvValue(row, key) {
   if (key === "region") return state.language === "en" ? regionLabel(row.region) : row.region;
   if (key === "sourceStatus") return sourceStatusLabel(row.sourceStatus);
   if (key === "imageSource") return row.images?.sourceLabel || "";
+  if (key === "coinSize") return formatCoinSize(row);
+  if (key === "mintYear") return mintYearLabel(row);
+  if (key === "specSource") return specSourceLabel(row.specs);
   return row[key];
 }
 

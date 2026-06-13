@@ -451,6 +451,11 @@ select:focus {
   background: #fff1cb;
 }
 
+.pill.spec {
+  color: #244461;
+  background: #e8f0f8;
+}
+
 .motif {
   display: -webkit-box;
   margin: 0;
@@ -590,7 +595,7 @@ a:hover {
 
 table {
   width: 100%;
-  min-width: 880px;
+  min-width: 1080px;
   border-collapse: collapse;
   background: #fff;
 }
