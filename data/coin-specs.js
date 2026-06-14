@@ -187,6 +187,35 @@ window.COIN_SPECS = (() => {
         ["chf-2", 27.4, 8.8, null, "圓形", "Round"],
         ["chf-5", 31.45, 13.2, null, "圓形", "Round"]
       ]
+    ),
+    ...group(
+      { sourceType: official, sourceIds: ["banxico"], mintYear: mintYear.gregorianReverse },
+      [
+        ["mxn-0-50", 17, 3.103, null, "圓形", "Round"],
+        ["mxn-1", 21, 3.95, null, "圓形雙金屬", "Round bimetallic"],
+        ["mxn-2", 23, 5.19, null, "圓形雙金屬", "Round bimetallic"],
+        ["mxn-5", 25.5, 7.07, null, "圓形雙金屬", "Round bimetallic"],
+        ["mxn-10", 28, 10.329, null, "圓形雙金屬", "Round bimetallic"]
+      ]
+    ),
+    ...group(
+      { sourceType: official, sourceIds: ["bcb-coins"], mintYear: mintYear.gregorianReverse },
+      [
+        ["brl-0-05", 22, 4.1, 1.65, "圓形", "Round"],
+        ["brl-0-10", 20, 4.8, 2.23, "圓形", "Round"],
+        ["brl-0-25", 25, 7.55, 2.25, "圓形", "Round"],
+        ["brl-0-50", 23, 7.81, 2.85, "圓形", "Round"],
+        ["brl-1", 27, 7, 1.95, "圓形雙金屬", "Round bimetallic"]
+      ]
+    ),
+    ...group(
+      { sourceType: official, sourceIds: ["eccb-coins"], mintYear: mintYear.gregorianReverse },
+      [
+        ["xcd-0-05", 23.11, 1.74, null, "圓形", "Round"],
+        ["xcd-0-10", 18.06, 2.59, null, "圓形", "Round"],
+        ["xcd-0-25", 23.98, 6.48, 2, "圓形", "Round"],
+        ["xcd-1", 26.5, 7.98, null, "圓形", "Round"]
+      ]
     )
   };
 

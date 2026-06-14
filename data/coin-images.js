@@ -715,6 +715,76 @@ window.COIN_IMAGES = {
     "assets/coin-images/usd-1-obverse.jpg",
     "assets/coin-images/usd-1-reverse.jpg",
     "Native American dollar"
+  ),
+
+  "mxn-1": commonsFreePair(
+    "Wikimedia Commons (CC BY-SA 4.0)",
+    "https://commons.wikimedia.org/wiki/File:Moneda_1_Peso_Mexicano_A741300.jpg",
+    "assets/coin-images/mxn-1-obverse.jpg",
+    "assets/coin-images/mxn-1-reverse.jpg",
+    "Mexico 1 peso"
+  ),
+
+  "brl-0-05": commonsPdPair(
+    "Wikimedia Commons",
+    "https://commons.wikimedia.org/wiki/Category:Coins_of_Brazil",
+    "assets/coin-images/brl-0-05-obverse.jpg",
+    "assets/coin-images/brl-0-05-reverse.jpg",
+    "Brazil 5 centavos"
+  ),
+  "brl-0-10": commonsPdPair(
+    "Wikimedia Commons",
+    "https://commons.wikimedia.org/wiki/Category:Coins_of_Brazil",
+    "assets/coin-images/brl-0-10-obverse.jpg",
+    "assets/coin-images/brl-0-10-reverse.jpg",
+    "Brazil 10 centavos"
+  ),
+  "brl-0-25": commonsPdPair(
+    "Wikimedia Commons",
+    "https://commons.wikimedia.org/wiki/Category:Coins_of_Brazil",
+    "assets/coin-images/brl-0-25-obverse.jpg",
+    "assets/coin-images/brl-0-25-reverse.jpg",
+    "Brazil 25 centavos"
+  ),
+  "brl-0-50": commonsPdPair(
+    "Wikimedia Commons",
+    "https://commons.wikimedia.org/wiki/Category:Coins_of_Brazil",
+    "assets/coin-images/brl-0-50-obverse.jpg",
+    "assets/coin-images/brl-0-50-reverse.jpg",
+    "Brazil 50 centavos"
+  ),
+  "brl-1": commonsPdPair(
+    "Wikimedia Commons",
+    "https://commons.wikimedia.org/wiki/Category:Coins_of_Brazil",
+    "assets/coin-images/brl-1-obverse.jpg",
+    "assets/coin-images/brl-1-reverse.jpg",
+    "Brazil 1 real"
+  ),
+
+  "xcd-1": commonsPdPair(
+    "Bibliothèque nationale de France / Wikimedia Commons",
+    "https://commons.wikimedia.org/wiki/Category:Coins_of_East_Caribbean_States",
+    "assets/coin-images/xcd-1-obverse.jpg",
+    "assets/coin-images/xcd-1-reverse.jpg",
+    "East Caribbean 1 dollar"
+  ),
+  "xcd-0-10": referencePair(
+    "Bibliothèque nationale de France / Wikimedia Commons",
+    "https://commons.wikimedia.org/wiki/Category:Coins_of_East_Caribbean_States",
+    "assets/coin-images/xcd-0-10-obverse.jpg",
+    "assets/coin-images/xcd-0-10-reverse.jpg",
+    "East Caribbean 10 cents",
+    "Public domain (BnF) reference; obverse shows the earlier QEII portrait (1987 strike), same round shape and Golden Hind reverse as the current coin",
+    "public-domain"
+  ),
+  "xcd-0-25": referencePair(
+    "Bibliothèque nationale de France / Wikimedia Commons",
+    "https://commons.wikimedia.org/wiki/Category:Coins_of_East_Caribbean_States",
+    "assets/coin-images/xcd-0-25-obverse.jpg",
+    "assets/coin-images/xcd-0-25-reverse.jpg",
+    "East Caribbean 25 cents",
+    "Public domain (BnF) reference; obverse shows the earlier QEII portrait (1987 strike), same round shape and Golden Hind reverse as the current coin",
+    "public-domain"
   )
 };
 

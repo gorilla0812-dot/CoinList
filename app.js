@@ -195,6 +195,7 @@ const regionTranslations = {
   亞洲: "Asia",
   歐洲: "Europe",
   北美洲: "North America",
+  南美洲: "South America",
   大洋洲: "Oceania"
 };
 
@@ -215,7 +216,10 @@ const currencyTranslations = {
   歐元: "Euro",
   澳洲元: "Australian dollar",
   印度盧比: "Indian rupee",
-  瑞士法郎: "Swiss franc"
+  瑞士法郎: "Swiss franc",
+  墨西哥披索: "Mexican peso",
+  巴西雷亞爾: "Brazilian real",
+  東加勒比元: "East Caribbean dollar"
 };
 
 const statusTranslations = {

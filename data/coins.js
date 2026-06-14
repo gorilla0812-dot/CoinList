@@ -2,7 +2,7 @@ window.COIN_DATA = {
   "meta": {
     "title": "現行流通硬幣檢視資料集",
     "generatedAt": "2026-06-12",
-    "scope": "第一版覆蓋 16 個國家/地區/幣別體系，聚焦現行或仍在一般流通中可見的標準硬幣。",
+    "scope": "覆蓋 20 個國家/地區/幣別體系，聚焦現行或仍在一般流通中可見的標準硬幣。",
     "dateRangeMeaning": "dateRangeOnCoin 指該圖樣/版本可見的鑄造年份區間；部分國家使用民國紀年、日本年號或佛曆。"
   },
   "sources": [
@@ -10,6 +10,24 @@ window.COIN_DATA = {
       "id": "us-mint-circulating",
       "label": "U.S. Mint - Circulating Coins",
       "url": "https://www.usmint.gov/learn/coins-and-medals/circulating-coins",
+      "type": "official"
+    },
+    {
+      "id": "banxico",
+      "label": "Banco de México - Billetes y monedas",
+      "url": "https://www.banxico.org.mx/billetes-y-monedas/",
+      "type": "official"
+    },
+    {
+      "id": "bcb-coins",
+      "label": "Banco Central do Brasil - Dinheiro brasileiro",
+      "url": "https://www.bcb.gov.br/cedulasemoedas",
+      "type": "official"
+    },
+    {
+      "id": "eccb-coins",
+      "label": "Eastern Caribbean Central Bank - Coins in circulation",
+      "url": "https://www.eccb-centralbank.org/other-coins-in-circulation",
       "type": "official"
     },
     {
@@ -1659,6 +1677,216 @@ window.COIN_DATA = {
           "reverse": "瑞士國徽、雪絨花、龍膽、面值與年號",
           "material": "白銅",
           "edge": "刻字 DOMINUS PROVIDEBIT"
+        }
+      ]
+    },
+    {
+      "id": "mexico",
+      "countryZh": "墨西哥",
+      "countryEn": "Mexico",
+      "region": "北美洲",
+      "currency": "墨西哥披索",
+      "code": "MXN",
+      "issuer": "墨西哥銀行 / 墨西哥造幣廠",
+      "sourceStatus": "official",
+      "sourceIds": ["banxico"],
+      "notes": "現行流通為 1993 年貨幣改革後的版本；$1、$2、$5、$10 為 1996 年起的家族（$10 為 1997 年起），50 分為 2009 年起的小型不鏽鋼版。正面皆為國徽（鷹啄蛇），反面採阿茲特克太陽石圖樣，年份與造幣廠記號 Mo 在反面。",
+      "coins": [
+        {
+          "id": "mxn-0-50",
+          "denomination": "50¢",
+          "value": 0.5,
+          "status": "流通中但低面額",
+          "dateRangeOnCoin": "2009-至今",
+          "dateSystem": "西元",
+          "obverse": "國徽（鷹啄蛇）與 ESTADOS UNIDOS MEXICANOS",
+          "reverse": "面值 50¢、太陽石「接受之環」紋樣、年份與造幣廠記號 Mo",
+          "material": "不鏽鋼",
+          "edge": "齒邊"
+        },
+        {
+          "id": "mxn-1",
+          "denomination": "$1",
+          "value": 1,
+          "status": "常見",
+          "dateRangeOnCoin": "1996-至今",
+          "dateSystem": "西元",
+          "obverse": "國徽（鷹啄蛇）與 ESTADOS UNIDOS MEXICANOS",
+          "reverse": "面值 $1、太陽石「光輝之環」紋樣、年份與 Mo",
+          "material": "雙金屬（不鏽鋼環、鋁青銅心）",
+          "edge": "平邊"
+        },
+        {
+          "id": "mxn-2",
+          "denomination": "$2",
+          "value": 2,
+          "status": "常見",
+          "dateRangeOnCoin": "1996-至今",
+          "dateSystem": "西元",
+          "obverse": "國徽（鷹啄蛇）與 ESTADOS UNIDOS MEXICANOS",
+          "reverse": "面值 $2、太陽石「光輝之環」紋樣、年份與 Mo",
+          "material": "雙金屬（不鏽鋼環、鋁青銅心）",
+          "edge": "平邊"
+        },
+        {
+          "id": "mxn-5",
+          "denomination": "$5",
+          "value": 5,
+          "status": "常見",
+          "dateRangeOnCoin": "1996-至今",
+          "dateSystem": "西元",
+          "obverse": "國徽（鷹啄蛇）與 ESTADOS UNIDOS MEXICANOS",
+          "reverse": "面值 $5、太陽石「蛇之環」紋樣、年份與 Mo",
+          "material": "雙金屬（不鏽鋼環、鋁青銅心）",
+          "edge": "平邊"
+        },
+        {
+          "id": "mxn-10",
+          "denomination": "$10",
+          "value": 10,
+          "status": "常見",
+          "dateRangeOnCoin": "1997-至今",
+          "dateSystem": "西元",
+          "obverse": "國徽（鷹啄蛇）與 ESTADOS UNIDOS MEXICANOS",
+          "reverse": "太陽石中央托納蒂烏面像、面值 $10、Mo 與年份",
+          "material": "雙金屬（鋁青銅環、白銅合金心；舊版 1997-2003 為純銀心）",
+          "edge": "間斷齒邊"
+        }
+      ]
+    },
+    {
+      "id": "brazil",
+      "countryZh": "巴西",
+      "countryEn": "Brazil",
+      "region": "南美洲",
+      "currency": "巴西雷亞爾",
+      "code": "BRL",
+      "issuer": "巴西中央銀行 / 巴西造幣廠",
+      "sourceStatus": "official",
+      "sourceIds": ["bcb-coins"],
+      "notes": "現行流通為 1998 年起的「第二系列」（Segunda Família）。正面為歷史人物像，反面為面值與南十字星；50 分與 1 元於 2002 年改用較輕材質但保留設計。1 分已於 2019 年退場。",
+      "coins": [
+        {
+          "id": "brl-0-05",
+          "denomination": "5 centavos",
+          "value": 0.05,
+          "status": "流通中",
+          "dateRangeOnCoin": "1998-至今",
+          "dateSystem": "西元",
+          "obverse": "蒂拉登特斯（Tiradentes）像與 BRASIL",
+          "reverse": "面值 5、南十字星與 CENTAVOS、年份",
+          "material": "鍍銅鋼",
+          "edge": "平邊"
+        },
+        {
+          "id": "brl-0-10",
+          "denomination": "10 centavos",
+          "value": 0.1,
+          "status": "流通中",
+          "dateRangeOnCoin": "1998-至今",
+          "dateSystem": "西元",
+          "obverse": "佩德羅一世騎馬像與 BRASIL",
+          "reverse": "面值 10、南十字星與 CENTAVOS、年份",
+          "material": "鍍青銅鋼",
+          "edge": "齒邊"
+        },
+        {
+          "id": "brl-0-25",
+          "denomination": "25 centavos",
+          "value": 0.25,
+          "status": "流通中",
+          "dateRangeOnCoin": "1998-至今",
+          "dateSystem": "西元",
+          "obverse": "德奧多羅·達·豐塞卡像與國徽、BRASIL",
+          "reverse": "面值 25、南十字星與 CENTAVOS、年份",
+          "material": "鍍青銅鋼",
+          "edge": "齒邊"
+        },
+        {
+          "id": "brl-0-50",
+          "denomination": "50 centavos",
+          "value": 0.5,
+          "status": "流通中",
+          "dateRangeOnCoin": "1998-至今",
+          "dateSystem": "西元",
+          "obverse": "里約布蘭科男爵像與 BRASIL",
+          "reverse": "面值 50、南十字星與 CENTAVOS、年份",
+          "material": "不鏽鋼（2002 年起；1998-2001 為白銅）",
+          "edge": "刻字 ORDEM E PROGRESSO BRASIL"
+        },
+        {
+          "id": "brl-1",
+          "denomination": "R$1",
+          "value": 1,
+          "status": "常見",
+          "dateRangeOnCoin": "1998-至今",
+          "dateSystem": "西元",
+          "obverse": "共和國像（Efígie da República），外環為馬拉若陶紋與 BRASIL",
+          "reverse": "面值 1 REAL、南十字星，外環馬拉若陶紋、年份",
+          "material": "雙金屬（不鏽鋼心、鍍青銅鋼環；1998-2001 為白銅心、鎳銀環）",
+          "edge": "間斷齒邊"
+        }
+      ]
+    },
+    {
+      "id": "saint-lucia",
+      "countryZh": "聖露西亞（東加勒比元）",
+      "countryEn": "Saint Lucia (East Caribbean dollar)",
+      "region": "北美洲",
+      "currency": "東加勒比元",
+      "code": "XCD",
+      "issuer": "東加勒比中央銀行（ECCB）",
+      "sourceStatus": "official",
+      "sourceIds": ["eccb-coins"],
+      "notes": "聖露西亞不自行發行硬幣，使用由東加勒比中央銀行（ECCB）發行、加勒比 8 個成員國共用的東加勒比元（與美元固定匯率 US$1=EC$2.70）。現行流通硬幣為 2002 年圓形系列，正面為伊莉莎白二世（Rank-Broadley 第四肖像）；1¢、2¢ 已於 2020 年退場，目前日常使用為 5¢、10¢、25¢、$1，無流通 $2 硬幣。",
+      "coins": [
+        {
+          "id": "xcd-0-05",
+          "denomination": "5¢",
+          "value": 0.05,
+          "status": "流通中但低面額",
+          "dateRangeOnCoin": "2002-至今",
+          "dateSystem": "西元",
+          "obverse": "伊莉莎白二世右向肖像與 EAST CARIBBEAN STATES",
+          "reverse": "面值 5 FIVE CENTS、交叉棕櫚枝、年份",
+          "material": "鋁",
+          "edge": "平邊"
+        },
+        {
+          "id": "xcd-0-10",
+          "denomination": "10¢",
+          "value": 0.1,
+          "status": "流通中",
+          "dateRangeOnCoin": "2002-至今",
+          "dateSystem": "西元",
+          "obverse": "伊莉莎白二世右向肖像與 EAST CARIBBEAN STATES",
+          "reverse": "法蘭西斯·德瑞克的「金鹿號」帆船、面值 10 TEN CENTS、年份",
+          "material": "白銅（後期改鍍鎳鋼）",
+          "edge": "齒邊"
+        },
+        {
+          "id": "xcd-0-25",
+          "denomination": "25¢",
+          "value": 0.25,
+          "status": "流通中",
+          "dateRangeOnCoin": "2002-至今",
+          "dateSystem": "西元",
+          "obverse": "伊莉莎白二世右向肖像與 EAST CARIBBEAN STATES",
+          "reverse": "「金鹿號」帆船、面值 25 TWENTY FIVE CENTS、年份",
+          "material": "白銅（後期改鍍鎳鋼）",
+          "edge": "齒邊"
+        },
+        {
+          "id": "xcd-1",
+          "denomination": "$1",
+          "value": 1,
+          "status": "常見",
+          "dateRangeOnCoin": "2002-至今",
+          "dateSystem": "西元",
+          "obverse": "伊莉莎白二世右向肖像與 EAST CARIBBEAN STATES",
+          "reverse": "「金鹿號」帆船、面值 1 ONE DOLLAR、年份",
+          "material": "白銅（後期改鍍鎳鋼）",
+          "edge": "平齒交替邊"
         }
       ]
     }
