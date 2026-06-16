@@ -225,7 +225,8 @@ const currencyTranslations = {
   玻利瓦爾: "Bolívar",
   瑞典克朗: "Swedish krona",
   匈牙利福林: "Hungarian forint",
-  伊朗里亞爾: "Iranian rial"
+  伊朗里亞爾: "Iranian rial",
+  土耳其里拉: "Turkish lira"
 };
 
 const statusTranslations = {
@@ -283,7 +284,11 @@ const materialTranslations = {
   "雙金屬（黃銅鍍鋼芯／鎳鍍鋼環）": "Bimetallic (brass-plated steel centre / nickel-plated steel ring)",
   "雙金屬（白銅芯／鎳黃銅環）": "Bimetallic (cupronickel centre / nickel-brass ring)",
   鋁鎳青銅: "Aluminium-nickel bronze",
-  鋁黃銅: "Aluminium brass"
+  鋁黃銅: "Aluminium brass",
+  黃銅: "Brass",
+  鎳黃銅: "Nickel brass",
+  "雙金屬（鎳黃銅芯／鎳黃銅環）": "Bimetallic (nickel-brass centre / nickel-brass ring)",
+  "雙金屬（白銅芯／黃銅環）": "Bimetallic (cupronickel centre / brass ring)"
 };
 
 const edgeTranslations = {
@@ -311,7 +316,8 @@ const edgeTranslations = {
   "刻字 DOMINUS PROVIDEBIT": "Lettered: DOMINUS PROVIDEBIT",
   "刻字 ORDEM E PROGRESSO BRASIL": "Lettered: ORDEM E PROGRESSO BRASIL",
   平齒交替邊: "Alternating plain and reeded segments",
-  光邊: "Plain (smooth)"
+  光邊: "Plain (smooth)",
+  粗齒邊: "Coarsely reeded"
 };
 
 const dateSystemTranslations = {

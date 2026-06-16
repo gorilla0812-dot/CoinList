@@ -2979,6 +2979,92 @@ window.COIN_DATA = {
           "edge": "齒邊"
         }
       ]
+    },
+    {
+      "id": "turkey",
+      "countryZh": "土耳其",
+      "countryEn": "Turkey",
+      "region": "歐洲",
+      "currency": "土耳其里拉",
+      "code": "TRY",
+      "issuer": "土耳其共和國中央銀行 / 土耳其造幣廠",
+      "sourceStatus": "secondary",
+      "sourceIds": ["numista"],
+      "notes": "現行為 2009 年「土耳其里拉」系列：1、5、10、25、50 kuruş 與 1 lira。正面皆為凱末爾·阿塔圖克肖像；反面為新月與星（國徽）與各自圖樣。受長期通膨影響，低面額 kuruş 日常已罕用。規格與圖片以 Numista 社群資料為次級來源。",
+      "coins": [
+        {
+          "id": "try-0-01",
+          "denomination": "1 kuruş",
+          "value": 0.01,
+          "status": "流通中但低面額",
+          "dateRangeOnCoin": "2009-至今",
+          "dateSystem": "西元",
+          "obverse": "凱末爾·阿塔圖克肖像與 TÜRKİYE CUMHURİYETİ",
+          "reverse": "新月與星（國徽）、雪花蓮、面值與年份",
+          "material": "黃銅",
+          "edge": "平邊"
+        },
+        {
+          "id": "try-0-05",
+          "denomination": "5 kuruş",
+          "value": 0.05,
+          "status": "流通中但低面額",
+          "dateRangeOnCoin": "2009-至今",
+          "dateSystem": "西元",
+          "obverse": "凱末爾·阿塔圖克肖像與 TÜRKİYE CUMHURİYETİ",
+          "reverse": "新月與星（國徽）、生命之樹、面值與年份",
+          "material": "鎳黃銅",
+          "edge": "平邊"
+        },
+        {
+          "id": "try-0-10",
+          "denomination": "10 kuruş",
+          "value": 0.1,
+          "status": "流通中但低面額",
+          "dateRangeOnCoin": "2009-至今",
+          "dateSystem": "西元",
+          "obverse": "凱末爾·阿塔圖克肖像與 TÜRKİYE CUMHURİYETİ",
+          "reverse": "新月與星（國徽）、Rumi 紋飾與伊斯蘭幾何圖樣、面值與年份",
+          "material": "鎳黃銅",
+          "edge": "平邊"
+        },
+        {
+          "id": "try-0-25",
+          "denomination": "25 kuruş",
+          "value": 0.25,
+          "status": "流通中但低面額",
+          "dateRangeOnCoin": "2009-至今",
+          "dateSystem": "西元",
+          "obverse": "凱末爾·阿塔圖克肖像，國名環繞於邊緣",
+          "reverse": "四周裝飾紋與新月星（國徽）、中央面值與年份",
+          "material": "鎳黃銅",
+          "edge": "齒邊"
+        },
+        {
+          "id": "try-0-50",
+          "denomination": "50 kuruş",
+          "value": 0.5,
+          "status": "流通中",
+          "dateRangeOnCoin": "2009-至今",
+          "dateSystem": "西元",
+          "obverse": "凱末爾·阿塔圖克肖像與國名",
+          "reverse": "博斯普魯斯海峽大橋（連接歐亞）、面值與年份",
+          "material": "雙金屬（鎳黃銅芯／鎳黃銅環）",
+          "edge": "粗齒邊"
+        },
+        {
+          "id": "try-1",
+          "denomination": "1 lira",
+          "value": 1,
+          "status": "流通中",
+          "dateRangeOnCoin": "2009-至今",
+          "dateSystem": "西元",
+          "obverse": "凱末爾·阿塔圖克肖像",
+          "reverse": "新月與星（國徽）、Rumi 紋飾環、中央面值與年份",
+          "material": "雙金屬（白銅芯／黃銅環）",
+          "edge": "刻字邊"
+        }
+      ]
     }
   ]
 };

@@ -287,6 +287,17 @@ window.COIN_SPECS = (() => {
         ["irr-500", 21, 3.9, 1.66, "圓形", "Round"],
         ["irr-1000", 23.7, 5.8, 1.9, "圓形", "Round"]
       ]
+    ),
+    ...group(
+      { sourceType: secondary, sourceIds: ["numista"], mintYear: mintYear.gregorianReverse },
+      [
+        ["try-0-01", 16.5, 2.2, 1.3, "圓形", "Round"],
+        ["try-0-05", 17.5, 2.9, 1.65, "圓形", "Round"],
+        ["try-0-10", 18.5, 3.15, 1.55, "圓形", "Round"],
+        ["try-0-25", 20.5, 4, 1.5, "圓形", "Round"],
+        ["try-0-50", 23.85, 6.8, 2, "圓形雙金屬", "Round bimetallic"],
+        ["try-1", 26.15, 8.2, 2, "圓形雙金屬", "Round bimetallic"]
+      ]
     )
   };
 

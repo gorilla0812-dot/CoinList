@@ -245,7 +245,14 @@ window.COIN_EN = {
     "fr-eur-2": { obverse: "Tree of life in a hexagon with the motto \"LIBERTÉ ÉGALITÉ FRATERNITÉ\"", reverse: "Euro common side", dateRange: "1999–present" },
     "irr-250": { obverse: "Value within a wreath and date", reverse: "Feyziyeh School (Qom)", dateRange: "SH 1387–1390 (2008–2011)" },
     "irr-500": { obverse: "Tomb of Saadi (Shiraz)", reverse: "Value, date and sprays", dateRange: "SH 1387–1390 (2008–2011)" },
-    "irr-1000": { obverse: "Value, Mount Damavand and date", reverse: "Khaju Bridge (Isfahan) with rising sun", dateRange: "SH 1387–1389 (2008–2010)" }
+    "irr-1000": { obverse: "Value, Mount Damavand and date", reverse: "Khaju Bridge (Isfahan) with rising sun", dateRange: "SH 1387–1389 (2008–2010)" },
+
+    "try-0-01": { obverse: "Portrait of Mustafa Kemal Atatürk and TÜRKİYE CUMHURİYETİ", reverse: "Crescent and star (national emblem), snowdrop flower, value and year", dateRange: "2009–present" },
+    "try-0-05": { obverse: "Portrait of Mustafa Kemal Atatürk and TÜRKİYE CUMHURİYETİ", reverse: "Crescent and star (national emblem), Tree of Life, value and year", dateRange: "2009–present" },
+    "try-0-10": { obverse: "Portrait of Mustafa Kemal Atatürk and TÜRKİYE CUMHURİYETİ", reverse: "Crescent and star (national emblem), Rumi motif and Islamic geometric patterns, value and year", dateRange: "2009–present" },
+    "try-0-25": { obverse: "Portrait of Mustafa Kemal Atatürk with the country name around the rim", reverse: "Decorative flourishes with the crescent and star (national emblem); value and year in the centre", dateRange: "2009–present" },
+    "try-0-50": { obverse: "Portrait of Mustafa Kemal Atatürk and the country name", reverse: "Bosphorus Bridge linking Asia and Europe, value and year", dateRange: "2009–present" },
+    "try-1": { obverse: "Portrait of Mustafa Kemal Atatürk", reverse: "Crescent and star (national emblem), a ring of Rumi art, value in the centre, and year", dateRange: "2009–present" }
   },
 
   jurisdictionNotes: {
@@ -279,6 +286,7 @@ window.COIN_EN = {
     "sweden": "Sweden’s current circulating coins are 1, 2, 5 and 10 kronor. The 1, 2 and 5 kronor were redesigned in 2016 (lighter and smaller); the 10 kronor has been in use since 1991.",
     "hungary": "Hungary’s current circulating coins are 5, 10, 20, 50, 100 and 200 forint. The obverse shows national flora/fauna, the coat of arms or a landmark; the reverse shows the denomination.",
     "france-euro": "French euro national side: 1, 2 and 5 cent show a young Marianne, 10, 20 and 50 cent show the Sower (La Semeuse), and 1 and 2 euro show the tree of life in a hexagon with the Republic's motto.",
-    "iran": "Iranian coins use the Solar Hijri calendar. Due to prolonged high inflation, low-denomination coins are rarely used; this table covers the standard circulating series from 2008: 250, 500 and 1000 rials. The 2000 and 5000 rials are largely commemorative and are not included."
+    "iran": "Iranian coins use the Solar Hijri calendar. Due to prolonged high inflation, low-denomination coins are rarely used; this table covers the standard circulating series from 2008: 250, 500 and 1000 rials. The 2000 and 5000 rials are largely commemorative and are not included.",
+    "turkey": "Current Turkish lira coins are the 2009 series: 1, 5, 10, 25 and 50 kuruş and 1 lira. The obverse always shows Mustafa Kemal Atatürk; the reverse shows the crescent and star (national emblem) with a distinct motif per denomination. Due to prolonged inflation, the low kuruş coins are rarely used in daily transactions. Specs and images are secondary data from Numista."
   }
 };

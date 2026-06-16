@@ -1616,6 +1616,61 @@ window.COIN_IMAGES = {
     "Iran 1000 rials",
     "Third-party community photo from Numista; see source page for photographer credit and licence",
     "third-party"
+  ),
+
+  "try-0-01": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/7046",
+    "assets/coin-images/try-0-01-obverse.jpg",
+    "assets/coin-images/try-0-01-reverse.jpg",
+    "Turkey 1 kuruş",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "try-0-05": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/7047",
+    "assets/coin-images/try-0-05-obverse.jpg",
+    "assets/coin-images/try-0-05-reverse.jpg",
+    "Turkey 5 kuruş",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "try-0-10": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/6165",
+    "assets/coin-images/try-0-10-obverse.jpg",
+    "assets/coin-images/try-0-10-reverse.jpg",
+    "Turkey 10 kuruş",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "try-0-25": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/6164",
+    "assets/coin-images/try-0-25-obverse.jpg",
+    "assets/coin-images/try-0-25-reverse.jpg",
+    "Turkey 25 kuruş",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "try-0-50": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/7048",
+    "assets/coin-images/try-0-50-obverse.jpg",
+    "assets/coin-images/try-0-50-reverse.jpg",
+    "Turkey 50 kuruş",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "try-1": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/6163",
+    "assets/coin-images/try-1-obverse.jpg",
+    "assets/coin-images/try-1-reverse.jpg",
+    "Turkey 1 lira",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
   )
 };
 
