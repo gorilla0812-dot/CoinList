@@ -5,31 +5,57 @@
 >
 > 最後更新:2026-06-16。專案位置(Windows):`C:\Users\Friday Tsai\Documents\Claude Workspace\CoinList`(repo `gorilla0812-dot/CoinList`)。
 
+> 🟢 **最重要的更新(2026-06-16):用 VPN 換一個乾淨 IP,就能全程用 PowerShell 直接下載,完全不用瀏覽器、不碰 CAPTCHA、不用 blob 下載。這是目前最快、最穩的方法(方法 A)。** 只有在沒有 VPN 時才退回瀏覽器流程(方法 B)。
+
 ---
 
-## 0. TL;DR(最短路徑)
+## 0. TL;DR(兩種方法,優先用 A)
+
+### 方法 A(首選):VPN + PowerShell 直接下載
+
+1. **連 VPN 換 IP**(如 ExpressVPN 選歐洲/乾淨節點)。換 IP 後 Cloudflare 對「程式請求」通常不再擋——用 PowerShell 測一張圖即可確認(見 §1.1)。
+2. `WebSearch` 找硬幣的 Numista 型號 ID(連號歐元系列可直接推)。
+3. PowerShell `Invoke-WebRequest` 把每個型號頁的 HTML 抓到暫存(間隔 ~250ms)。
+4. Node 解析 HTML:正則取主圖 ID(`<th>Label</th><td>value</td>` 取規格、`Obverse/Reverse` 段落取設計)。
+5. PowerShell 直接下載 `-original.jpg` 到 `assets/coin-images/`(間隔 ~200ms)。
+6. 更新資料檔(見 §8)+ `node --check` + 解析驗證(見 §9)。
+
+> 方法 A 沒有「檔名亂碼、下載視窗、多檔被擋」這些瀏覽器問題,且**新增整批國家時用生成器一次寫好**(見 §8.1)。
+
+### 方法 B(退回):本機 Windows Chrome blob 下載
 
 1. 在**本機 Windows 的 Chrome** 裝 Claude 擴充並連線(macOS 遠端瀏覽器不行,下載落不到這台)。
 2. Chrome 一次性設定:對 `en.numista.com` 開「**Automatic downloads → Allow**」、並**關閉**「**Ask where to save each file before downloading**」(`chrome://settings/downloads`)。
-3. 用瀏覽器開任一 Numista 頁面通過 Cloudflare。
-4. 用 `WebSearch` 找硬幣的 Numista 型號 ID。
-5. 在頁面 console(javascript_tool）用 `fetch` 抓各頁 HTML、正則取出主圖 ID。
-6. 一次性 `fetch→blob→<a download>.click()` 批次下載(間隔 ~700ms),檔案落到 `~/Downloads`。
-7. 用 PowerShell 把檔案搬進 `assets/coin-images/`。
-8. 更新 `data/coin-images.js`(+ 新國家還要 `data/coins.js`、`data/coin-specs.js`)。
-9. `node --check` + 解析驗證:無缺檔、無孤兒、解析度達標。
+3. 用瀏覽器開任一 Numista 頁面通過 Cloudflare(若跳 reCAPTCHA 圈圈 → 改用方法 A 的 VPN)。
+4. `WebSearch` 找型號 ID → 頁面 `fetch` 抓 HTML、正則取主圖 ID。
+5. `fetch→blob→<a download>.click()` 批次下載(間隔 ~700ms)→ PowerShell 搬進 `assets/coin-images/`。
+6. 更新資料檔 + 驗證。
+
+> **新增國家**不只圖片:還要同步寫 `coins.js`(中文)、`coins-en.js`(英文)、`coin-specs.js`(尺寸),並在 `app.js` 補貨幣/材質/邊緣等對照表(見 §8、§8.2)。
 
 ---
 
 ## 1. 為什麼需要這套流程(Cloudflare 問題)
 
-Numista 全站受 **Cloudflare** 保護:
+Numista 全站受 **Cloudflare** 保護。**擋不擋程式請求,取決於你的 IP 信譽:**
 
-- **PowerShell `Invoke-WebRequest`、WebFetch 一律 403**(連圖片 CDN 路徑 `en.numista.com/catalogue/photos/...` 也是)。
-- 通行 cookie `cf_clearance` 是 **httpOnly**、且綁 **IP + User-Agent**,無法從程式取出重用;Claude 的 Chrome 擴充也會擋 `document.cookie`,所以**無法把 cookie 搬給 PowerShell**。
-- 唯一可行:用**真實瀏覽器**(會話內互動式通過 Cloudflare 挑戰),再從瀏覽器把圖片抓下來。
+- IP 被標記時:**PowerShell `Invoke-WebRequest`、WebFetch 一律 403**(連圖片 CDN 路徑也是);瀏覽器會跳 Cloudflare 挑戰,嚴重時甚至跳 **reCAPTCHA「我不是機器人」圈圈點不過**。
+- 通行 cookie `cf_clearance` 是 **httpOnly**、綁 **IP + User-Agent**,無法從程式取出重用;Claude 的 Chrome 擴充也擋 `document.cookie`,所以**無法把 cookie 搬給 PowerShell**。
+- ⚠️ **CAPTCHA 是禁止由 Claude 代解的**,必須使用者本人點;但圈圈點不過時,換 IP 才是解法。
 
-關鍵限制:**能寫專案檔案的是 Windows 端的檔案工具,能過 Cloudflare 的是瀏覽器**。兩者要在**同一台機器**,圖片才能落到專案。所以必須用**本機 Windows Chrome**,不能用遠端 macOS 瀏覽器(它的下載會落在 macOS,搬不過來)。
+### 1.1 關鍵解法:換一個乾淨 IP(VPN)
+
+連 VPN(如 ExpressVPN)換到**沒被 Cloudflare 標記的 IP**後,程式請求往往直接放行——**PowerShell 就能直連下載,整個瀏覽器流程都省掉**。先測一張圖確認:
+
+```powershell
+$ua='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36'
+Invoke-WebRequest -Uri 'https://en.numista.com/catalogue/photos/allemagne/1383-original.jpg' -UserAgent $ua -OutFile "$env:TEMP\t.jpg"
+# 200 + 檔案有大小 = 乾淨 IP，可走方法 A；若 403 = 換個節點再試
+```
+
+實測:2026-06-16 換 **ExpressVPN 英國倫敦**節點後,`/113` 頁面與圖片都 200,全程 PowerShell 完成 7 國、100 張圖。
+
+> 機器拓樸提醒(走方法 B 才有關係):**能寫專案檔案的是 Windows 端工具,能過 Cloudflare 的是瀏覽器**——兩者要同一台機器。所以方法 B 必須用**本機 Windows Chrome**,不能用遠端 macOS 瀏覽器(下載會落在 macOS,搬不過來;透過對話傳 base64 會塞爆上下文)。方法 A 沒這問題,因為 PowerShell 本來就在 Windows 上。
 
 ---
 
@@ -59,7 +85,58 @@ Numista 全站受 **Cloudflare** 保護:
 
 ---
 
-## 3. 核心下載流程
+## 3A. 方法 A 流程:全程 PowerShell(首選,需乾淨 IP)
+
+確認 §1.1 測試 200 後:
+
+**1) 抓型號頁 HTML 到暫存**(間隔避免限流):
+
+```powershell
+$ua='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36'
+$work="$env:TEMP\numista_html"; New-Item -ItemType Directory -Force $work | Out-Null
+foreach($id in @(113..120)){ Invoke-WebRequest -Uri "https://en.numista.com/$id" -UserAgent $ua -OutFile "$work\$id.html"; Start-Sleep -Milliseconds 250 }
+```
+
+**2) Node 解析 HTML** → 標題 + 主圖 ID（第 1 張=正面、第 2 張=反面）：
+
+```js
+const fs=require('fs');const dir=process.env.TEMP+'/numista_html';
+for(const id of [113,114]){
+  const h=fs.readFileSync(dir+'/'+id+'.html','utf8');
+  const title=(h.match(/<title>([^<]*)</)||[])[1];
+  const re=/catalogue\/photos\/([\w-]+)\/([\w.]+?)-\d+\.jpg/g;const s=[];let m;
+  while((m=re.exec(h))){const v=m[1]+'/'+m[2];if(!s.includes(v))s.push(v);}
+  console.log(id, title, s.slice(0,2));   // [folder/obverse, folder/reverse]
+}
+```
+
+非歐元幣還要取規格(`<th>Label</th><td>value</td>` 結構):
+
+```js
+const clean=s=>s.replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
+for(const k of ['Composition','Weight','Diameter','Thickness','Shape','Edge','Years']){
+  const m=h.match(new RegExp('<th>'+k+'</th>\\s*<td>([\\s\\S]*?)</td>')); if(m) console.log(k, clean(m[1]));
+}
+// 正反面描述:把 tags 換成換行後，找 "\nObverse\n<文字>"、"\nReverse\n<文字>"
+```
+
+**3) PowerShell 直接下載 `-original.jpg` 到 assets**(檔名自己命名,無亂碼問題):
+
+```powershell
+$dst='...\CoinList\assets\coin-images'; $b='https://en.numista.com/catalogue/photos'
+# $coins = 每枚 @{p='gr-eur-0-01'; f='grece'; o='<obv id>'; r='<rev id>'}
+foreach($c in $coins){ foreach($side in 'obverse','reverse'){
+  $photo = if($side -eq 'obverse'){$c.o}else{$c.r}   # ⚠ 別用 $pid(PowerShell 保留變數)
+  Invoke-WebRequest -Uri "$b/$($c.f)/$photo-original.jpg" -UserAgent $ua -OutFile "$dst\$($c.p)-$side.jpg"
+  Start-Sleep -Milliseconds 200
+}}
+```
+
+接著驗證正反面(§5)、寫資料檔(§8)、跑驗證(§9)。
+
+---
+
+## 3B. 方法 B 流程:瀏覽器 blob 下載(沒 VPN 時)
 
 ### 3.1 通過 Cloudflare
 
@@ -159,7 +236,10 @@ for($i=0;$i -lt $names.Count;$i++){ Move-Item $files[$i].FullName "$dst\$($names
 | 印尼 | `indonesie` | 印度 | `inde` |
 | 愛爾蘭 | `irlande` | 德國 | `allemagne` |
 | 東加勒比 | `oeco` | 委內瑞拉 | `venezuela` |
-| 美國 | `etats-unis`(**連字號,不是底線**) | | |
+| 美國 | `etats-unis`(**連字號,不是底線**) | 希臘 | `grece` |
+| 義大利 | `italie` | 西班牙 | `espagne` |
+| 葡萄牙 | `portugal` | 荷蘭 | `pays-bas`(連字號) |
+| 匈牙利 | `hongrie` | 瑞典 | `suede` |
 
 > 不確定 folder 時,抓任一張圖 src 看:`/(https?:\/\/[^"']*?\/photos\/[^"']+?\.jpg)/g`。
 
@@ -225,8 +305,27 @@ Numista 圖片是**收藏者上傳的照片**,有各自版權。一律:
 | `data/coins.js` | `window.COIN_DATA.jurisdictions[]`;每個 jurisdiction 有 `id, countryZh, countryEn, region, currency, code, issuer, sourceStatus, sourceIds, notes, coins[]`;每枚 coin 有 `id, denomination, value, status, dateRangeOnCoin, dateSystem, obverse, reverse, material, edge` | 陣列尾端,記得前一個 jurisdiction 後加逗號 |
 | `data/coin-specs.js` | `...group({sourceType, sourceIds, mintYear}, [[id, diameterMm, weightG, thicknessMm, shapeZh, shapeEn], ...])`;歐元可用 `euroRows("<prefix>")` | return 物件內、最後一個 group 後加逗號 |
 | `data/coin-images.js` | `"<id>": referencePair(...)`(見 §7) | COIN_IMAGES 物件尾端(在 helper 函式定義之前)、前一筆後加逗號 |
+| `data/coins-en.js` | **英文版**自由文字:`coins["<id>"] = { obverse, reverse, dateRange[, den] }`、`jurisdictionNotes["<jid>"]`。英文頁靠它顯示(見 §8.2) | `coins` 物件尾、`jurisdictionNotes` 物件尾 |
 
-**硬幣 id 慣例**:貨幣碼前綴 + 面值,小數點換 `-`。例:`mxn-0-50`、`krw-500`、`de-eur-2`、`vef-0-12-5`。
+**硬幣 id 慣例**:貨幣碼前綴 + 面值,小數點換 `-`。例:`mxn-0-50`、`krw-500`、`de-eur-2`、`vef-0-12-5`。歐元前綴用 `<國碼>-eur`(`gr-eur`、`it-eur`…)。
+
+### 8.1 批次新增整批國家:用 Node 生成器(別手刻 50 枚)
+
+加一兩枚用手動 Edit;**加整批(數十枚)時寫一支 Node 生成器**:用緊湊資料(每枚 id/面值/設計 zh+en/材質/邊緣/規格/頁面 id)一次產生四個檔的區塊,再 splice 進檔尾。
+
+- **歐元國家**:`material`/`edge`/尺寸都是標準值(`coin-specs.js` 用 `euroRows("<prefix>")`),`reverse=歐元共同面`,只有 `obverse`(國家面)逐國不同。
+- **splice 用 `lastIndexOf`/`indexOf` 找各檔的收尾 marker**(如 coins.js 的 `\n  ]\n};`),插在它前面、補逗號。
+- ⚠️ **CRLF 陷阱**:本專案檔案是 **CRLF 換行**,marker 用 `\n` 會找不到(導致插到 `};` 之後 → 語法錯)。讀檔後先 `.replace(/\r\n/g,'\n')` 正規化成 LF 再 splice、寫回。
+- **跑生成器前先備份四個資料檔**;跑完立刻 `node --check` 四個檔,壞了就還原。
+
+### 8.2 i18n:英文頁怎麼來的(務必同步)
+
+英文模式的顯示分兩條路徑,新增國家**兩條都要顧**,否則英文頁會夾雜中文:
+
+1. **自由文字**(每枚不同)→ 寫進 `data/coins-en.js`:`obverse`、`reverse`、`dateRange`(把「至今」翻成 present)、日韓等 CJK 面值用 `den`;jurisdiction 的 `notes` 寫進 `jurisdictionNotes`。
+2. **結構化值**(有限集合)→ 在 `app.js` 的對照表補齊:`materialTranslations`、`edgeTranslations`、`dateSystemTranslations`、`currencyTranslations`、`statusTranslations`、`regionTranslations`。新材質/新貨幣(如 `瑞典克朗`、`匈牙利福林`)、新邊緣若沒進表,英文模式就會 fallback 顯示中文。
+
+驗證對照表 100% 覆蓋:見 §9 的覆蓋檢查(會列出任何沒翻到的值)。
 
 ---
 
@@ -249,6 +348,11 @@ console.log('coins',coins.length,'missing',miss,'orphans',[...have].filter(f=>!r
 
 解析度盤點(Pillow):列出所有引用圖,標記 `min(寬,高) < 240px` 者。
 
+**新增國家後還要多查兩項**(否則英文頁會夾中文):
+- **英譯覆蓋**:每枚 `id` 都有 `COIN_EN.coins[id]`、每個 jurisdiction 都有 `COIN_EN.jurisdictionNotes[jid]`。
+- **對照表覆蓋**:蒐集資料中所有 distinct 的 material/edge/dateSystem/status/currency/region 值,逐一比對 `app.js` 對照表,列出沒翻到的(`MISSING -> ...`)。
+- 解析 `app.js` 對照表時也要先 `.replace(/\r\n/g,'\n')`(CRLF)。
+
 > **工具鏈**:本機 Windows 有 Node.js(`node`)。Python 用 `py` 啟動器(非 `python`),已裝 Pillow。macOS 端則無 Node、需改用 quickjs(Python)解析。
 
 ---
@@ -257,7 +361,11 @@ console.log('coins',coins.length,'missing',miss,'orphans',[...have].filter(f=>!r
 
 | 症狀 | 原因 / 解法 |
 |------|-------------|
-| **一直跳「另存新檔」視窗** | Chrome「Ask where to save each file」開著 → 關掉(§2.2)。視窗可直接按「取消」,圖通常已另存。Claude 無法代點(瀏覽器唯讀)。 |
+| **reCAPTCHA「我不是機器人」圈圈點不過** | IP 被 Cloudflare 標記。**換 VPN 節點(方法 A)**,換 IP 後通常直接放行。CAPTCHA 不可由 Claude 代解。 |
+| **方法 A:`node` splice 後語法錯、內容插到 `};` 之後** | 檔案是 **CRLF**,`\n` marker 沒找到 → 讀檔後先 `.replace(/\r\n/g,'\n')`(§8.1)。跑生成器前先備份。 |
+| **方法 A:PowerShell `$pid` 唯讀錯誤** | `$pid` 是 PowerShell 保留變數 → 改名(如 `$photo`)。 |
+| **英文頁夾雜中文** | ①漏寫 `coins-en.js`;②`app.js` 對照表沒補新 material/edge/currency 值(§8.2);③瀏覽器**快取舊 app.js** → Ctrl+F5 強制重整(測試時可換 server 埠號)。 |
+| **一直跳「另存新檔」視窗(方法 B)** | Chrome「Ask where to save each file」開著 → 關掉(§2.2)。視窗可直接按「取消」,圖通常已另存。Claude 無法代點(瀏覽器唯讀)。 |
 | **批次只下載到第 1 張 / 一部分** | ①「自動下載」未允許 → 開 Allow;②「ask where to save」開著擋住排隊 → 關掉;③ 下載太快被丟棄 → 間隔拉到 ~700–900ms。 |
 | **檔名變成亂碼 `.tmp`** | 「ask where to save」開著的舊行為 → 關掉即保留檔名;暫時可用 mtime 順序對應(§3.6)。 |
 | **重名加「(1)」後綴** | Downloads 已有同名檔 → 下載前先把舊檔移走,或改用唯一檔名。 |

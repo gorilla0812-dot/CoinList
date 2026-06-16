@@ -1064,6 +1064,558 @@ window.COIN_IMAGES = {
     "Germany 2 euro",
     "Third-party community photo from Numista (German Federal Eagle national side); see source page for photographer credit and licence",
     "third-party"
+  ),
+
+  "gr-eur-0-01": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/113",
+    "assets/coin-images/gr-eur-0-01-obverse.jpg",
+    "assets/coin-images/gr-eur-0-01-reverse.jpg",
+    "Greece 1 cent",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "gr-eur-0-02": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/114",
+    "assets/coin-images/gr-eur-0-02-obverse.jpg",
+    "assets/coin-images/gr-eur-0-02-reverse.jpg",
+    "Greece 2 cent",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "gr-eur-0-05": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/115",
+    "assets/coin-images/gr-eur-0-05-obverse.jpg",
+    "assets/coin-images/gr-eur-0-05-reverse.jpg",
+    "Greece 5 cent",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "gr-eur-0-10": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/116",
+    "assets/coin-images/gr-eur-0-10-obverse.jpg",
+    "assets/coin-images/gr-eur-0-10-reverse.jpg",
+    "Greece 10 cent",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "gr-eur-0-20": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/117",
+    "assets/coin-images/gr-eur-0-20-obverse.jpg",
+    "assets/coin-images/gr-eur-0-20-reverse.jpg",
+    "Greece 20 cent",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "gr-eur-0-50": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/118",
+    "assets/coin-images/gr-eur-0-50-obverse.jpg",
+    "assets/coin-images/gr-eur-0-50-reverse.jpg",
+    "Greece 50 cent",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "gr-eur-1": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/119",
+    "assets/coin-images/gr-eur-1-obverse.jpg",
+    "assets/coin-images/gr-eur-1-reverse.jpg",
+    "Greece 1 euro",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "gr-eur-2": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/120",
+    "assets/coin-images/gr-eur-2-obverse.jpg",
+    "assets/coin-images/gr-eur-2-reverse.jpg",
+    "Greece 2 euro",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "it-eur-0-01": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/129",
+    "assets/coin-images/it-eur-0-01-obverse.jpg",
+    "assets/coin-images/it-eur-0-01-reverse.jpg",
+    "Italy 1 cent",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "it-eur-0-02": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/130",
+    "assets/coin-images/it-eur-0-02-obverse.jpg",
+    "assets/coin-images/it-eur-0-02-reverse.jpg",
+    "Italy 2 cent",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "it-eur-0-05": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/131",
+    "assets/coin-images/it-eur-0-05-obverse.jpg",
+    "assets/coin-images/it-eur-0-05-reverse.jpg",
+    "Italy 5 cent",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "it-eur-0-10": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/132",
+    "assets/coin-images/it-eur-0-10-obverse.jpg",
+    "assets/coin-images/it-eur-0-10-reverse.jpg",
+    "Italy 10 cent",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "it-eur-0-20": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/133",
+    "assets/coin-images/it-eur-0-20-obverse.jpg",
+    "assets/coin-images/it-eur-0-20-reverse.jpg",
+    "Italy 20 cent",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "it-eur-0-50": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/134",
+    "assets/coin-images/it-eur-0-50-obverse.jpg",
+    "assets/coin-images/it-eur-0-50-reverse.jpg",
+    "Italy 50 cent",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "it-eur-1": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/135",
+    "assets/coin-images/it-eur-1-obverse.jpg",
+    "assets/coin-images/it-eur-1-reverse.jpg",
+    "Italy 1 euro",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "it-eur-2": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/136",
+    "assets/coin-images/it-eur-2-obverse.jpg",
+    "assets/coin-images/it-eur-2-reverse.jpg",
+    "Italy 2 euro",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "pt-eur-0-01": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/153",
+    "assets/coin-images/pt-eur-0-01-obverse.jpg",
+    "assets/coin-images/pt-eur-0-01-reverse.jpg",
+    "Portugal 1 cent",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "pt-eur-0-02": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/154",
+    "assets/coin-images/pt-eur-0-02-obverse.jpg",
+    "assets/coin-images/pt-eur-0-02-reverse.jpg",
+    "Portugal 2 cent",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "pt-eur-0-05": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/155",
+    "assets/coin-images/pt-eur-0-05-obverse.jpg",
+    "assets/coin-images/pt-eur-0-05-reverse.jpg",
+    "Portugal 5 cent",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "pt-eur-0-10": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/156",
+    "assets/coin-images/pt-eur-0-10-obverse.jpg",
+    "assets/coin-images/pt-eur-0-10-reverse.jpg",
+    "Portugal 10 cent",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "pt-eur-0-20": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/157",
+    "assets/coin-images/pt-eur-0-20-obverse.jpg",
+    "assets/coin-images/pt-eur-0-20-reverse.jpg",
+    "Portugal 20 cent",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "pt-eur-0-50": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/158",
+    "assets/coin-images/pt-eur-0-50-obverse.jpg",
+    "assets/coin-images/pt-eur-0-50-reverse.jpg",
+    "Portugal 50 cent",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "pt-eur-1": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/159",
+    "assets/coin-images/pt-eur-1-obverse.jpg",
+    "assets/coin-images/pt-eur-1-reverse.jpg",
+    "Portugal 1 euro",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "pt-eur-2": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/160",
+    "assets/coin-images/pt-eur-2-obverse.jpg",
+    "assets/coin-images/pt-eur-2-reverse.jpg",
+    "Portugal 2 euro",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "nl-eur-0-01": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/54955",
+    "assets/coin-images/nl-eur-0-01-obverse.jpg",
+    "assets/coin-images/nl-eur-0-01-reverse.jpg",
+    "Netherlands 1 cent",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "nl-eur-0-02": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/54954",
+    "assets/coin-images/nl-eur-0-02-obverse.jpg",
+    "assets/coin-images/nl-eur-0-02-reverse.jpg",
+    "Netherlands 2 cent",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "nl-eur-0-05": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/54953",
+    "assets/coin-images/nl-eur-0-05-obverse.jpg",
+    "assets/coin-images/nl-eur-0-05-reverse.jpg",
+    "Netherlands 5 cent",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "nl-eur-0-10": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/54956",
+    "assets/coin-images/nl-eur-0-10-obverse.jpg",
+    "assets/coin-images/nl-eur-0-10-reverse.jpg",
+    "Netherlands 10 cent",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "nl-eur-0-20": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/54957",
+    "assets/coin-images/nl-eur-0-20-obverse.jpg",
+    "assets/coin-images/nl-eur-0-20-reverse.jpg",
+    "Netherlands 20 cent",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "nl-eur-0-50": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/54958",
+    "assets/coin-images/nl-eur-0-50-obverse.jpg",
+    "assets/coin-images/nl-eur-0-50-reverse.jpg",
+    "Netherlands 50 cent",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "nl-eur-1": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/54959",
+    "assets/coin-images/nl-eur-1-obverse.jpg",
+    "assets/coin-images/nl-eur-1-reverse.jpg",
+    "Netherlands 1 euro",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "nl-eur-2": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/54960",
+    "assets/coin-images/nl-eur-2-obverse.jpg",
+    "assets/coin-images/nl-eur-2-reverse.jpg",
+    "Netherlands 2 euro",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "es-eur-0-01": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/81",
+    "assets/coin-images/es-eur-0-01-obverse.jpg",
+    "assets/coin-images/es-eur-0-01-reverse.jpg",
+    "Spain 1 cent",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "es-eur-0-02": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/82",
+    "assets/coin-images/es-eur-0-02-obverse.jpg",
+    "assets/coin-images/es-eur-0-02-reverse.jpg",
+    "Spain 2 cent",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "es-eur-0-05": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/83",
+    "assets/coin-images/es-eur-0-05-obverse.jpg",
+    "assets/coin-images/es-eur-0-05-reverse.jpg",
+    "Spain 5 cent",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "es-eur-0-10": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/84",
+    "assets/coin-images/es-eur-0-10-obverse.jpg",
+    "assets/coin-images/es-eur-0-10-reverse.jpg",
+    "Spain 10 cent",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "es-eur-0-20": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/85",
+    "assets/coin-images/es-eur-0-20-obverse.jpg",
+    "assets/coin-images/es-eur-0-20-reverse.jpg",
+    "Spain 20 cent",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "es-eur-0-50": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/86",
+    "assets/coin-images/es-eur-0-50-obverse.jpg",
+    "assets/coin-images/es-eur-0-50-reverse.jpg",
+    "Spain 50 cent",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "es-eur-1": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/69469",
+    "assets/coin-images/es-eur-1-obverse.jpg",
+    "assets/coin-images/es-eur-1-reverse.jpg",
+    "Spain 1 euro",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "es-eur-2": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/69470",
+    "assets/coin-images/es-eur-2-obverse.jpg",
+    "assets/coin-images/es-eur-2-reverse.jpg",
+    "Spain 2 euro",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "sek-1": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/88649",
+    "assets/coin-images/sek-1-obverse.jpg",
+    "assets/coin-images/sek-1-reverse.jpg",
+    "Sweden 1 krona",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "sek-2": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/88650",
+    "assets/coin-images/sek-2-obverse.jpg",
+    "assets/coin-images/sek-2-reverse.jpg",
+    "Sweden 2 kronor",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "sek-5": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/88651",
+    "assets/coin-images/sek-5-obverse.jpg",
+    "assets/coin-images/sek-5-reverse.jpg",
+    "Sweden 5 kronor",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "sek-10": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/2750",
+    "assets/coin-images/sek-10-obverse.jpg",
+    "assets/coin-images/sek-10-reverse.jpg",
+    "Sweden 10 kronor",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "huf-5": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/1998",
+    "assets/coin-images/huf-5-obverse.jpg",
+    "assets/coin-images/huf-5-reverse.jpg",
+    "Hungary 5 forint",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "huf-10": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/810",
+    "assets/coin-images/huf-10-obverse.jpg",
+    "assets/coin-images/huf-10-reverse.jpg",
+    "Hungary 10 forint",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "huf-20": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/809",
+    "assets/coin-images/huf-20-obverse.jpg",
+    "assets/coin-images/huf-20-reverse.jpg",
+    "Hungary 20 forint",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "huf-50": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/808",
+    "assets/coin-images/huf-50-obverse.jpg",
+    "assets/coin-images/huf-50-reverse.jpg",
+    "Hungary 50 forint",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "huf-100": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/807",
+    "assets/coin-images/huf-100-obverse.jpg",
+    "assets/coin-images/huf-100-reverse.jpg",
+    "Hungary 100 forint",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "huf-200": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/7641",
+    "assets/coin-images/huf-200-obverse.jpg",
+    "assets/coin-images/huf-200-reverse.jpg",
+    "Hungary 200 forint",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+
+  "fr-eur-0-01": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/97",
+    "assets/coin-images/fr-eur-0-01-obverse.jpg",
+    "assets/coin-images/fr-eur-0-01-reverse.jpg",
+    "France 1 cent",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "fr-eur-0-02": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/98",
+    "assets/coin-images/fr-eur-0-02-obverse.jpg",
+    "assets/coin-images/fr-eur-0-02-reverse.jpg",
+    "France 2 cent",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "fr-eur-0-05": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/99",
+    "assets/coin-images/fr-eur-0-05-obverse.jpg",
+    "assets/coin-images/fr-eur-0-05-reverse.jpg",
+    "France 5 cent",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "fr-eur-0-10": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/100",
+    "assets/coin-images/fr-eur-0-10-obverse.jpg",
+    "assets/coin-images/fr-eur-0-10-reverse.jpg",
+    "France 10 cent",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "fr-eur-0-20": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/101",
+    "assets/coin-images/fr-eur-0-20-obverse.jpg",
+    "assets/coin-images/fr-eur-0-20-reverse.jpg",
+    "France 20 cent",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "fr-eur-0-50": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/102",
+    "assets/coin-images/fr-eur-0-50-obverse.jpg",
+    "assets/coin-images/fr-eur-0-50-reverse.jpg",
+    "France 50 cent",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "fr-eur-1": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/103",
+    "assets/coin-images/fr-eur-1-obverse.jpg",
+    "assets/coin-images/fr-eur-1-reverse.jpg",
+    "France 1 euro",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "fr-eur-2": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/104",
+    "assets/coin-images/fr-eur-2-obverse.jpg",
+    "assets/coin-images/fr-eur-2-reverse.jpg",
+    "France 2 euro",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+
+  "irr-250": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/11584",
+    "assets/coin-images/irr-250-obverse.jpg",
+    "assets/coin-images/irr-250-reverse.jpg",
+    "Iran 250 rials",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "irr-500": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/11585",
+    "assets/coin-images/irr-500-obverse.jpg",
+    "assets/coin-images/irr-500-reverse.jpg",
+    "Iran 500 rials",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "irr-1000": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/11586",
+    "assets/coin-images/irr-1000-obverse.jpg",
+    "assets/coin-images/irr-1000-reverse.jpg",
+    "Iran 1000 rials",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
   )
 };
 

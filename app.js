@@ -219,7 +219,13 @@ const currencyTranslations = {
   瑞士法郎: "Swiss franc",
   墨西哥披索: "Mexican peso",
   巴西雷亞爾: "Brazilian real",
-  東加勒比元: "East Caribbean dollar"
+  東加勒比元: "East Caribbean dollar",
+  新臺幣: "New Taiwan dollar",
+  澳元: "Australian dollar",
+  玻利瓦爾: "Bolívar",
+  瑞典克朗: "Swedish krona",
+  匈牙利福林: "Hungarian forint",
+  伊朗里亞爾: "Iranian rial"
 };
 
 const statusTranslations = {
@@ -235,8 +241,89 @@ const statusTranslations = {
   "流通中但低面額": "In circulation, low denomination",
   "流通中；新鑄政策需逐年核對": "In circulation; minting policy needs yearly review",
   "流通中；部分國家現金交易四捨五入": "In circulation; some countries round cash transactions",
-  "較少見": "Less common"
+  "較少見": "Less common",
+  "已退出流通（2018）": "Demonetized (2018)",
+  "流通中（惡性通膨下罕用）": "In circulation (rarely used under hyperinflation)"
 };
+
+const materialTranslations = {
+  銅鋅錫合金: "Copper-zinc-tin alloy",
+  銅鎳鋁合金: "Copper-nickel-aluminium alloy",
+  白銅: "Cupronickel",
+  雙金屬: "Bimetallic",
+  鋁青銅: "Aluminium bronze",
+  鋁: "Aluminium",
+  黃銅: "Brass",
+  青銅: "Bronze",
+  雙色包覆: "Bicolor clad",
+  銅包鋁: "Copper-clad aluminium",
+  銅鋅鎳合金: "Copper-zinc-nickel alloy",
+  鍍黃銅鋼: "Brass-plated steel",
+  鍍鎳鋼: "Nickel-plated steel",
+  雙金屬鍍鋼: "Bimetallic plated steel",
+  鎳黃銅: "Nickel-brass",
+  不鏽鋼: "Stainless steel",
+  鎳黃銅包銅: "Nickel-brass-clad copper",
+  鎳鍍鋼: "Nickel-plated steel",
+  鍍銅鋼: "Copper-plated steel",
+  白銅包銅: "Cupronickel-clad copper",
+  鍍銅鋅芯: "Copper-plated zinc core",
+  銅鎳: "Copper-nickel",
+  銅鎳包覆: "Copper-nickel clad",
+  錳黃銅包覆: "Manganese-brass clad",
+  北歐金: "Nordic gold",
+  "雙金屬（不鏽鋼環、鋁青銅心）": "Bimetallic (stainless steel ring, aluminium bronze centre)",
+  "雙金屬（鋁青銅環、白銅合金心；舊版 1997-2003 為純銀心）": "Bimetallic (aluminium bronze ring, cupronickel centre; older 1997–2003 had a silver centre)",
+  鍍青銅鋼: "Bronze-plated steel",
+  "不鏽鋼（2002 年起；1998-2001 為白銅）": "Stainless steel (from 2002; cupronickel in 1998–2001)",
+  "雙金屬（不鏽鋼心、鍍青銅鋼環；1998-2001 為白銅心、鎳銀環）": "Bimetallic (stainless steel centre, bronze-plated steel ring; cupronickel centre and nickel-silver ring in 1998–2001)",
+  "白銅（後期改鍍鎳鋼）": "Cupronickel (later changed to nickel-plated steel)",
+  "雙金屬（白銅芯／鋁青銅環）": "Bimetallic (cupronickel centre / aluminium bronze ring)",
+  "雙金屬（鍍鎳鋼芯／鍍黃銅鋼環）": "Bimetallic (nickel-plated steel centre / brass-plated steel ring)",
+  "雙金屬（黃銅鍍鋼芯／鎳鍍鋼環）": "Bimetallic (brass-plated steel centre / nickel-plated steel ring)",
+  "雙金屬（白銅芯／鎳黃銅環）": "Bimetallic (cupronickel centre / nickel-brass ring)",
+  鋁鎳青銅: "Aluminium-nickel bronze",
+  鋁黃銅: "Aluminium brass"
+};
+
+const edgeTranslations = {
+  平邊: "Plain",
+  齒邊: "Reeded",
+  "平邊，中孔": "Plain, centre hole",
+  "齒邊，中孔": "Reeded, centre hole",
+  異形斜齒: "Variable oblique reeding",
+  間斷齒邊: "Interrupted reeding",
+  微扇形邊: "Slightly scalloped",
+  扇形: "Scalloped",
+  安全齒邊: "Security reeding",
+  "交替平/齒邊": "Alternating plain and reeded",
+  九凹口西班牙花形: "Spanish flower with nine indentations",
+  九邊形: "Nine-sided",
+  刻字邊: "Lettered",
+  十一邊形: "Eleven-sided",
+  七邊形: "Seven-sided",
+  "12 邊形、微刻": "Twelve-sided, micro-lettered",
+  溝槽平邊: "Grooved plain",
+  細齒邊: "Finely reeded",
+  西班牙花形: "Spanish flower",
+  "刻字邊，各國不同": "Lettered, varies by country",
+  十二邊形: "Twelve-sided",
+  "刻字 DOMINUS PROVIDEBIT": "Lettered: DOMINUS PROVIDEBIT",
+  "刻字 ORDEM E PROGRESSO BRASIL": "Lettered: ORDEM E PROGRESSO BRASIL",
+  平齒交替邊: "Alternating plain and reeded segments",
+  光邊: "Plain (smooth)"
+};
+
+const dateSystemTranslations = {
+  民國紀年: "ROC era",
+  日本年號: "Japanese era",
+  西元: "Gregorian",
+  佛曆: "Thai Buddhist Era",
+  伊朗陽曆: "Solar Hijri"
+};
+
+const coinEn = (window.COIN_EN && window.COIN_EN.coins) || {};
+const notesEn = (window.COIN_EN && window.COIN_EN.jurisdictionNotes) || {};
 
 const sourceById = new Map(data.sources.map((source) => [source.id, source]));
 const jurisdictions = data.jurisdictions;
@@ -499,6 +586,14 @@ function searchable(row) {
     row.reverse,
     row.material,
     row.edge,
+    coinEn[row.id]?.den,
+    coinEn[row.id]?.obverse,
+    coinEn[row.id]?.reverse,
+    coinEn[row.id]?.dateRange,
+    materialTranslations[row.material],
+    edgeTranslations[row.edge],
+    dateSystemTranslations[row.dateSystem],
+    notesEn[row.jurisdictionId],
     row.issuer,
     row.images?.sourceLabel,
     row.specs?.shapeZh,
@@ -603,16 +698,16 @@ function coinCard(row) {
     <button class="coin-card ${tone} ${active}" type="button" data-id="${escapeAttr(row.id)}">
       ${cardVisual(row)}
       <div class="coin-meta">
-        <h3>${escapeHtml(row.denomination)}</h3>
+        <h3>${escapeHtml(denominationText(row))}</h3>
         <div class="country-line">${escapeHtml(countryLabel(row))} · ${escapeHtml(currencyLabel(row))}</div>
         <div class="pill-row">
-          <span class="pill">${escapeHtml(row.dateRangeOnCoin)}</span>
+          <span class="pill">${escapeHtml(dateRangeText(row))}</span>
           <span class="pill">${escapeHtml(statusLabel(row.status))}</span>
           ${sizePill(row)}
           ${mintYearPill(row)}
           ${warning}
         </div>
-        <p class="motif">${escapeHtml(row.obverse)} / ${escapeHtml(row.reverse)}</p>
+        <p class="motif">${escapeHtml(obverseText(row))} / ${escapeHtml(reverseText(row))}</p>
       </div>
     </button>
   `;
@@ -631,7 +726,7 @@ function cardVisual(row) {
   }
   return `
     <div class="coin-visual">
-      <div class="coin-face">${shortLabel(row.denomination)}</div>
+      <div class="coin-face">${shortLabel(denominationText(row))}</div>
       <div class="coin-face reverse">${shortLabel(row.code)}</div>
     </div>
   `;
@@ -687,14 +782,14 @@ function tableRow(row) {
   return `
     <tr data-id="${escapeAttr(row.id)}">
       <td>${escapeHtml(countryLabel(row))}<br><small>${escapeHtml(row.code)} · ${escapeHtml(regionLabel(row.region))}</small></td>
-      <td><strong>${escapeHtml(row.denomination)}</strong><br><small>${escapeHtml(statusLabel(row.status))}</small></td>
+      <td><strong>${escapeHtml(denominationText(row))}</strong><br><small>${escapeHtml(statusLabel(row.status))}</small></td>
       <td>${escapeHtml(imageStatusLabel(row))}</td>
       <td>${escapeHtml(formatCoinSize(row))}</td>
       <td>${escapeHtml(mintYearLabel(row))}</td>
-      <td>${escapeHtml(row.dateRangeOnCoin)}<br><small>${escapeHtml(row.dateSystem)}</small></td>
-      <td>${escapeHtml(row.obverse)}</td>
-      <td>${escapeHtml(row.reverse)}</td>
-      <td>${escapeHtml(row.material)}<br><small>${escapeHtml(row.edge)}</small></td>
+      <td>${escapeHtml(dateRangeText(row))}<br><small>${escapeHtml(dateSystemLabel(row.dateSystem))}</small></td>
+      <td>${escapeHtml(obverseText(row))}</td>
+      <td>${escapeHtml(reverseText(row))}</td>
+      <td>${escapeHtml(materialLabel(row))}<br><small>${escapeHtml(edgeLabel(row))}</small></td>
       <td>${escapeHtml(sourceStatusLabel(row.sourceStatus))}</td>
     </tr>
   `;
@@ -731,11 +826,11 @@ function scaleCoin(row) {
   const tone = getTone(row);
   const active = state.selectedId === row.id ? "active" : "";
   const px = Math.round(row.specs.diameterMm * SCALE_PX_PER_MM);
-  const title = `${countryLabel(row)} ${row.denomination}`;
+  const title = `${countryLabel(row)} ${denominationText(row)}`;
   return `
     <button class="scale-coin ${tone} ${active}" type="button" data-id="${escapeAttr(row.id)}" title="${escapeAttr(title)}">
-      <span class="scale-disc" style="width:${px}px;height:${px}px;">${shortLabel(row.denomination)}</span>
-      <span class="scale-caption">${escapeHtml(row.denomination)}<br><small>${escapeHtml(formatMm(row.specs.diameterMm))}</small></span>
+      <span class="scale-disc" style="width:${px}px;height:${px}px;">${shortLabel(denominationText(row))}</span>
+      <span class="scale-caption">${escapeHtml(denominationText(row))}<br><small>${escapeHtml(formatMm(row.specs.diameterMm))}</small></span>
     </button>
   `;
 }
@@ -773,7 +868,7 @@ function renderDetail(filteredRows) {
 
   els.detailPanel.innerHTML = `
     ${detailImages(selected)}
-    <h2>${escapeHtml(selected.denomination)}</h2>
+    <h2>${escapeHtml(denominationText(selected))}</h2>
     <p class="country-line">${escapeHtml(countryLabel(selected))} · ${escapeHtml(currencyLabel(selected))} · ${escapeHtml(selected.code)}</p>
     <div class="pill-row">
       <span class="pill">${escapeHtml(statusLabel(selected.status))}</span>
@@ -784,12 +879,12 @@ function renderDetail(filteredRows) {
     </div>
     <h3>${escapeHtml(t("patternAndDate"))}</h3>
     <div class="detail-list">
-      ${detailRow(t("coinDateRange"), selected.dateRangeOnCoin)}
-      ${detailRow(t("dateSystem"), selected.dateSystem)}
-      ${detailRow(t("obverse"), selected.obverse)}
-      ${detailRow(t("reverse"), selected.reverse)}
-      ${detailRow(t("material"), selected.material)}
-      ${detailRow(t("edge"), selected.edge)}
+      ${detailRow(t("coinDateRange"), dateRangeText(selected))}
+      ${detailRow(t("dateSystem"), dateSystemLabel(selected.dateSystem))}
+      ${detailRow(t("obverse"), obverseText(selected))}
+      ${detailRow(t("reverse"), reverseText(selected))}
+      ${detailRow(t("material"), materialLabel(selected))}
+      ${detailRow(t("edge"), edgeLabel(selected))}
     </div>
     <h3>${escapeHtml(t("specs"))}</h3>
     <div class="detail-list">
@@ -803,7 +898,7 @@ function renderDetail(filteredRows) {
     <h3>${escapeHtml(t("issueData"))}</h3>
     <div class="detail-list">
       ${detailRow(t("issuer"), selected.issuer)}
-      ${detailRow(t("dataNotes"), selected.jurisdictionNotes)}
+      ${detailRow(t("dataNotes"), notesText(selected))}
     </div>
     <h3>${escapeHtml(t("sources"))}</h3>
     <div class="source-links">${sourceLinks}</div>
@@ -1006,6 +1101,38 @@ function statusLabel(status) {
   return state.language === "en" ? statusTranslations[status] || status : status;
 }
 
+function materialLabel(coin) {
+  return state.language === "en" ? materialTranslations[coin.material] || coin.material : coin.material;
+}
+
+function edgeLabel(coin) {
+  return state.language === "en" ? edgeTranslations[coin.edge] || coin.edge : coin.edge;
+}
+
+function dateSystemLabel(value) {
+  return state.language === "en" ? dateSystemTranslations[value] || value : value;
+}
+
+function obverseText(row) {
+  return state.language === "en" && coinEn[row.id]?.obverse ? coinEn[row.id].obverse : row.obverse;
+}
+
+function reverseText(row) {
+  return state.language === "en" && coinEn[row.id]?.reverse ? coinEn[row.id].reverse : row.reverse;
+}
+
+function dateRangeText(row) {
+  return state.language === "en" && coinEn[row.id]?.dateRange ? coinEn[row.id].dateRange : row.dateRangeOnCoin;
+}
+
+function notesText(row) {
+  return state.language === "en" && notesEn[row.jurisdictionId] ? notesEn[row.jurisdictionId] : row.jurisdictionNotes;
+}
+
+function denominationText(row) {
+  return state.language === "en" && coinEn[row.id]?.den ? coinEn[row.id].den : row.denomination;
+}
+
 function sourceStatusLabel(status) {
   if (status === "official") return t("officialSource");
   if (status === "secondary") return t("secondarySource");
@@ -1074,6 +1201,13 @@ function csvValue(row, key) {
   if (key === "coinSize") return formatCoinSize(row);
   if (key === "mintYear") return mintYearLabel(row);
   if (key === "specSource") return specSourceLabel(row.specs);
+  if (key === "denomination") return denominationText(row);
+  if (key === "obverse") return obverseText(row);
+  if (key === "reverse") return reverseText(row);
+  if (key === "material") return materialLabel(row);
+  if (key === "edge") return edgeLabel(row);
+  if (key === "dateRangeOnCoin") return dateRangeText(row);
+  if (key === "dateSystem") return dateSystemLabel(row.dateSystem);
   return row[key];
 }
 

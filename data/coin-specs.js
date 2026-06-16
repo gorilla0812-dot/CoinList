@@ -10,7 +10,8 @@ window.COIN_SPECS = (() => {
     japaneseEra: yes("幣面", "coin face", "有，採日本年號。", "Yes, shown using the Japanese era year."),
     thaiBuddhist: yes("幣面", "coin face", "有，採泰國佛曆年份。", "Yes, shown using the Thai Buddhist Era year."),
     euroNational: yes("各國面", "national side", "有，年份在各國面；通用面本身通常不顯示年份。", "Yes, on the national side; the common side normally does not show the year."),
-    edge: yes("邊緣", "edge", "有，年份在幣邊刻字。", "Yes, shown in the edge inscription.")
+    edge: yes("邊緣", "edge", "有，年份在幣邊刻字。", "Yes, shown in the edge inscription."),
+    solarHijri: yes("幣面", "coin face", "有，採伊朗太陽曆年份。", "Yes, shown using the Solar Hijri (Iranian) calendar year.")
   };
 
   return {
@@ -233,6 +234,58 @@ window.COIN_SPECS = (() => {
         ["vef-1", 24, 8.04, 2.54, "圓形雙金屬", "Round bimetallic"],
         ["ves-0-50", 22, 4.3, 1.8, "圓形", "Round"],
         ["ves-1", 24, 8.08, null, "圓形雙金屬", "Round bimetallic"]
+      ]
+    ),
+    ...group(
+      { sourceType: secondary, sourceIds: ["numista"], mintYear: mintYear.gregorianObverse },
+      euroRows("gr-eur")
+    ),
+    ...group(
+      { sourceType: secondary, sourceIds: ["numista"], mintYear: mintYear.gregorianObverse },
+      euroRows("it-eur")
+    ),
+    ...group(
+      { sourceType: secondary, sourceIds: ["numista"], mintYear: mintYear.gregorianObverse },
+      euroRows("pt-eur")
+    ),
+    ...group(
+      { sourceType: secondary, sourceIds: ["numista"], mintYear: mintYear.gregorianObverse },
+      euroRows("nl-eur")
+    ),
+    ...group(
+      { sourceType: secondary, sourceIds: ["numista"], mintYear: mintYear.gregorianObverse },
+      euroRows("es-eur")
+    ),
+    ...group(
+      { sourceType: secondary, sourceIds: ["numista"], mintYear: mintYear.gregorianObverse },
+      [
+        ["sek-1", 19.5, 3.6, 1.8, "圓形", "Round"],
+        ["sek-2", 22.5, 4.8, 1.8, "圓形", "Round"],
+        ["sek-5", 23.75, 6.1, 2, "圓形", "Round"],
+        ["sek-10", 20.5, 6.6, 2.9, "圓形", "Round"]
+      ]
+    ),
+    ...group(
+      { sourceType: secondary, sourceIds: ["numista"], mintYear: mintYear.gregorianObverse },
+      [
+        ["huf-5", 21.2, 4.2, 1.6, "圓形", "Round"],
+        ["huf-10", 24.8, 6.1, 1.3, "圓形", "Round"],
+        ["huf-20", 26.3, 6.9, 1.9, "圓形", "Round"],
+        ["huf-50", 27.4, 7.6, 1.7, "圓形", "Round"],
+        ["huf-100", 23.8, 8, 2.2, "圓形雙金屬", "Round bimetallic"],
+        ["huf-200", 28.3, 9, 2, "圓形雙金屬", "Round bimetallic"]
+      ]
+    ),
+    ...group(
+      { sourceType: secondary, sourceIds: ["numista"], mintYear: mintYear.gregorianObverse },
+      euroRows("fr-eur")
+    ),
+    ...group(
+      { sourceType: secondary, sourceIds: ["numista"], mintYear: mintYear.solarHijri },
+      [
+        ["irr-250", 18.8, 2.8, null, "圓形", "Round"],
+        ["irr-500", 21, 3.9, 1.66, "圓形", "Round"],
+        ["irr-1000", 23.7, 5.8, 1.9, "圓形", "Round"]
       ]
     )
   };
