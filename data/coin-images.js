@@ -49,76 +49,96 @@ window.COIN_IMAGES = {
     "NT$50"
   ),
 
-  "sgd-0-05": localOfficialPair(
-    "Monetary Authority of Singapore",
-    "https://www.mas.gov.sg/currency/circulation-currency/circulation-currency-coins",
+  "sgd-0-05": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/42894",
     "assets/coin-images/sgd-0-05-obverse.jpg",
     "assets/coin-images/sgd-0-05-reverse.jpg",
-    "Singapore 5 cents"
+    "Singapore 5 cents",
+    "Third-party community photo from Numista (third series, 2013-); see source page for photographer credit and licence",
+    "third-party"
   ),
-  "sgd-0-10": localOfficialPair(
-    "Monetary Authority of Singapore",
-    "https://www.mas.gov.sg/currency/circulation-currency/circulation-currency-coins",
+  "sgd-0-10": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/42895",
     "assets/coin-images/sgd-0-10-obverse.jpg",
     "assets/coin-images/sgd-0-10-reverse.jpg",
-    "Singapore 10 cents"
+    "Singapore 10 cents",
+    "Third-party community photo from Numista (third series, 2013-); see source page for photographer credit and licence",
+    "third-party"
   ),
-  "sgd-0-20": localOfficialPair(
-    "Monetary Authority of Singapore",
-    "https://www.mas.gov.sg/currency/circulation-currency/circulation-currency-coins",
+  "sgd-0-20": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/42896",
     "assets/coin-images/sgd-0-20-obverse.jpg",
     "assets/coin-images/sgd-0-20-reverse.jpg",
-    "Singapore 20 cents"
+    "Singapore 20 cents",
+    "Third-party community photo from Numista (third series, 2013-); see source page for photographer credit and licence",
+    "third-party"
   ),
-  "sgd-0-50": localOfficialPair(
-    "Monetary Authority of Singapore",
-    "https://www.mas.gov.sg/currency/circulation-currency/circulation-currency-coins",
+  "sgd-0-50": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/42897",
     "assets/coin-images/sgd-0-50-obverse.jpg",
     "assets/coin-images/sgd-0-50-reverse.jpg",
-    "Singapore 50 cents"
+    "Singapore 50 cents",
+    "Third-party community photo from Numista (third series, 2013-); see source page for photographer credit and licence",
+    "third-party"
   ),
-  "sgd-1": localOfficialPair(
-    "Monetary Authority of Singapore",
-    "https://www.mas.gov.sg/currency/circulation-currency/circulation-currency-coins",
+  "sgd-1": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/42898",
     "assets/coin-images/sgd-1-obverse.jpg",
     "assets/coin-images/sgd-1-reverse.jpg",
-    "Singapore 1 dollar"
+    "Singapore 1 dollar",
+    "Third-party community photo from Numista (third series, 2013-); see source page for photographer credit and licence",
+    "third-party"
   ),
 
-  "jpy-1": officialPair(
-    "Japan Ministry of Finance",
-    "https://www.mof.go.jp/english/policy/currency/coin/circulating_coins/list.htm",
+  "jpy-1": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/5437",
     "assets/coin-images/jpy-1-obverse.jpg",
     "assets/coin-images/jpy-1-reverse.jpg",
-    "1 yen"
+    "1 yen",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
   ),
-  "jpy-5": officialPair(
-    "Japan Ministry of Finance",
-    "https://www.mof.go.jp/english/policy/currency/coin/circulating_coins/list.htm",
+  "jpy-5": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/2676",
     "assets/coin-images/jpy-5-obverse.jpg",
     "assets/coin-images/jpy-5-reverse.jpg",
-    "5 yen"
+    "5 yen",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
   ),
-  "jpy-10": officialPair(
-    "Japan Ministry of Finance",
-    "https://www.mof.go.jp/english/policy/currency/coin/circulating_coins/list.htm",
+  "jpy-10": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/3047",
     "assets/coin-images/jpy-10-obverse.jpg",
     "assets/coin-images/jpy-10-reverse.jpg",
-    "10 yen"
+    "10 yen",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
   ),
-  "jpy-50": officialPair(
-    "Japan Ministry of Finance",
-    "https://www.mof.go.jp/english/policy/currency/coin/circulating_coins/list.htm",
+  "jpy-50": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/1026",
     "assets/coin-images/jpy-50-obverse.jpg",
     "assets/coin-images/jpy-50-reverse.jpg",
-    "50 yen"
+    "50 yen",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
   ),
-  "jpy-100": officialPair(
-    "Japan Ministry of Finance",
-    "https://www.mof.go.jp/english/policy/currency/coin/circulating_coins/list.htm",
+  "jpy-100": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/1589",
     "assets/coin-images/jpy-100-obverse.jpg",
     "assets/coin-images/jpy-100-reverse.jpg",
-    "100 yen"
+    "100 yen",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
   ),
   "jpy-500": officialPair(
     "Japan Ministry of Finance",
@@ -128,47 +148,59 @@ window.COIN_IMAGES = {
     "500 yen bicolor clad"
   ),
 
-  "krw-1": officialPair(
-    "Bank of Korea",
-    "https://www.bok.or.kr/eng/main/contents.do?menuNo=400113",
+  "krw-1": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/2732",
     "assets/coin-images/krw-1-obverse.jpg",
     "assets/coin-images/krw-1-reverse.jpg",
-    "1 won"
+    "1 won",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
   ),
-  "krw-5": officialPair(
-    "Bank of Korea",
-    "https://www.bok.or.kr/eng/main/contents.do?menuNo=400113",
+  "krw-5": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/9657",
     "assets/coin-images/krw-5-obverse.jpg",
     "assets/coin-images/krw-5-reverse.jpg",
-    "5 won"
+    "5 won",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
   ),
-  "krw-10": officialPair(
-    "Bank of Korea",
-    "https://www.bok.or.kr/eng/main/contents.do?menuNo=400113",
+  "krw-10": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/978",
     "assets/coin-images/krw-10-obverse.jpg",
     "assets/coin-images/krw-10-reverse.jpg",
-    "10 won"
+    "10 won",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
   ),
-  "krw-50": officialPair(
-    "Bank of Korea",
-    "https://www.bok.or.kr/eng/main/contents.do?menuNo=400113",
+  "krw-50": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/1653",
     "assets/coin-images/krw-50-obverse.jpg",
     "assets/coin-images/krw-50-reverse.jpg",
-    "50 won"
+    "50 won",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
   ),
-  "krw-100": officialPair(
-    "Bank of Korea",
-    "https://www.bok.or.kr/eng/main/contents.do?menuNo=400113",
+  "krw-100": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/1052",
     "assets/coin-images/krw-100-obverse.jpg",
     "assets/coin-images/krw-100-reverse.jpg",
-    "100 won"
+    "100 won",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
   ),
-  "krw-500": officialPair(
-    "Bank of Korea",
-    "https://www.bok.or.kr/eng/main/contents.do?menuNo=400113",
+  "krw-500": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/1652",
     "assets/coin-images/krw-500-obverse.jpg",
     "assets/coin-images/krw-500-reverse.jpg",
-    "500 won"
+    "500 won",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
   ),
 
   "aud-0-05": ramPair("Australia 5 cents", "assets/coin-images/aud-0-05-reverse.jpg"),
@@ -227,61 +259,77 @@ window.COIN_IMAGES = {
     "2 euro common side"
   ),
 
-  "ie-eur-0-01": officialPair(
-    "Central Bank of Ireland",
-    "https://www.centralbank.ie/consumer-hub/notes-and-coins/euro-coins",
+  "ie-eur-0-01": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/121",
     "assets/coin-images/ie-eur-0-01-obverse.jpg",
     "assets/coin-images/ie-eur-0-01-reverse.jpg",
-    "Ireland 1 cent"
+    "Ireland 1 cent",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
   ),
-  "ie-eur-0-02": officialPair(
-    "Central Bank of Ireland",
-    "https://www.centralbank.ie/consumer-hub/notes-and-coins/euro-coins",
+  "ie-eur-0-02": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/122",
     "assets/coin-images/ie-eur-0-02-obverse.jpg",
     "assets/coin-images/ie-eur-0-02-reverse.jpg",
-    "Ireland 2 cent"
+    "Ireland 2 cent",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
   ),
-  "ie-eur-0-05": officialPair(
-    "Central Bank of Ireland",
-    "https://www.centralbank.ie/consumer-hub/notes-and-coins/euro-coins",
+  "ie-eur-0-05": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/123",
     "assets/coin-images/ie-eur-0-05-obverse.jpg",
     "assets/coin-images/ie-eur-0-05-reverse.jpg",
-    "Ireland 5 cent"
+    "Ireland 5 cent",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
   ),
-  "ie-eur-0-10": officialPair(
-    "Central Bank of Ireland",
-    "https://www.centralbank.ie/consumer-hub/notes-and-coins/euro-coins",
+  "ie-eur-0-10": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/124",
     "assets/coin-images/ie-eur-0-10-obverse.jpg",
     "assets/coin-images/ie-eur-0-10-reverse.jpg",
-    "Ireland 10 cent"
+    "Ireland 10 cent",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
   ),
-  "ie-eur-0-20": officialPair(
-    "Central Bank of Ireland",
-    "https://www.centralbank.ie/consumer-hub/notes-and-coins/euro-coins",
+  "ie-eur-0-20": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/125",
     "assets/coin-images/ie-eur-0-20-obverse.jpg",
     "assets/coin-images/ie-eur-0-20-reverse.jpg",
-    "Ireland 20 cent"
+    "Ireland 20 cent",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
   ),
-  "ie-eur-0-50": officialPair(
-    "Central Bank of Ireland",
-    "https://www.centralbank.ie/consumer-hub/notes-and-coins/euro-coins",
+  "ie-eur-0-50": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/126",
     "assets/coin-images/ie-eur-0-50-obverse.jpg",
     "assets/coin-images/ie-eur-0-50-reverse.jpg",
-    "Ireland 50 cent"
+    "Ireland 50 cent",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
   ),
-  "ie-eur-1": officialPair(
-    "Central Bank of Ireland",
-    "https://www.centralbank.ie/consumer-hub/notes-and-coins/euro-coins",
+  "ie-eur-1": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/127",
     "assets/coin-images/ie-eur-1-obverse.jpg",
     "assets/coin-images/ie-eur-1-reverse.jpg",
-    "Ireland 1 euro"
+    "Ireland 1 euro",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
   ),
-  "ie-eur-2": officialPair(
-    "Central Bank of Ireland",
-    "https://www.centralbank.ie/consumer-hub/notes-and-coins/euro-coins",
+  "ie-eur-2": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/128",
     "assets/coin-images/ie-eur-2-obverse.jpg",
     "assets/coin-images/ie-eur-2-reverse.jpg",
-    "Ireland 2 euro"
+    "Ireland 2 euro",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
   ),
 
   "chf-0-05": officialPair(
@@ -426,35 +474,42 @@ window.COIN_IMAGES = {
     "assets/coin-images/cad-1-reverse.jpg",
     "Canada 1 dollar"
   ),
-  "cad-2": officialSingle(
-    "Royal Canadian Mint",
-    "https://www.mint.ca/en/discover/canadian-circulation",
+  "cad-2": referencePair(
+    "Numista – © Monéphil (obverse) / Royal Canadian Mint (reverse)",
+    "https://en.numista.com/32192",
+    "assets/coin-images/cad-2-obverse.jpg",
     "assets/coin-images/cad-2-reverse.webp",
-    "2 dollars reverse"
+    "Canada 2 dollars",
+    "Obverse: Numista community photo © Monéphil (CC BY-NC), third-party reference. Reverse: Royal Canadian Mint official image",
+    "third-party"
   ),
 
-  "hkd-0-10": localOfficialPair(
-    "Hong Kong Monetary Authority",
-    "https://www.hkma.gov.hk/media/eng/doc/key-functions/monetary-stability/notes-and-coins/Leaflet_e.pdf",
+  "hkd-0-10": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/1579",
     "assets/coin-images/hkd-0-10-obverse.png",
     "assets/coin-images/hkd-0-10-reverse.png",
-    "Hong Kong 10 cents"
+    "Hong Kong 10 cents",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
   ),
   "hkd-0-20": referencePair(
-    "HKMA (obverse) / English Wikipedia (reverse)",
-    "https://en.wikipedia.org/wiki/Hong_Kong_twenty-cent_coin",
+    "Numista (obverse) / English Wikipedia (reverse)",
+    "https://en.numista.com/1584",
     "assets/coin-images/hkd-0-20-obverse.png",
     "assets/coin-images/hkd-0-20-reverse.png",
     "Hong Kong 20 cents",
-    "Obverse: HKMA leaflet. Reverse: English Wikipedia reference image (non-free)",
+    "Obverse: Numista community photo (complete coin). Reverse: English Wikipedia reference image (non-free)",
     "third-party"
   ),
-  "hkd-0-50": localOfficialPair(
-    "Hong Kong Monetary Authority",
-    "https://www.hkma.gov.hk/media/eng/doc/key-functions/monetary-stability/notes-and-coins/Leaflet_e.pdf",
+  "hkd-0-50": referencePair(
+    "Numista – © Square Root Lolly",
+    "https://en.numista.com/1578",
     "assets/coin-images/hkd-0-50-obverse.png",
     "assets/coin-images/hkd-0-50-reverse.png",
-    "Hong Kong 50 cents"
+    "Hong Kong 50 cents",
+    "Obverse and reverse: Numista community photos © Square Root Lolly, third-party reference (complete-coin images replacing edge-clipped HKMA leaflet scans)",
+    "third-party"
   ),
   "hkd-1": referencePair(
     "English Wikipedia",
@@ -466,21 +521,21 @@ window.COIN_IMAGES = {
     "third-party"
   ),
   "hkd-2": referencePair(
-    "HKMA (obverse) / English Wikipedia (reverse)",
-    "https://en.wikipedia.org/wiki/Hong_Kong_two-dollar_coin",
+    "Numista – © eRBe56 (obverse) / English Wikipedia (reverse)",
+    "https://en.numista.com/1582",
     "assets/coin-images/hkd-2-obverse.png",
     "assets/coin-images/hkd-2-reverse.png",
     "Hong Kong 2 dollars",
-    "Obverse: HKMA leaflet (coin edge clipped in source). Reverse: English Wikipedia reference image (non-free)",
+    "Obverse: Numista community photo © eRBe56, complete-coin image. Reverse: English Wikipedia reference image (non-free)",
     "third-party"
   ),
   "hkd-5": referencePair(
-    "HKMA (obverse) / Wikimedia Commons (reverse)",
-    "https://commons.wikimedia.org/wiki/File:Reverse_of_the_Hong_Kong_Five-Dollar_coin_1997.jpg",
+    "Numista – © Square Root Lolly (obverse) / Wikimedia Commons (reverse)",
+    "https://en.numista.com/1576",
     "assets/coin-images/hkd-5-obverse.png",
     "assets/coin-images/hkd-5-reverse.png",
     "Hong Kong 5 dollars",
-    "Obverse: HKMA leaflet (coin edge clipped in source). Reverse: CC BY-SA 4.0 (Wikimedia Commons)",
+    "Obverse: Numista community photo © Square Root Lolly, complete-coin image. Reverse: CC BY-SA 4.0 (Wikimedia Commons)",
     "third-party"
   ),
   "hkd-10": referencePair(
@@ -493,37 +548,41 @@ window.COIN_IMAGES = {
     "third-party"
   ),
 
-  "myr-0-05": officialCroppedPair(
-    "Bank Negara Malaysia (archived official microsite)",
-    "https://web.archive.org/web/20180924174543/http://www.bnm.gov.my/microsites/2011/coins/04_5sen.htm",
+  "myr-0-05": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/23730",
     "assets/coin-images/myr-0-05-obverse.png",
-    crop(407, 126, 16, 20, 84, 84),
-    crop(407, 126, 126, 20, 84, 84),
-    "Malaysian 5 sen"
+    "assets/coin-images/myr-0-05-reverse.png",
+    "Malaysian 5 sen",
+    "Third-party community photo from Numista (third series, 2011-); see source page for photographer credit and licence",
+    "third-party"
   ),
-  "myr-0-10": officialCroppedPair(
-    "Bank Negara Malaysia (archived official microsite)",
-    "https://web.archive.org/web/20180924174320/http://www.bnm.gov.my/microsites/2011/coins/03_10sen.htm",
+  "myr-0-10": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/23731",
     "assets/coin-images/myr-0-10-obverse.png",
-    crop(407, 126, 12, 18, 89, 89),
-    crop(407, 126, 124, 18, 90, 90),
-    "Malaysian 10 sen"
+    "assets/coin-images/myr-0-10-reverse.png",
+    "Malaysian 10 sen",
+    "Third-party community photo from Numista (third series, 2011-); see source page for photographer credit and licence",
+    "third-party"
   ),
-  "myr-0-20": officialCroppedPair(
-    "Bank Negara Malaysia (archived official microsite)",
-    "https://web.archive.org/web/20180929043719/http://www.bnm.gov.my/microsites/2011/coins/02_20sen.htm",
+  "myr-0-20": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/23734",
     "assets/coin-images/myr-0-20-obverse.png",
-    crop(407, 126, 7, 14, 99, 99),
-    crop(407, 126, 118, 14, 99, 99),
-    "Malaysian 20 sen"
+    "assets/coin-images/myr-0-20-reverse.png",
+    "Malaysian 20 sen",
+    "Third-party community photo from Numista (third series, 2011-); see source page for photographer credit and licence",
+    "third-party"
   ),
-  "myr-0-50": officialCroppedPair(
-    "Bank Negara Malaysia (archived official microsite)",
-    "https://web.archive.org/web/20180929041122/http://www.bnm.gov.my/microsites/2011/coins/01_50sen.htm",
+  "myr-0-50": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/23737",
     "assets/coin-images/myr-0-50-obverse.png",
-    crop(407, 126, 1, 8, 110, 110),
-    crop(407, 126, 112, 8, 110, 110),
-    "Malaysian 50 sen"
+    "assets/coin-images/myr-0-50-reverse.png",
+    "Malaysian 50 sen",
+    "Third-party community photo from Numista (third series, 2011-); see source page for photographer credit and licence",
+    "third-party"
   ),
 
   "idr-100": commonsFreePair(
@@ -533,19 +592,23 @@ window.COIN_IMAGES = {
     "assets/coin-images/idr-100-reverse.jpg",
     "Indonesian 100 rupiah 2016 series"
   ),
-  "idr-200": commonsFreePair(
-    "Wikimedia Commons / Bank Indonesia",
-    "https://commons.wikimedia.org/wiki/Category:Coins_of_Indonesia",
+  "idr-200": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/102249",
     "assets/coin-images/idr-200-obverse.jpg",
     "assets/coin-images/idr-200-reverse.jpg",
-    "Indonesian 200 rupiah 2016 series"
+    "Indonesian 200 rupiah 2016 series",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
   ),
-  "idr-500": commonsFreePair(
-    "Wikimedia Commons / Bank Indonesia",
-    "https://commons.wikimedia.org/wiki/Category:Coins_of_Indonesia",
+  "idr-500": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/102250",
     "assets/coin-images/idr-500-obverse.jpg",
     "assets/coin-images/idr-500-reverse.jpg",
-    "Indonesian 500 rupiah 2016 series"
+    "Indonesian 500 rupiah 2016 series",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
   ),
   "idr-1000": commonsFreePair(
     "Wikimedia Commons / Bank Indonesia",
@@ -555,55 +618,69 @@ window.COIN_IMAGES = {
     "Indonesian 1000 rupiah 2016 series"
   ),
 
-  "thb-0-25": officialPair(
-    "Royal Thai Mint",
-    "https://www.royalthaimint.net/ewtadmin/ewt/mint_en/mobile_detail.php?cid=21&nid=302",
+  "thb-0-25": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/138318",
     "assets/coin-images/thb-0-25-obverse.png",
     "assets/coin-images/thb-0-25-reverse.png",
-    "Thai 25 satang"
+    "Thai 25 satang",
+    "Third-party community photo from Numista (Rama X series, 2018-); see source page for photographer credit and licence",
+    "third-party"
   ),
-  "thb-0-50": officialPair(
-    "Royal Thai Mint",
-    "https://www.royalthaimint.net/ewtadmin/ewt/mint_en/mobile_detail.php?cid=21&nid=302",
+  "thb-0-50": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/138317",
     "assets/coin-images/thb-0-50-obverse.png",
     "assets/coin-images/thb-0-50-reverse.png",
-    "Thai 50 satang"
+    "Thai 50 satang",
+    "Third-party community photo from Numista (Rama X series, 2018-); see source page for photographer credit and licence",
+    "third-party"
   ),
-  "thb-1": officialPair(
-    "Royal Thai Mint",
-    "https://www.royalthaimint.net/ewtadmin/ewt/mint_en/mobile_detail.php?cid=21&nid=302",
+  "thb-1": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/138316",
     "assets/coin-images/thb-1-obverse.png",
     "assets/coin-images/thb-1-reverse.png",
-    "Thai 1 baht"
+    "Thai 1 baht",
+    "Third-party community photo from Numista (Rama X series, 2018-); see source page for photographer credit and licence",
+    "third-party"
   ),
-  "thb-2": officialPair(
-    "Royal Thai Mint",
-    "https://www.royalthaimint.net/ewtadmin/ewt/mint_en/mobile_detail.php?cid=21&nid=302",
+  "thb-2": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/138315",
     "assets/coin-images/thb-2-obverse.png",
     "assets/coin-images/thb-2-reverse.png",
-    "Thai 2 baht"
+    "Thai 2 baht",
+    "Third-party community photo from Numista (Rama X series, 2018-); see source page for photographer credit and licence",
+    "third-party"
   ),
-  "thb-5": officialPair(
-    "Royal Thai Mint",
-    "https://www.royalthaimint.net/ewtadmin/ewt/mint_en/mobile_detail.php?cid=21&nid=302",
+  "thb-5": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/138313",
     "assets/coin-images/thb-5-obverse.png",
     "assets/coin-images/thb-5-reverse.png",
-    "Thai 5 baht"
+    "Thai 5 baht",
+    "Third-party community photo from Numista (Rama X series, 2018-); see source page for photographer credit and licence",
+    "third-party"
   ),
-  "thb-10": officialPair(
-    "Royal Thai Mint",
-    "https://www.royalthaimint.net/ewtadmin/ewt/mint_en/mobile_detail.php?cid=21&nid=302",
+  "thb-10": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/138312",
     "assets/coin-images/thb-10-obverse.png",
     "assets/coin-images/thb-10-reverse.png",
-    "Thai 10 baht"
+    "Thai 10 baht",
+    "Third-party community photo from Numista (Rama X series, 2018-); see source page for photographer credit and licence",
+    "third-party"
   ),
 
-  "inr-0-50": commonsFreePair(
-    "Wikimedia Commons / Government of India",
-    "https://commons.wikimedia.org/wiki/Category:50_Indian_paisa_coins",
+  "inr-0-50": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/5698",
     "assets/coin-images/inr-0-50-obverse.png",
     "assets/coin-images/inr-0-50-reverse.png",
-    "Indian 50 paise 2011 series"
+    "Indian 50 paise 2011 series",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
   ),
   "inr-1": commonsFreePair(
     "Wikimedia Commons / Government of India",
@@ -695,12 +772,14 @@ window.COIN_IMAGES = {
     "assets/coin-images/usd-0-10-reverse.jpg",
     "Roosevelt dime"
   ),
-  "usd-0-25": publicDomainPair(
-    "Wikimedia Commons / U.S. Mint public domain",
-    "https://commons.wikimedia.org/wiki/Category:Washington_quarter",
+  "usd-0-25": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/55",
     "assets/coin-images/usd-0-25-obverse.jpg",
     "assets/coin-images/usd-0-25-reverse.jpg",
-    "Washington quarter"
+    "Washington quarter",
+    "Third-party community photo from Numista (Washington quarter, eagle reverse); see source page for photographer credit and licence",
+    "third-party"
   ),
   "usd-0-50": publicDomainPair(
     "Wikimedia Commons / U.S. Mint public domain",
@@ -723,6 +802,42 @@ window.COIN_IMAGES = {
     "assets/coin-images/mxn-1-obverse.jpg",
     "assets/coin-images/mxn-1-reverse.jpg",
     "Mexico 1 peso"
+  ),
+  "mxn-0-50": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/18097",
+    "assets/coin-images/mxn-0-50-obverse.jpg",
+    "assets/coin-images/mxn-0-50-reverse.jpg",
+    "Mexico 50 centavos",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "mxn-2": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/587",
+    "assets/coin-images/mxn-2-obverse.jpg",
+    "assets/coin-images/mxn-2-reverse.jpg",
+    "Mexico 2 pesos",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "mxn-5": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/589",
+    "assets/coin-images/mxn-5-obverse.jpg",
+    "assets/coin-images/mxn-5-reverse.jpg",
+    "Mexico 5 pesos",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "mxn-10": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/591",
+    "assets/coin-images/mxn-10-obverse.jpg",
+    "assets/coin-images/mxn-10-reverse.jpg",
+    "Mexico 10 pesos",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
   ),
 
   "brl-0-05": commonsPdPair(
@@ -761,6 +876,15 @@ window.COIN_IMAGES = {
     "Brazil 1 real"
   ),
 
+  "xcd-0-05": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/5713",
+    "assets/coin-images/xcd-0-05-obverse.jpg",
+    "assets/coin-images/xcd-0-05-reverse.jpg",
+    "East Caribbean 5 cents",
+    "Third-party community photo from Numista (Elizabeth II 4th portrait, 2002-2022); see source page for photographer credit and licence",
+    "third-party"
+  ),
   "xcd-1": commonsPdPair(
     "Bibliothèque nationale de France / Wikimedia Commons",
     "https://commons.wikimedia.org/wiki/Category:Coins_of_East_Caribbean_States",
@@ -785,6 +909,161 @@ window.COIN_IMAGES = {
     "East Caribbean 25 cents",
     "Public domain (BnF) reference; obverse shows the earlier QEII portrait (1987 strike), same round shape and Golden Hind reverse as the current coin",
     "public-domain"
+  ),
+
+  "vef-0-01": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/4534",
+    "assets/coin-images/vef-0-01-obverse.jpg",
+    "assets/coin-images/vef-0-01-reverse.jpg",
+    "Venezuela 1 céntimo (Bolívar Fuerte)",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "vef-0-05": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/4535",
+    "assets/coin-images/vef-0-05-obverse.jpg",
+    "assets/coin-images/vef-0-05-reverse.jpg",
+    "Venezuela 5 céntimos (Bolívar Fuerte)",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "vef-0-10": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/4536",
+    "assets/coin-images/vef-0-10-obverse.jpg",
+    "assets/coin-images/vef-0-10-reverse.jpg",
+    "Venezuela 10 céntimos (Bolívar Fuerte)",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "vef-0-12-5": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/4537",
+    "assets/coin-images/vef-0-12-5-obverse.jpg",
+    "assets/coin-images/vef-0-12-5-reverse.jpg",
+    "Venezuela 12½ céntimos (Bolívar Fuerte)",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "vef-0-25": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/4539",
+    "assets/coin-images/vef-0-25-obverse.jpg",
+    "assets/coin-images/vef-0-25-reverse.jpg",
+    "Venezuela 25 céntimos (Bolívar Fuerte)",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "vef-0-50": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/4538",
+    "assets/coin-images/vef-0-50-obverse.jpg",
+    "assets/coin-images/vef-0-50-reverse.jpg",
+    "Venezuela 50 céntimos (Bolívar Fuerte)",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "vef-1": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/4540",
+    "assets/coin-images/vef-1-obverse.jpg",
+    "assets/coin-images/vef-1-reverse.jpg",
+    "Venezuela 1 bolívar (Bolívar Fuerte)",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "ves-0-50": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/137140",
+    "assets/coin-images/ves-0-50-obverse.jpg",
+    "assets/coin-images/ves-0-50-reverse.jpg",
+    "Venezuela 50 céntimos (Bolívar Soberano)",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "ves-1": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/137139",
+    "assets/coin-images/ves-1-obverse.jpg",
+    "assets/coin-images/ves-1-reverse.jpg",
+    "Venezuela 1 bolívar (Bolívar Soberano)",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
+  ),
+
+  "de-eur-0-01": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/105",
+    "assets/coin-images/de-eur-0-01-obverse.jpg",
+    "assets/coin-images/de-eur-0-01-reverse.jpg",
+    "Germany 1 cent",
+    "Third-party community photo from Numista (German oak-twig national side); see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "de-eur-0-02": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/106",
+    "assets/coin-images/de-eur-0-02-obverse.jpg",
+    "assets/coin-images/de-eur-0-02-reverse.jpg",
+    "Germany 2 cent",
+    "Third-party community photo from Numista (German oak-twig national side); see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "de-eur-0-05": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/107",
+    "assets/coin-images/de-eur-0-05-obverse.jpg",
+    "assets/coin-images/de-eur-0-05-reverse.jpg",
+    "Germany 5 cent",
+    "Third-party community photo from Numista (German oak-twig national side); see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "de-eur-0-10": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/108",
+    "assets/coin-images/de-eur-0-10-obverse.jpg",
+    "assets/coin-images/de-eur-0-10-reverse.jpg",
+    "Germany 10 cent",
+    "Third-party community photo from Numista (German Brandenburg Gate national side); see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "de-eur-0-20": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/109",
+    "assets/coin-images/de-eur-0-20-obverse.jpg",
+    "assets/coin-images/de-eur-0-20-reverse.jpg",
+    "Germany 20 cent",
+    "Third-party community photo from Numista (German Brandenburg Gate national side); see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "de-eur-0-50": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/110",
+    "assets/coin-images/de-eur-0-50-obverse.jpg",
+    "assets/coin-images/de-eur-0-50-reverse.jpg",
+    "Germany 50 cent",
+    "Third-party community photo from Numista (German Brandenburg Gate national side); see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "de-eur-1": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/111",
+    "assets/coin-images/de-eur-1-obverse.jpg",
+    "assets/coin-images/de-eur-1-reverse.jpg",
+    "Germany 1 euro",
+    "Third-party community photo from Numista (German Federal Eagle national side); see source page for photographer credit and licence",
+    "third-party"
+  ),
+  "de-eur-2": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/112",
+    "assets/coin-images/de-eur-2-obverse.jpg",
+    "assets/coin-images/de-eur-2-reverse.jpg",
+    "Germany 2 euro",
+    "Third-party community photo from Numista (German Federal Eagle national side); see source page for photographer credit and licence",
+    "third-party"
   )
 };
 

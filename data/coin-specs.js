@@ -155,6 +155,10 @@ window.COIN_SPECS = (() => {
       euroRows("ie-eur")
     ),
     ...group(
+      { sourceType: secondary, sourceIds: ["numista"], mintYear: mintYear.gregorianObverse },
+      euroRows("de-eur")
+    ),
+    ...group(
       { sourceType: official, sourceIds: ["ram-circulating"], mintYear: mintYear.gregorianObverse },
       [
         ["aud-0-05", 19.41, 2.83, null, "圓形", "Round"],
@@ -215,6 +219,20 @@ window.COIN_SPECS = (() => {
         ["xcd-0-10", 18.06, 2.59, null, "圓形", "Round"],
         ["xcd-0-25", 23.98, 6.48, 2, "圓形", "Round"],
         ["xcd-1", 26.5, 7.98, null, "圓形", "Round"]
+      ]
+    ),
+    ...group(
+      { sourceType: secondary, sourceIds: ["numista"], mintYear: mintYear.gregorianObverse },
+      [
+        ["vef-0-01", 15, 1.36, 1.2, "圓形", "Round"],
+        ["vef-0-05", 17, 2.03, 1.4, "圓形", "Round"],
+        ["vef-0-10", 18, 2.62, 1.6, "圓形", "Round"],
+        ["vef-0-12-5", 23, 3.93, 1.43, "圓形", "Round"],
+        ["vef-0-25", 20, 3.86, 1.83, "圓形", "Round"],
+        ["vef-0-50", 22, 4.3, 1.8, "圓形", "Round"],
+        ["vef-1", 24, 8.04, 2.54, "圓形雙金屬", "Round bimetallic"],
+        ["ves-0-50", 22, 4.3, 1.8, "圓形", "Round"],
+        ["ves-1", 24, 8.08, null, "圓形雙金屬", "Round bimetallic"]
       ]
     )
   };

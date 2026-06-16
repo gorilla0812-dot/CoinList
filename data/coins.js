@@ -1889,6 +1889,238 @@ window.COIN_DATA = {
           "edge": "平齒交替邊"
         }
       ]
+    },
+    {
+      "id": "venezuela",
+      "countryZh": "委內瑞拉",
+      "countryEn": "Venezuela",
+      "region": "南美洲",
+      "currency": "玻利瓦爾",
+      "code": "VES",
+      "issuer": "委內瑞拉中央銀行（BCV）",
+      "sourceStatus": "secondary",
+      "sourceIds": ["numista"],
+      "notes": "委內瑞拉因惡性通膨多次改制貨幣，硬幣現實中幾乎已不流通。本表收錄兩套：2007 年「強勢玻利瓦爾」（Bolívar Fuerte，VEF）的 1、5、10、12½、25、50 céntimos 與 1 Bs（已於 2018-12-03 退出流通）；以及 2018 年「主權玻利瓦爾」（Bolívar Soberano，VES，1 VES＝100,000 VEF）的 50 céntimos 與 1 Bs。規格與圖片為 Numista 社群次級來源，邊緣型式為一般通行值,僅供參考。",
+      "coins": [
+        {
+          "id": "vef-0-01",
+          "denomination": "1 céntimo (VEF)",
+          "value": 0.01,
+          "status": "已退出流通（2018）",
+          "dateRangeOnCoin": "2007-2009",
+          "dateSystem": "西元",
+          "obverse": "國徽、國名 REPÚBLICA BOLIVARIANA DE VENEZUELA 與年份",
+          "reverse": "面值 1 CÉNTIMO 與枝葉",
+          "material": "鍍銅鋼",
+          "edge": "光邊"
+        },
+        {
+          "id": "vef-0-05",
+          "denomination": "5 céntimos (VEF)",
+          "value": 0.05,
+          "status": "已退出流通（2018）",
+          "dateRangeOnCoin": "2007-2009",
+          "dateSystem": "西元",
+          "obverse": "國徽、國名與年份",
+          "reverse": "面值 5 CÉNTIMOS 與枝葉",
+          "material": "鍍銅鋼",
+          "edge": "光邊"
+        },
+        {
+          "id": "vef-0-10",
+          "denomination": "10 céntimos (VEF)",
+          "value": 0.10,
+          "status": "已退出流通（2018）",
+          "dateRangeOnCoin": "2007-2012",
+          "dateSystem": "西元",
+          "obverse": "國徽、國名與年份",
+          "reverse": "面值 10 CÉNTIMOS 與枝葉",
+          "material": "鍍鎳鋼",
+          "edge": "光邊"
+        },
+        {
+          "id": "vef-0-12-5",
+          "denomination": "12½ céntimos (VEF)",
+          "value": 0.125,
+          "status": "已退出流通（2018）",
+          "dateRangeOnCoin": "2007",
+          "dateSystem": "西元",
+          "obverse": "國徽、國名與年份",
+          "reverse": "面值 12½ CÉNTIMOS（俗稱 Locha）與枝葉",
+          "material": "鍍鎳鋼",
+          "edge": "齒邊"
+        },
+        {
+          "id": "vef-0-25",
+          "denomination": "25 céntimos (VEF)",
+          "value": 0.25,
+          "status": "已退出流通（2018）",
+          "dateRangeOnCoin": "2007-2009",
+          "dateSystem": "西元",
+          "obverse": "國徽、國名與年份",
+          "reverse": "面值 25 CÉNTIMOS 與枝葉",
+          "material": "鍍鎳鋼",
+          "edge": "齒邊"
+        },
+        {
+          "id": "vef-0-50",
+          "denomination": "50 céntimos (VEF)",
+          "value": 0.50,
+          "status": "已退出流通（2018）",
+          "dateRangeOnCoin": "2007-2012",
+          "dateSystem": "西元",
+          "obverse": "國徽、國名與年份",
+          "reverse": "面值 50 CÉNTIMOS 與枝葉",
+          "material": "鍍鎳鋼",
+          "edge": "齒邊"
+        },
+        {
+          "id": "vef-1",
+          "denomination": "1 Bolívar (VEF)",
+          "value": 1,
+          "status": "已退出流通（2018）",
+          "dateRangeOnCoin": "2007-2009",
+          "dateSystem": "西元",
+          "obverse": "小型國徽、面值與八顆星、國名環繞、底部年份",
+          "reverse": "西蒙·玻利瓦爾左向胸像、外圈題銘",
+          "material": "雙金屬（白銅芯／鋁青銅環）",
+          "edge": "間斷齒邊"
+        },
+        {
+          "id": "ves-0-50",
+          "denomination": "50 céntimos (VES)",
+          "value": 0.50,
+          "status": "流通中（惡性通膨下罕用）",
+          "dateRangeOnCoin": "2018",
+          "dateSystem": "西元",
+          "obverse": "左側面值數字、右側國徽，下方 CÉNTIMOS",
+          "reverse": "國名、面值與年份",
+          "material": "鍍鎳鋼",
+          "edge": "齒邊"
+        },
+        {
+          "id": "ves-1",
+          "denomination": "1 Bolívar (VES)",
+          "value": 1,
+          "status": "流通中（惡性通膨下罕用）",
+          "dateRangeOnCoin": "2018",
+          "dateSystem": "西元",
+          "obverse": "國徽於面值左側、國名 REPÚBLICA BOLIVARIANA DE VENEZUELA 與年份 2018",
+          "reverse": "國名、面值與年份",
+          "material": "雙金屬（鍍鎳鋼芯／鍍黃銅鋼環）",
+          "edge": "間斷齒邊"
+        }
+      ]
+    },
+    {
+      "id": "germany-euro",
+      "countryZh": "德國",
+      "countryEn": "Germany",
+      "region": "歐洲",
+      "currency": "歐元",
+      "code": "EUR",
+      "issuer": "Deutsche Bundesbank / ECB system",
+      "sourceStatus": "secondary",
+      "sourceIds": ["numista", "ecb-coins"],
+      "notes": "德國歐元國家面依面值分三種圖樣：1、2、5 分為橡樹枝（Eichenzweig）；10、20、50 分為布蘭登堡門（Brandenburger Tor）；1、2 元為聯邦鷹（Bundesadler）。皆環繞歐盟十二星並標示年份。規格與圖片為 Numista 社群次級來源。",
+      "coins": [
+        {
+          "id": "de-eur-0-01",
+          "denomination": "1 cent",
+          "value": 0.01,
+          "status": "流通中",
+          "dateRangeOnCoin": "2002-至今",
+          "dateSystem": "西元",
+          "obverse": "橡樹枝（Eichenzweig）、歐盟十二星與年份",
+          "reverse": "歐元共同面",
+          "material": "鍍銅鋼",
+          "edge": "平邊"
+        },
+        {
+          "id": "de-eur-0-02",
+          "denomination": "2 cent",
+          "value": 0.02,
+          "status": "流通中",
+          "dateRangeOnCoin": "2002-至今",
+          "dateSystem": "西元",
+          "obverse": "橡樹枝（Eichenzweig）、歐盟十二星與年份",
+          "reverse": "歐元共同面",
+          "material": "鍍銅鋼",
+          "edge": "溝槽平邊"
+        },
+        {
+          "id": "de-eur-0-05",
+          "denomination": "5 cent",
+          "value": 0.05,
+          "status": "流通中",
+          "dateRangeOnCoin": "2002-至今",
+          "dateSystem": "西元",
+          "obverse": "橡樹枝（Eichenzweig）、歐盟十二星與年份",
+          "reverse": "歐元共同面",
+          "material": "鍍銅鋼",
+          "edge": "平邊"
+        },
+        {
+          "id": "de-eur-0-10",
+          "denomination": "10 cent",
+          "value": 0.10,
+          "status": "流通中",
+          "dateRangeOnCoin": "2002-至今",
+          "dateSystem": "西元",
+          "obverse": "布蘭登堡門（Brandenburger Tor）、歐盟十二星與年份",
+          "reverse": "歐元共同面",
+          "material": "北歐金",
+          "edge": "細齒邊"
+        },
+        {
+          "id": "de-eur-0-20",
+          "denomination": "20 cent",
+          "value": 0.20,
+          "status": "流通中",
+          "dateRangeOnCoin": "2002-至今",
+          "dateSystem": "西元",
+          "obverse": "布蘭登堡門（Brandenburger Tor）、歐盟十二星與年份",
+          "reverse": "歐元共同面",
+          "material": "北歐金",
+          "edge": "西班牙花形"
+        },
+        {
+          "id": "de-eur-0-50",
+          "denomination": "50 cent",
+          "value": 0.50,
+          "status": "流通中",
+          "dateRangeOnCoin": "2002-至今",
+          "dateSystem": "西元",
+          "obverse": "布蘭登堡門（Brandenburger Tor）、歐盟十二星與年份",
+          "reverse": "歐元共同面",
+          "material": "北歐金",
+          "edge": "細齒邊"
+        },
+        {
+          "id": "de-eur-1",
+          "denomination": "1 euro",
+          "value": 1,
+          "status": "流通中",
+          "dateRangeOnCoin": "2002-至今",
+          "dateSystem": "西元",
+          "obverse": "聯邦鷹（Bundesadler）、歐盟十二星與年份",
+          "reverse": "歐元共同面",
+          "material": "雙金屬",
+          "edge": "間斷齒邊"
+        },
+        {
+          "id": "de-eur-2",
+          "denomination": "2 euro",
+          "value": 2,
+          "status": "流通中",
+          "dateRangeOnCoin": "2002-至今",
+          "dateSystem": "西元",
+          "obverse": "聯邦鷹（Bundesadler）、歐盟十二星與年份",
+          "reverse": "歐元共同面",
+          "material": "雙金屬",
+          "edge": "刻字邊"
+        }
+      ]
     }
   ]
 };
