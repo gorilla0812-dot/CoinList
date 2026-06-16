@@ -1,7 +1,7 @@
 # CoinList Project Handoff
 
 Created: 2026-06-13
-Last updated: 2026-06-14
+Last updated: 2026-06-16
 Workspace (current, macOS): `/Users/fridaytsai/Documents/ClaudeWorkspace/CoinList`
 Repository layout: the project was **flattened** on 2026-06-14. App files now live at the **repo root** (`index.html`, `app.js`, `data/`, `assets/`) — the old double-nested `CoinList/CoinList/` layout is gone. Paths in older sections of this doc that say `CoinList/<file>` now mean `<file>` at the repo root.
 
@@ -10,6 +10,19 @@ Repository layout: the project was **flattened** on 2026-06-14. App files now li
 CoinList is a local static viewer for circulating linear coin series by country or currency area. It is intended to collect each denomination, visible coin date range, design description, material, source links, and front/back coin images.
 
 The current project is a browser-only static app. It can be opened from `index.html`; there is no backend service requirement.
+
+## 2026-06-16 Update
+
+Current scale: **32 jurisdictions, 205 coins, 205 image entries, 197 full obverse+reverse pairs, 377 local image files**. Every coin has at least one image and a spec entry.
+
+Work since 2026-06-14 (some done in a parallel Windows session, then synced):
+
+1. **Numista image pipeline + many new countries** (commits `743bf4d`, `212c44d`): added Venezuela, Germany / Greece / Italy / Portugal / Netherlands / Spain / France euro, Sweden, Hungary, Iran (11+ jurisdictions); filled remaining image gaps and upgraded low-res images using Numista community photos. Process is documented in **`Doc/Numista_Image_Workflow.md`** (read it before sourcing more Numista images).
+2. **English i18n via `data/coins-en.js`** (new file): English free-text for each coin's obverse/reverse/dateRange and per-jurisdiction notes. Structured values (material/edge/date-system/status/currency/region) are translated by lookup maps in `app.js`. **When adding a country you must update both** `coins-en.js` and the `app.js` maps, or the English view shows Chinese.
+3. **Turkey added** (commit `59c3fd5`): 6 coins of the 2009 Turkish lira series (1/5/10/25/50 kuruş, 1 lira), via the Numista workflow (macOS-adapted: `curl` instead of PowerShell, `quickjs`/Python instead of Node). Numista images are `referencePair` / `third-party`.
+4. **Image compression to fix Zeabur deploy** (commit `6e748b0`): the uncompressed Numista originals had bloated `assets/coin-images` to ~199MB (single files up to 15MB); Zeabur builds the repo as a static Docker image (`COPY . /` → `zeabur/caddy-static`), and the bloat pushed the free-plan build over its limit — the Turkey deploy FAILED twice (empty build log) while the live one stayed on `212c44d`. Fix: resize/recompress all images (≤512px, ≤1024px for the 2 crop-source composites), **199MB → ~47MB**, no JS changes → redeploy succeeded. See **`Doc/Numista_Image_Workflow.md` §3C** — always compress after downloading.
+
+**Deployment**: hosted on **Zeabur** (project `CoinList`, service `coinlist`, static / `zeabur/caddy-static`), auto-deploys on push to `main`. Investigate via `zeabur auth login` then the GraphQL API at `https://api.zeabur.com/graphql` (the CLI's `deployment list` currently errors on a `scheduledAt` field; query `deployments(serviceID,environmentID){edges{node{_id status commitSHA}}}` directly). Keep the deployed tree small (compress images).
 
 ## 2026-06-14 Session Update (Claude Code)
 
@@ -72,9 +85,9 @@ This handoff folder:
 
 ## Implemented Features
 
-- Static viewer for 17 jurisdictions or currency systems.
-- 107 coin versions or denominations are represented.
-- Chinese/English language toggle is implemented in `app.js`.
+- Static viewer for 32 jurisdictions or currency systems.
+- 205 coin versions or denominations are represented.
+- Chinese/English language toggle (English free-text now via `data/coins-en.js` + `app.js` lookup maps).
 - Country/area cards are shown without a horizontal slide bar.
 - Card view, table view, **scale view (新, 2026-06-14)**, detail panel, filters, sorting, and CSV export exist.
 - **Dark mode toggle (新, 2026-06-14)** with `localStorage` persistence; theming is fully CSS-variable based.
@@ -83,14 +96,16 @@ This handoff folder:
 - Cropped image rendering is supported for official composite images (CSS background crop via `crop(...)`).
 - All coin images are stored locally under `assets/coin-images/`.
 
-## Current Data Coverage (verified 2026-06-14)
+## Current Data Coverage (verified 2026-06-16)
 
-- Jurisdictions: 17
-- Total coin records: 107
-- Image entries: 107 (every coin has metadata)
-- Records with both obverse and reverse images: 98
-- Local image files: 176 (all referenced images resolve; no missing files, no orphans)
-- Specs (`coin-specs.js`): 107/107
+- Jurisdictions: 32
+- Total coin records: 205
+- Image entries: 205 (every coin has at least one image)
+- Records with both obverse and reverse images: 197
+- Local image files: 377 (all referenced images resolve; no missing files, no orphans)
+- `assets/coin-images` total size: ~47MB (after the 2026-06-16 compression; keep it small for Zeabur)
+- Specs (`coin-specs.js`): 205/205
+- Data files: `coins.js` (zh), `coins-en.js` (en), `coin-specs.js`, `coin-images.js`
 
 Records still missing one side (9 total):
 

@@ -7,6 +7,8 @@
 
 > 🟢 **最重要的更新(2026-06-16):用 VPN 換一個乾淨 IP,就能全程用 PowerShell 直接下載,完全不用瀏覽器、不碰 CAPTCHA、不用 blob 下載。這是目前最快、最穩的方法(方法 A)。** 只有在沒有 VPN 時才退回瀏覽器流程(方法 B)。
 
+> 🔴 **下載後務必壓縮圖片(2026-06-16 慘痛教訓)。** Numista 的 `-original.jpg` 常是 1–15MB 的全解析度原圖,但 App 只顯示 48–140px。**整批未壓縮會把 `assets/coin-images` 撐到 ~200MB,直接撐爆 Zeabur 的靜態 Docker 建置(build 還沒開始就 FAILED、build log 空白)。** 所以**每次下載完、寫資料檔前,一定要先壓縮**(長邊 ≤512px、JPEG ~85%;裁切合成圖如 `php`/UK 保留 ~1024px),同名同格式覆蓋。做法見 **§3C**。一次壓縮把 199MB→49MB、部署就恢復成功。
+
 ---
 
 ## 0. TL;DR(兩種方法,優先用 A)
@@ -18,7 +20,8 @@
 3. PowerShell `Invoke-WebRequest` 把每個型號頁的 HTML 抓到暫存(間隔 ~250ms)。
 4. Node 解析 HTML:正則取主圖 ID(`<th>Label</th><td>value</td>` 取規格、`Obverse/Reverse` 段落取設計)。
 5. PowerShell 直接下載 `-original.jpg` 到 `assets/coin-images/`(間隔 ~200ms)。
-6. 更新資料檔(見 §8)+ `node --check` + 解析驗證(見 §9)。
+6. **壓縮圖片(必做,見 §3C)**——否則整批原圖會撐爆 Zeabur 部署。
+7. 更新資料檔(見 §8)+ `node --check` + 解析驗證(見 §9)。
 
 > 方法 A 沒有「檔名亂碼、下載視窗、多檔被擋」這些瀏覽器問題,且**新增整批國家時用生成器一次寫好**(見 §8.1)。
 
@@ -29,7 +32,8 @@
 3. 用瀏覽器開任一 Numista 頁面通過 Cloudflare(若跳 reCAPTCHA 圈圈 → 改用方法 A 的 VPN)。
 4. `WebSearch` 找型號 ID → 頁面 `fetch` 抓 HTML、正則取主圖 ID。
 5. `fetch→blob→<a download>.click()` 批次下載(間隔 ~700ms)→ PowerShell 搬進 `assets/coin-images/`。
-6. 更新資料檔 + 驗證。
+6. **壓縮圖片(必做,見 §3C)**。
+7. 更新資料檔 + 驗證。
 
 > **新增國家**不只圖片:還要同步寫 `coins.js`(中文)、`coins-en.js`(英文)、`coin-specs.js`(尺寸),並在 `app.js` 補貨幣/材質/邊緣等對照表(見 §8、§8.2)。
 
@@ -223,6 +227,39 @@ for($i=0;$i -lt $names.Count;$i++){ Move-Item $files[$i].FullName "$dst\$($names
 
 ---
 
+## 3C. 圖片壓縮(必做,否則撐爆 Zeabur 部署)
+
+**2026-06-16 慘痛教訓**:Numista `-original.jpg` 多為 1–15MB 全解析度圖,整批未壓縮會讓 `assets/coin-images` 膨脹到 ~200MB。Zeabur 把**整個 repo 用 Docker `COPY . /` 打包成靜態站**(`zeabur/caddy-static`),200MB 已壓在免費方案建置上限的邊緣,**再加一點就 build 失敗**(狀態 FAILED、**build log 空白**,因為還沒進建置就被擋)。實測壓縮後 **199MB → 49MB**,重新部署就成功。
+
+**規則**:下載完、寫資料檔前先全批壓縮——長邊 ≤512px、JPEG q85;**裁切合成圖**(目前只有 `php-0-01-obverse.png`、`gbp-0-01-obverse.jpg`,多枚共用)保留 ≤1024px,**同名同格式覆蓋**(不動任何 JS,裁切照常運作,因為 `crop()` 用的是比例)。
+
+```python
+# Windows: py 這支;macOS: python3。先確認哪些是裁切來源(保留較高解析):
+#   用 quickjs/node 解析 coin-images.js，收集有 crop 欄位的 url。目前=php-0-01-obverse.png, gbp-0-01-obverse.jpg
+import os
+from PIL import Image
+CROP_SRCS = {"php-0-01-obverse.png", "gbp-0-01-obverse.jpg"}  # 多枚共用，保留 1024
+d = "assets/coin-images"
+for fn in os.listdir(d):
+    ext = fn.lower().rsplit(".", 1)[-1]
+    if ext not in ("jpg", "jpeg", "png", "webp"): continue
+    p = os.path.join(d, fn); im = Image.open(p)
+    target = 1024 if fn in CROP_SRCS else 512
+    w, h = im.size; mx = max(w, h)
+    if mx <= target and os.path.getsize(p) <= 120*1024: continue   # 已夠小就跳過
+    if mx > target:
+        s = target / mx; im = im.resize((round(w*s), round(h*s)), Image.LANCZOS)
+    if ext in ("jpg", "jpeg"): im.convert("RGB").save(p, "JPEG", quality=85, optimize=True, progressive=True)
+    elif ext == "png":        im.save(p, "PNG", optimize=True)
+    elif ext == "webp":       im.save(p, "WEBP", quality=85, method=6)
+```
+
+驗證:`du -sh assets/coin-images`(macOS)或 PowerShell `(Get-ChildItem assets/coin-images -File | Measure-Object Length -Sum).Sum/1MB`——確認落在數十 MB 內;再渲染幾張裁切圖目視確認沒糊掉。
+
+> 註:壓縮只改 working tree,**`.git` 歷史仍留著舊的大 blob**(部署不受影響,因 Zeabur 用 commit 快照;在意 clone 體積才需改寫歷史)。
+
+---
+
 ## 4. Photo 資料夾名對照(en.numista.com/catalogue/photos/**&lt;folder&gt;**/)
 
 資料夾名多為**法文**國名,且大小寫/連字號要精確:
@@ -361,6 +398,7 @@ console.log('coins',coins.length,'missing',miss,'orphans',[...have].filter(f=>!r
 
 | 症狀 | 原因 / 解法 |
 |------|-------------|
+| **Zeabur 部署 FAILED、build log 空白** | `assets/coin-images` 太大(整批未壓縮原圖 ~200MB)撐爆靜態 Docker 建置上限。**壓縮圖片**(§3C),199MB→49MB 即恢復成功。可用 `zeabur auth login` + API 查 `deployments{status,commitSHA}` 確認是哪個 commit 失敗。 |
 | **reCAPTCHA「我不是機器人」圈圈點不過** | IP 被 Cloudflare 標記。**換 VPN 節點(方法 A)**,換 IP 後通常直接放行。CAPTCHA 不可由 Claude 代解。 |
 | **方法 A:`node` splice 後語法錯、內容插到 `};` 之後** | 檔案是 **CRLF**,`\n` marker 沒找到 → 讀檔後先 `.replace(/\r\n/g,'\n')`(§8.1)。跑生成器前先備份。 |
 | **方法 A:PowerShell `$pid` 唯讀錯誤** | `$pid` 是 PowerShell 保留變數 → 改名(如 `$photo`)。 |
