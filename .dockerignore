@@ -1,0 +1,8 @@
+# Keep the deployed static image small (only what the site needs to serve).
+.git
+.gitignore
+.DS_Store
+Doc/
+README.md
+coin-viewer-screenshot.png
+coin-viewer-mobile.png
