@@ -81,7 +81,7 @@ Reference screenshots currently present:
 This handoff folder:
 
 - `Doc/CoinList_Project_Handoff.md` (this file — canonical handoff source)
-- `Doc/CoinList_Project_Handoff.pdf` (NOTE: stale — predates the 2026-06-14 session; regenerate if a PDF is needed)
+- (PDF copies removed 2026-06-28 to slim the repo; regenerate from the .md files if needed)
 
 ## Implemented Features
 
