@@ -718,37 +718,77 @@ window.COIN_IMAGES = {
     "Indian 20 rupees 2019 series"
   ),
 
-  "gbp-0-01": royalMintPair(
+  "gbp-0-01": referencePair(
+    "Numista (photo © aradesh) / The Royal Mint",
+    "https://en.numista.com/catalogue/pieces381560.html",
+    "assets/coin-images/gbp-0-01-obverse.jpg",
+    "assets/coin-images/gbp-0-01-reverse.webp",
     "1 penny",
-    "assets/coin-images/gbp-0-01-reverse.webp"
+    "Obverse: Numista community photo (© aradesh). Reverse: official Royal Mint design image",
+    "third-party"
   ),
-  "gbp-0-02": royalMintPair(
+  "gbp-0-02": referencePair(
+    "Numista (photo © aradesh) / The Royal Mint",
+    "https://en.numista.com/catalogue/pieces381562.html",
+    "assets/coin-images/gbp-0-02-obverse.jpg",
+    "assets/coin-images/gbp-0-02-reverse.webp",
     "2 pence",
-    "assets/coin-images/gbp-0-02-reverse.webp"
+    "Obverse: Numista community photo (© aradesh). Reverse: official Royal Mint design image",
+    "third-party"
   ),
-  "gbp-0-05": royalMintPair(
+  "gbp-0-05": referencePair(
+    "The Royal Mint (via Numista)",
+    "https://en.numista.com/catalogue/pieces381563.html",
+    "assets/coin-images/gbp-0-05-obverse.jpg",
+    "assets/coin-images/gbp-0-05-reverse.webp",
     "5 pence",
-    "assets/coin-images/gbp-0-05-reverse.webp"
+    "Obverse: Royal Mint render (© The Royal Mint, 2023) via Numista. Reverse: official Royal Mint design image",
+    "third-party"
   ),
-  "gbp-0-10": royalMintPair(
+  "gbp-0-10": referencePair(
+    "The Royal Mint (via Numista)",
+    "https://en.numista.com/catalogue/pieces381565.html",
+    "assets/coin-images/gbp-0-10-obverse.jpg",
+    "assets/coin-images/gbp-0-10-reverse.webp",
     "10 pence",
-    "assets/coin-images/gbp-0-10-reverse.webp"
+    "Obverse: Royal Mint render (© The Royal Mint, 2023) via Numista. Reverse: official Royal Mint design image",
+    "third-party"
   ),
-  "gbp-0-20": royalMintPair(
+  "gbp-0-20": referencePair(
+    "The Royal Mint (via Numista)",
+    "https://en.numista.com/catalogue/pieces381566.html",
+    "assets/coin-images/gbp-0-20-obverse.jpg",
+    "assets/coin-images/gbp-0-20-reverse.webp",
     "20 pence",
-    "assets/coin-images/gbp-0-20-reverse.webp"
+    "Obverse: Royal Mint render (© The Royal Mint, 2023) via Numista. Reverse: official Royal Mint design image",
+    "third-party"
   ),
-  "gbp-0-50": royalMintPair(
+  "gbp-0-50": referencePair(
+    "The Royal Mint (via Numista)",
+    "https://en.numista.com/catalogue/pieces381569.html",
+    "assets/coin-images/gbp-0-50-obverse.jpg",
+    "assets/coin-images/gbp-0-50-reverse.webp",
     "50 pence",
-    "assets/coin-images/gbp-0-50-reverse.webp"
+    "Obverse: Royal Mint render (© The Royal Mint, 2023) via Numista. Reverse: official Royal Mint design image",
+    "third-party"
   ),
-  "gbp-1": royalMintPair(
+  "gbp-1": referencePair(
+    "The Royal Mint (via Numista)",
+    "https://en.numista.com/catalogue/pieces381571.html",
+    "assets/coin-images/gbp-1-obverse.jpg",
+    "assets/coin-images/gbp-1-reverse.webp",
     "1 pound",
-    "assets/coin-images/gbp-1-reverse.webp"
+    "Obverse: Royal Mint render (© The Royal Mint, 2023) via Numista. Reverse: official Royal Mint design image",
+    "third-party"
   ),
-  "gbp-2": royalMintPair(
+  "gbp-2": referencePair(
+    "The Royal Mint (via Numista)",
+    "https://en.numista.com/catalogue/pieces381573.html",
+    "assets/coin-images/gbp-2-obverse.jpg",
+    "assets/coin-images/gbp-2-reverse.jpg",
     "2 pounds",
-    "assets/coin-images/gbp-2-reverse.jpg"
+    "Obverse: Royal Mint render (© The Royal Mint, 2023) via Numista. Reverse: official Royal Mint design image",
+    "third-party"
   ),
 
   "usd-0-01": officialNoticePair(
@@ -1733,20 +1773,6 @@ function officialMixedPair(sourceLabel, sourceUrl, obverse, reverse, label, lice
     obverse: imageSide(obverse, `${label} 硬幣正面`, `${label} coin obverse`),
     reverse: imageSide(reverse, `${label} 硬幣反面`, `${label} coin reverse`)
   };
-}
-
-function royalMintPair(label, reverseUrl) {
-  return officialMixedPair(
-    "The Royal Mint",
-    "https://www.royalmint.com/collect/collector-resources/designs-and-specifications/",
-    {
-      url: "assets/coin-images/gbp-0-01-obverse.jpg",
-      crop: crop(1600, 500, 855, 55, 480, 435)
-    },
-    reverseUrl,
-    label,
-    "Official public reference image; obverse cropped from Royal Mint King Charles III effigy press image"
-  );
 }
 
 function localOfficialPair(sourceLabel, sourceUrl, obverseUrl, reverseUrl, label) {
