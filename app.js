@@ -55,9 +55,8 @@ let touchStartY = null;
 
 const translations = {
   zh: {
-    documentTitle: "現行流通硬幣檢視系統 · 方案 C 圖鑑劇院",
+    documentTitle: "現行流通硬幣檢視系統",
     appTitle: "現行流通硬幣檢視系統",
-    proposalBadge: "方案 C · 圖鑑劇院",
     reset: "重設",
     resetTitle: "清除所有篩選",
     exportTitle: "匯出目前篩選結果",
@@ -193,9 +192,8 @@ const translations = {
     withImages: (count, total) => `${count}/${total}`
   },
   en: {
-    documentTitle: "Circulating Coin Viewer · Option C Gallery",
+    documentTitle: "Circulating Coin Viewer",
     appTitle: "Circulating Coin Viewer",
-    proposalBadge: "Option C · Gallery",
     reset: "Reset",
     resetTitle: "Clear all filters",
     exportTitle: "Export current filtered results",

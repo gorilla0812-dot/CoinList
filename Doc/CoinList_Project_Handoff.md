@@ -1,7 +1,7 @@
 # CoinList Project Handoff
 
 Created: 2026-06-13
-Last updated: 2026-11-26
+Last updated: 2026-11-27
 Workspace (current, macOS): `/Users/fridaytsai/Documents/ClaudeWorkspace/CoinList`
 Repository layout: the project was **flattened** on 2026-06-14. App files now live at the **repo root** (`index.html`, `app.js`, `styles.css`, `data/`, `assets/`) — the old double-nested `CoinList/CoinList/` layout is gone. Paths in older historical notes that say `CoinList/<file>` mean `<file>` at the repo root.
 
@@ -11,7 +11,27 @@ CoinList is a local static viewer for circulating linear coin series by country 
 
 The current project is a browser-only static app. It can be opened directly from `index.html` (or served via any static HTTP server); there is no backend service or build step requirement.
 
-## 2026-08-25 – 2026-11-26 Update
+## 2026-11-27 Update
+
+Current verified scale: **32 jurisdictions (19 official, 13 secondary; 26 named source entries), 205 coins, 205 image entries (197 full obverse+reverse pairs + 8 intentionally reverse-only Euro common-side coins), 384 local image files (0 missing, 0 orphans), ~48MB `assets/coin-images/`, ~46MB `.git`**. Specs (`data/coin-specs.js`) cover 205/205 coins, and English i18n (`data/coins-en.js`) covers 205/205 coins and 32/32 jurisdiction notes.
+
+Work completed on 2026-11-27:
+
+1. **Documentation & `.dockerignore` synced** (`5a13c4f`): updated `.dockerignore` to exclude both `.jpg` and `.png` reference screenshots, updated `README.md` for the 32-jurisdiction / 205-coin catalog, and refreshed this handoff doc.
+2. **Audit / `#7` review bugs fixed** (`832918c`):
+   - Added `sourceId: "numista"` (`Numista - World Coin Catalog`, `secondary`) to `COIN_DATA.sources` in `data/coins.js` (now 26 named source entries) and updated `meta.scope` from 20 to 32 jurisdictions.
+   - Fixed `getTone()` metal-color classification in `app.js` (cupronickel / `白銅` / `銅鎳`, Nordic gold / `北歐金`, bimetallic `雙色包覆`, brass vs bronze/copper).
+   - Fixed selection sync (`resolveSelectedId()` before view render) and table accessibility (`tabindex`, Enter/Space keyboard selection, active row highlighting, `role="tab"` + `aria-selected`).
+   - Fixed Iranian Solar Hijri date-range sorting in `extractYear()` so SH years convert to Gregorian equivalents when sorting.
+   - Added English `issuerTranslations`, localized CSV export headers/values in EN mode, `safeExternalUrl()` validation, safe `localStorage` wrappers, and dark-mode contrast fixes.
+3. **Gallery + Theater & Filmstrip UI upgrade** (`8f90e2d` + production polish commit):
+   - Replaced the legacy card + fixed side-panel layout with a gallery-first visual experience: large coin cards, global face switcher (`看正面` / `看反面` / `正反並排`), single-coin 3D flip (`↻`), horizontal country quick-select strip with expand toggle, and a slide-over Filter & Collection Stats drawer.
+   - Added the immersive **Theater & Filmstrip** modal with side-by-side / single close-up view, **2-coin Compare** mode, slide-in Info drawer (specs, design descriptions, issuer, sources, license), bottom Filmstrip navigator, and keyboard shortcuts (`←`/`→`, `Space`, `C`, `I`, `Esc`).
+   - Upgraded **Scale view** (`比例`) to render real coin thumbnails sized proportionally to `diameterMm`.
+   - Added **Mobile UX** (2-column gallery, dedicated mobile face/view strip, mobile theater with touch swipe, zero horizontal overflow at `390×844`).
+   - Removed the temporary Proposal C prototype badge/title suffix for production, regenerated compressed reference screenshots (`coin-viewer-screenshot.jpg` and `coin-viewer-mobile.jpg`), and updated docs.
+
+## 2026-08-25 – 2026-11-26 Update (Historical)
 
 Current verified scale (synced with `origin/main` at `0cf12ca`): **32 jurisdictions, 205 coins, 205 image entries (197 full obverse+reverse pairs + 8 intentionally reverse-only Euro common-side coins), 384 local image files (0 missing, 0 orphans), ~48MB `assets/coin-images/`, ~46MB `.git`**. Specs (`data/coin-specs.js`) cover 205/205 coins, and English i18n (`data/coins-en.js`) covers 205/205 coins and 32/32 jurisdiction notes.
 
@@ -56,13 +76,14 @@ Helper functions added in `data/coin-images.js`: `commonsPdPair` (public-domain)
 
 ## Current Git State
 
-Branch `main`, synced with `origin/main` at `0cf12ca`:
+Branch `main` (2026-11-27, ready to push to `origin/main` after final polish commit):
 
-- `0cf12ca` (2026-08-25) `Restore coin image assets after history slimming` (`HEAD -> main, origin/main`)
+- *(pending polish commit)* (2026-11-27) `Polish gallery-theater UI for production and update docs & screenshots`
+- `8f90e2d` (2026-11-27) `Implement Proposal C: Visual Flip Gallery + Theater & Filmstrip Mode`
+- `832918c` (2026-11-27) `Fix review issues: numista source, metal tones, selection sync, i18n, and dark-mode contrast`
+- `5a13c4f` (2026-11-26) `Update .dockerignore, README.md, and handoff documentation`
+- `0cf12ca` (2026-08-25) `Restore coin image assets after history slimming`
 - `70c52f1` (2026-08-25) `Slim working tree: compress reference screenshots, drop stale PDFs`
-- `91c67a5` (2026-08-25) `Fix UK coin obverses: per-denomination images with matching shapes`
-- `f56b12e` (2026-06-16) `Add .dockerignore to shrink deployed image (.git, Doc, screenshots)`
-- `3b64262` (2026-06-16) `Docs: add image-compression rule (Zeabur fix) and update handoff numbers`
 
 History note: `git filter-repo` was run on 2026-08-25 to strip historical image blobs (`.git` is now ~46MB); all current 384 images live in `0cf12ca` onward.
 
@@ -91,8 +112,8 @@ Main app files (all at repo root):
 
 Reference screenshots currently present (compressed JPEGs, excluded from Zeabur deploy):
 
-- `coin-viewer-screenshot.jpg` (~30KB)
-- `coin-viewer-mobile.jpg` (~7KB)
+- `coin-viewer-screenshot.jpg` (~69KB; desktop 1440×900 gallery view, compressed to 800×500)
+- `coin-viewer-mobile.jpg` (~29KB; mobile 390×844 2-column gallery view, compressed to 270×584)
 
 Documentation folder (`Doc/`):
 
@@ -102,20 +123,23 @@ Documentation folder (`Doc/`):
 
 ## Implemented Features
 
-- Static viewer for 32 jurisdictions or currency systems (19 official, 13 secondary).
+- Static viewer for 32 jurisdictions or currency systems (19 official, 13 secondary; 26 named sources).
 - 205 coin versions or denominations represented.
-- Full Chinese/English language toggle (`data/coins-en.js` + `app.js` lookup maps).
-- Country/area list without a horizontal slide bar.
-- Four view modes: Cards, Table, Scale (`比例`, sized to true relative `diameterMm`), and Sources, plus detail panel, filters, sorting, and CSV export.
-- Dark mode toggle with `localStorage` persistence; theming is fully CSS-variable based.
-- Coin specs (diameter/weight/thickness/shape/mint-year) in `data/coin-specs.js`, shown in cards, table, detail, and CSV.
+- Full Chinese/English language toggle (`data/coins-en.js` + `app.js` lookup maps, including translated issuers and localized CSV export).
+- Horizontal country/area quick-select strip with arrow controls and desktop expand/collapse toggle.
+- Four view modes: **Gallery** (large visual coin cards with global `看正面` / `看反面` / `正反並排` face switcher and single-coin 3D flip), **Table** (keyboard-accessible overview), **Scale** (`比例`, real coin thumbnails sized to true relative `diameterMm`), and **Sources**.
+- **Immersive Theater & Filmstrip modal**: large side-by-side or single close-up coin inspection, 2-coin side-by-side **Compare** mode, slide-in Info drawer (specs, designs, issuer, sources, license), bottom Filmstrip navigator, keyboard shortcuts (`←`/`→`, `Space`, `C`, `I`, `Esc`), and mobile swipe support.
+- Slide-over Filter & Collection Stats drawer (region, circulation status, source, sort with Iranian Solar Hijri year normalization, metrics, data notice) plus live search and localized CSV export.
+- Mobile-first responsive layout (`390×844` verified, 2-column gallery, mobile face/view controls, mobile theater).
+- Dark mode toggle with `localStorage` persistence; theming is fully CSS-variable based with verified dark-mode contrast.
+- Coin specs (diameter/weight/thickness/shape/mint-year) in `data/coin-specs.js`, shown in gallery, table, theater spec bar / info drawer, and CSV.
 - Coin image metadata separated into `data/coin-images.js`.
 - Cropped image rendering supported for composite images (CSS background crop via `crop(...)`; currently used by `php-0-01-obverse.png`).
 - All coin images stored locally under `assets/coin-images/`.
 
-## Current Data Coverage (verified 2026-11-26)
+## Current Data Coverage (verified 2026-11-27)
 
-- Jurisdictions: **32** (19 `official`, 13 `secondary`; 25 named source entries in `COIN_DATA.sources`)
+- Jurisdictions: **32** (19 `official`, 13 `secondary`; 26 named source entries in `COIN_DATA.sources`)
 - Total coin records: **205**
 - Image entries: **205** (every coin has at least one image)
 - Records with both obverse and reverse images: **197**
@@ -155,20 +179,14 @@ Resolved:
 2. ✅ Images downloaded locally to `assets/coin-images/` (384 files, 0 missing, 0 orphans).
 3. ✅ Mint-year-visible flags — in `data/coin-specs.js`.
 4. ✅ Taiwan, Singapore, Canada (`cad-2` obverse), Hong Kong (`hkd-0-50`/`hkd-2`/`hkd-5`), and UK per-denomination obverses resolved.
-5. ✅ Scale view, dark mode, and full English i18n (`data/coins-en.js`) implemented.
-6. ✅ Repo & deployment slimming: images compressed (~48MB), PDFs dropped & screenshots converted to JPEG (`70c52f1`), git history slimmed (`0cf12ca`, `.git` ~46MB), `.dockerignore` updated.
-
-Known technical / data issues to fix (2026-11-26 audit):
-
-1. **Missing `sourceId: "numista"` definition in `data/coins.js`**: 12 jurisdictions (84 coins) reference `"numista"` in `sourceIds`, but `COIN_DATA.sources` has no `"numista"` entry — leaving the detail panel Sources section blank for 5 jurisdictions (`venezuela`, `sweden`, `hungary`, `iran`, `turkey`; 28 coins) and silently dropping Numista on 7 Euro countries (56 coins).
-2. **`getTone()` metal-color classification (`app.js`)**: checks `銅` before `黃` and does not separate white copper / cupronickel (`白銅`/`銅鎳`), Nordic gold (`北歐金`), or `雙色包覆` (`jpy-500`), misclassifying 89/205 coins in Scale view and placeholders.
-3. **Selection sync & table accessibility (`app.js`)**: `renderDetail()` auto-selects the first coin after `renderCards()`/`renderScale()` run, so the initial selected item lacks `.active` highlighting; table `<tr>` rows also lack `.active` state and keyboard (`tabindex`/Enter/Space) selection.
-4. **Date-range sort for Iranian Solar Hijri (`app.js`)**: `extractYear()` parses the first 4-digit number, treating `1387` (Solar Hijri, 2008 CE) as older than Switzerland `1879`.
-5. **Minor EN / metadata / asset polish**: 7 jurisdictions have Chinese `issuer` strings shown verbatim in EN mode; CSV export headers/values leak Chinese in EN mode; `data/coins.js` `meta.scope` still says 20 jurisdictions; 7 `php-*` coins cropped from `php-0-01-obverse.png` (1024×466) have low effective crop resolution (75–151px) if enlarged in a future lightbox; `usd-0-01`/`usd-1` `.jpg` files are actually WEBP-encoded.
+5. ✅ Scale view (upgraded to real coin thumbnails), dark mode, and full English i18n (`data/coins-en.js`) implemented.
+6. ✅ Repo & deployment slimming: images compressed (~48MB), PDFs dropped & screenshots converted to JPEG (`70c52f1`), git history slimmed (`0cf12ca`, `.git` ~46MB), `.dockerignore` updated (`5a13c4f`).
+7. ✅ `#7` code & data review issues (`832918c`, 2026-11-27): added `numista` to `COIN_DATA.sources` (26 sources), fixed `getTone()` metal-color classification, fixed selection sync & table keyboard accessibility, fixed Iranian Solar Hijri year sorting in `extractYear()`, translated Chinese `issuer` strings & localized EN CSV export, updated `meta.scope` to 32 jurisdictions, and improved dark-mode contrast.
+8. ✅ Large-coin UI/UX upgrade (`8f90e2d`, 2026-11-27): Gallery + global face switcher + 3D flip + Theater & Filmstrip modal + 2-coin Compare + Scale real coin thumbnails + Mobile UX.
 
 Still open / optional future improvements:
 
-1. (Optional) UI/UX upgrade for viewing large coin images (e.g. larger card thumbnails + Lightbox modal with keyboard navigation).
+1. (Optional) Asset quality polish: 7 `php-*` coins cropped from composite `php-0-01-obverse.png` (1024×466) have lower effective crop resolution (75–151px) when enlarged in Theater mode; `usd-0-01`/`usd-1` `.jpg` files are WEBP-encoded internally (browsers decode them fine, but re-encoding or renaming would be cleaner).
 2. (Optional) Verify/refine Singapore (`sgd-*`) reverse descriptions in `data/coins.js` against official MAS wording if desired (currently 5¢ Esplanade, 10¢ public housing, 20¢ Changi Airport, 50¢ Port of Singapore, $1 Merlion & Vanda Miss Joaquim).
 3. (Optional) Upgrade `secondary`-source countries (e.g. Thailand or Euro national series) with official mint/central bank pages where available.
 4. (Optional) Expand to more countries (e.g. China, Vietnam, South Africa — note Mexico and Brazil were already added in `435fac5`), following `Doc/Numista_Image_Workflow.md` and updating all 4 data files + `app.js` lookup maps.
@@ -200,10 +218,9 @@ Original suggested fields:
 
 Work in small commits to avoid context-window overflow:
 
-1. Commit current documentation & `.dockerignore` updates once verified.
-2. Address any UI/UX improvements (e.g. larger coin image viewing / lightbox) or code/i18n review items.
-3. Optionally verify/refine Singapore reverse descriptions or upgrade secondary-source countries to official sources.
-4. Optionally expand to more countries (one country per small commit; remember to compress images per `Doc/Numista_Image_Workflow.md` §3C and update `coins.js`, `coins-en.js`, `coin-specs.js`, `coin-images.js`, and `app.js` translation maps).
+1. Optionally replace the 7 composite-cropped `php-*` coin images with individual high-res (≤512px) per-denomination photos for sharper Theater close-ups, and clean up `usd-0-01`/`usd-1` extension/format mismatch.
+2. Optionally verify/refine Singapore reverse descriptions or upgrade secondary-source countries to official sources.
+3. Optionally expand to more countries (one country per small commit; remember to compress images per `Doc/Numista_Image_Workflow.md` §3C and update `coins.js`, `coins-en.js`, `coin-specs.js`, `coin-images.js`, and `app.js` translation maps).
 
 ## Verification & Tooling Notes (macOS, verified 2026-11-26)
 
