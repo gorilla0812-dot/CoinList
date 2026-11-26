@@ -173,8 +173,8 @@ window.COIN_EN = {
     "vef-0-25": { obverse: "Coat of arms, country name and year", reverse: "Denomination 25 CÉNTIMOS with sprigs", dateRange: "2007–2009" },
     "vef-0-50": { obverse: "Coat of arms, country name and year", reverse: "Denomination 50 CÉNTIMOS with sprigs", dateRange: "2007–2012" },
     "vef-1": { obverse: "Small coat of arms, denomination and eight stars, country name around, year at bottom", reverse: "Left-facing bust of Simón Bolívar with outer legend", dateRange: "2007–2009" },
-    "ves-0-50": { obverse: "Denomination at left, coat of arms at right, CÉNTIMOS below", reverse: "Country name, denomination and year", dateRange: "2018" },
-    "ves-1": { obverse: "Coat of arms left of the value, country name REPÚBLICA BOLIVARIANA DE VENEZUELA and year 2018", reverse: "Country name, denomination and year", dateRange: "2018" },
+    "ves-0-50": { obverse: "Denomination at left, coat of arms at right, CÉNTIMOS below", reverse: "Left-facing bust of Simón Bolívar, BOLÍVAR LIBERTADOR and eight stars", dateRange: "2018" },
+    "ves-1": { obverse: "Large numeral 1 at left, coat of arms and BOLÍVAR at right, country name REPÚBLICA BOLIVARIANA DE VENEZUELA and year 2018 around", reverse: "Left-facing bust of Simón Bolívar, BOLÍVAR LIBERTADOR and eight stars", dateRange: "2018" },
 
     // Germany (euro)
     "de-eur-0-01": { obverse: "Oak twig (Eichenzweig), twelve EU stars and year", reverse: "Euro common side", dateRange: "2002–present" },
@@ -244,7 +244,7 @@ window.COIN_EN = {
     "fr-eur-1": { obverse: "Tree of life in a hexagon with the motto \"LIBERTÉ ÉGALITÉ FRATERNITÉ\"", reverse: "Euro common side", dateRange: "1999–present" },
     "fr-eur-2": { obverse: "Tree of life in a hexagon with the motto \"LIBERTÉ ÉGALITÉ FRATERNITÉ\"", reverse: "Euro common side", dateRange: "1999–present" },
     "irr-250": { obverse: "Value within a wreath and date", reverse: "Feyziyeh School (Qom)", dateRange: "SH 1387–1390 (2008–2011)" },
-    "irr-500": { obverse: "Tomb of Saadi (Shiraz)", reverse: "Value, date and sprays", dateRange: "SH 1387–1390 (2008–2011)" },
+    "irr-500": { obverse: "Value, date and sprays", reverse: "Tomb of Saadi (Shiraz)", dateRange: "SH 1387–1390 (2008–2011)" },
     "irr-1000": { obverse: "Value, Mount Damavand and date", reverse: "Khaju Bridge (Isfahan) with rising sun", dateRange: "SH 1387–1389 (2008–2010)" },
 
     "try-0-01": { obverse: "Portrait of Mustafa Kemal Atatürk and TÜRKİYE CUMHURİYETİ", reverse: "Crescent and star (national emblem), snowdrop flower, value and year", dateRange: "2009–present" },

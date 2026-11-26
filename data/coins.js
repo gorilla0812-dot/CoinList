@@ -1559,7 +1559,7 @@ window.COIN_DATA = {
           "dateSystem": "西元",
           "obverse": "印度國徽與 Bharat/India",
           "reverse": "面值、盧比符號與農業穀物圖樣",
-          "material": "不鏽鋼",
+          "material": "鎳黃銅",
           "edge": "齒邊"
         },
         {
@@ -2000,7 +2000,7 @@ window.COIN_DATA = {
           "dateRangeOnCoin": "2018",
           "dateSystem": "西元",
           "obverse": "左側面值數字、右側國徽，下方 CÉNTIMOS",
-          "reverse": "國名、面值與年份",
+          "reverse": "西蒙·玻利瓦爾左向胸像、BOLÍVAR LIBERTADOR 與八顆星",
           "material": "鍍鎳鋼",
           "edge": "齒邊"
         },
@@ -2011,8 +2011,8 @@ window.COIN_DATA = {
           "status": "流通中（惡性通膨下罕用）",
           "dateRangeOnCoin": "2018",
           "dateSystem": "西元",
-          "obverse": "國徽於面值左側、國名 REPÚBLICA BOLIVARIANA DE VENEZUELA 與年份 2018",
-          "reverse": "國名、面值與年份",
+          "obverse": "左側大字面值 1、右側國徽與 BOLÍVAR，外圈國名 REPÚBLICA BOLIVARIANA DE VENEZUELA 與年份 2018",
+          "reverse": "西蒙·玻利瓦爾左向胸像、BOLÍVAR LIBERTADOR 與八顆星",
           "material": "雙金屬（鍍鎳鋼芯／鍍黃銅鋼環）",
           "edge": "間斷齒邊"
         }
@@ -2967,8 +2967,8 @@ window.COIN_DATA = {
           "status": "流通中（惡性通膨下罕用）",
           "dateRangeOnCoin": "1387–1390（伊曆，2008–2011）",
           "dateSystem": "伊朗陽曆",
-          "obverse": "薩迪墓(設拉子)",
-          "reverse": "面值、年份與枝飾",
+          "obverse": "面值、年份與枝飾",
+          "reverse": "薩迪墓(設拉子)",
           "material": "黃銅",
           "edge": "齒邊"
         },

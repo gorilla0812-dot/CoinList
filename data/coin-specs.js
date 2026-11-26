@@ -72,7 +72,7 @@ window.COIN_SPECS = (() => {
       ]
     ),
     ...group(
-      { sourceType: official, sourceIds: ["bnm-coins"], mintYear: mintYear.gregorianObverse },
+      { sourceType: official, sourceIds: ["bnm-coins"], mintYear: mintYear.gregorianReverse },
       [
         ["myr-0-05", 17.78, 1.72, null, "圓形", "Round"],
         ["myr-0-10", 18.8, 2.98, null, "圓形", "Round"],
@@ -93,7 +93,7 @@ window.COIN_SPECS = (() => {
       ]
     ),
     ...group(
-      { sourceType: official, sourceIds: ["bank-indonesia-currency"], mintYear: mintYear.gregorianReverse },
+      { sourceType: official, sourceIds: ["bank-indonesia-currency"], mintYear: mintYear.gregorianObverse },
       [
         ["idr-100", 23, 1.79, null, "圓形", "Round"],
         ["idr-200", 25, 2.38, null, "圓形", "Round"],
@@ -216,7 +216,7 @@ window.COIN_SPECS = (() => {
     ...group(
       { sourceType: official, sourceIds: ["eccb-coins"], mintYear: mintYear.gregorianReverse },
       [
-        ["xcd-0-05", 23.11, 1.74, null, "圓形", "Round"],
+        ["xcd-0-05", 23.11, 1.74, null, "八角波浪形", "8-notched scalloped"],
         ["xcd-0-10", 18.06, 2.59, null, "圓形", "Round"],
         ["xcd-0-25", 23.98, 6.48, 2, "圓形", "Round"],
         ["xcd-1", 26.5, 7.98, null, "圓形", "Round"]
