@@ -2,7 +2,7 @@ window.COIN_DATA = {
   "meta": {
     "title": "現行流通硬幣檢視資料集",
     "generatedAt": "2026-06-12",
-    "scope": "覆蓋 20 個國家/地區/幣別體系，聚焦現行或仍在一般流通中可見的標準硬幣。",
+    "scope": "覆蓋 32 個國家/地區/幣別體系，聚焦現行或仍在一般流通中可見的標準硬幣。",
     "dateRangeMeaning": "dateRangeOnCoin 指該圖樣/版本可見的鑄造年份區間；部分國家使用民國紀年、日本年號或佛曆。"
   },
   "sources": [
@@ -154,6 +154,12 @@ window.COIN_DATA = {
       "id": "thai-baht-secondary",
       "label": "Thai Baht Coinage - Current Coinage Summary",
       "url": "https://en.wikipedia.org/wiki/Thai_baht#Coins",
+      "type": "secondary"
+    },
+    {
+      "id": "numista",
+      "label": "Numista - World Coin Catalog",
+      "url": "https://en.numista.com/",
       "type": "secondary"
     }
   ],

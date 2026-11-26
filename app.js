@@ -2,6 +2,26 @@ const data = window.COIN_DATA;
 const specsData = window.COIN_SPECS || {};
 const imageData = window.COIN_IMAGES || {};
 
+function readStorage(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function writeStorage(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // Ignore storage errors in private or sandboxed browsing modes.
+  }
+}
+
+function validOption(value, allowed, fallback) {
+  return allowed.includes(value) ? value : fallback;
+}
+
 const state = {
   search: "",
   region: "all",
@@ -10,9 +30,12 @@ const state = {
   country: "all",
   view: "cards",
   selectedId: null,
-  language: localStorage.getItem("coinViewerLanguage") || "zh",
-  theme: localStorage.getItem("coinViewerTheme") || "light"
+  language: validOption(readStorage("coinViewerLanguage"), ["zh", "en"], "zh"),
+  theme: validOption(readStorage("coinViewerTheme"), ["light", "dark"], "light")
 };
+
+let lastFilteredRows = [];
+let searchTimer = null;
 
 const translations = {
   zh: {
@@ -31,6 +54,7 @@ const translations = {
     cards: "卡片",
     table: "表格",
     sources: "來源",
+    viewMode: "檢視模式",
     noticeTitle: "資料口徑",
     noticeText: "年代區間指該圖樣或版本在硬幣上可見的鑄造年份；舊版法償硬幣仍可能同時流通。",
     selectCoin: "選取一枚硬幣查看圖樣、年代與來源。",
@@ -118,6 +142,7 @@ const translations = {
     cards: "Cards",
     table: "Table",
     sources: "Sources",
+    viewMode: "View mode",
     noticeTitle: "Data scope",
     noticeText: "Date ranges mean mint years visible on that design or version; older legal-tender coins may still circulate.",
     selectCoin: "Select a coin to inspect its design, date range, and sources.",
@@ -181,7 +206,7 @@ const translations = {
     missingValue: "Not filled",
     missingImage: "No reliable image added yet",
     imagePending: "Image pending",
-    scale: "Actual size",
+    scale: "Relative size",
     scaleHint: "Coins laid out to true relative diameter (small to large) for direct size comparison.",
     scaleNoData: "No diameter data is available for the current filter.",
     themeToggleTitle: "Toggle dark / light mode",
@@ -200,7 +225,6 @@ const regionTranslations = {
 };
 
 const currencyTranslations = {
-  台幣: "New Taiwan dollar",
   日圓: "Japanese yen",
   韓圓: "South Korean won",
   新加坡元: "Singapore dollar",
@@ -209,12 +233,10 @@ const currencyTranslations = {
   菲律賓披索: "Philippine peso",
   印尼盾: "Indonesian rupiah",
   泰銖: "Thai baht",
-  人民幣: "Chinese yuan",
   美元: "US dollar",
   加拿大元: "Canadian dollar",
   英鎊: "Pound sterling",
   歐元: "Euro",
-  澳洲元: "Australian dollar",
   印度盧比: "Indian rupee",
   瑞士法郎: "Swiss franc",
   墨西哥披索: "Mexican peso",
@@ -285,8 +307,6 @@ const materialTranslations = {
   "雙金屬（白銅芯／鎳黃銅環）": "Bimetallic (cupronickel centre / nickel-brass ring)",
   鋁鎳青銅: "Aluminium-nickel bronze",
   鋁黃銅: "Aluminium brass",
-  黃銅: "Brass",
-  鎳黃銅: "Nickel brass",
   "雙金屬（鎳黃銅芯／鎳黃銅環）": "Bimetallic (nickel-brass centre / nickel-brass ring)",
   "雙金屬（白銅芯／黃銅環）": "Bimetallic (cupronickel centre / brass ring)"
 };
@@ -326,6 +346,16 @@ const dateSystemTranslations = {
   西元: "Gregorian",
   佛曆: "Thai Buddhist Era",
   伊朗陽曆: "Solar Hijri"
+};
+
+const issuerTranslations = {
+  "中央銀行 / 中央造幣廠": "Central Bank of the Republic of China (Taiwan) / Central Mint",
+  "香港特別行政區政府 / HKMA": "Government of the Hong Kong SAR / HKMA",
+  "墨西哥銀行 / 墨西哥造幣廠": "Banco de México / Casa de Moneda de México",
+  "巴西中央銀行 / 巴西造幣廠": "Central Bank of Brazil / Casa da Moeda do Brasil",
+  "東加勒比中央銀行（ECCB）": "Eastern Caribbean Central Bank (ECCB)",
+  "委內瑞拉中央銀行（BCV）": "Central Bank of Venezuela (BCV)",
+  "土耳其共和國中央銀行 / 土耳其造幣廠": "Central Bank of the Republic of Türkiye / Turkish State Mint"
 };
 
 const coinEn = (window.COIN_EN && window.COIN_EN.coins) || {};
@@ -415,6 +445,9 @@ function applyLanguage() {
   document.querySelectorAll("[data-i18n-placeholder]").forEach((node) => {
     node.placeholder = t(node.dataset.i18nPlaceholder);
   });
+  document.querySelectorAll("[data-i18n-aria-label]").forEach((node) => {
+    node.setAttribute("aria-label", t(node.dataset.i18nAriaLabel));
+  });
   els.langButtons.forEach((button) => {
     const active = button.dataset.lang === state.language;
     button.classList.toggle("active", active);
@@ -476,8 +509,12 @@ function renderFilters() {
 
 function bindEvents() {
   els.searchBox.addEventListener("input", (event) => {
-    state.search = normalizeText(event.target.value);
-    render();
+    const query = normalizeText(event.target.value);
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+      state.search = query;
+      render();
+    }, 150);
   });
 
   els.regionFilter.addEventListener("change", (event) => {
@@ -500,21 +537,27 @@ function bindEvents() {
   document.querySelectorAll("[data-view]").forEach((button) => {
     button.addEventListener("click", () => {
       state.view = button.dataset.view;
-      document.querySelectorAll("[data-view]").forEach((item) => item.classList.toggle("active", item === button));
+      document.querySelectorAll("[data-view]").forEach((item) => {
+        const active = item === button;
+        item.classList.toggle("active", active);
+        item.setAttribute("aria-selected", String(active));
+      });
+      renderActiveView(lastFilteredRows);
       switchView();
     });
   });
 
   els.langButtons.forEach((button) => {
     button.addEventListener("click", () => {
-      state.language = button.dataset.lang;
-      localStorage.setItem("coinViewerLanguage", state.language);
+      state.language = validOption(button.dataset.lang, ["zh", "en"], "zh");
+      writeStorage("coinViewerLanguage", state.language);
       applyLanguage();
       render();
     });
   });
 
   els.resetFilters.addEventListener("click", () => {
+    clearTimeout(searchTimer);
     state.search = "";
     state.region = "all";
     state.source = "all";
@@ -531,21 +574,41 @@ function bindEvents() {
   if (els.themeToggle) {
     els.themeToggle.addEventListener("click", () => {
       state.theme = state.theme === "dark" ? "light" : "dark";
-      localStorage.setItem("coinViewerTheme", state.theme);
+      writeStorage("coinViewerTheme", state.theme);
       applyTheme();
     });
   }
 }
 
+function resolveSelectedId(filteredRows) {
+  if (!filteredRows.length) {
+    state.selectedId = null;
+    return;
+  }
+  if (!filteredRows.some((row) => row.id === state.selectedId)) {
+    state.selectedId = filteredRows[0].id;
+  }
+}
+
+function renderActiveView(filteredRows) {
+  if (state.view === "cards") {
+    renderCards(filteredRows);
+  } else if (state.view === "table") {
+    renderTable(filteredRows);
+  } else if (state.view === "scale") {
+    renderScale(filteredRows);
+  } else if (state.view === "sources") {
+    renderSources();
+  }
+}
+
 function render() {
   const filteredRows = getFilteredRows();
-  renderMetrics();
+  resolveSelectedId(filteredRows);
+  lastFilteredRows = filteredRows;
   renderCountryList();
   renderResultHeader(filteredRows);
-  renderCards(filteredRows);
-  renderTable(filteredRows);
-  renderScale(filteredRows);
-  renderSources();
+  renderActiveView(filteredRows);
   renderDetail(filteredRows);
   switchView();
 }
@@ -601,6 +664,7 @@ function searchable(row) {
     dateSystemTranslations[row.dateSystem],
     notesEn[row.jurisdictionId],
     row.issuer,
+    issuerTranslations[row.issuer],
     row.images?.sourceLabel,
     row.specs?.shapeZh,
     row.specs?.shapeEn,
@@ -623,8 +687,10 @@ function normalizeText(value) {
 }
 
 function extractYear(value) {
-  const match = String(value).match(/\d{4}/);
-  return match ? Number(match[0]) : 9999;
+  const matches = String(value ?? "").match(/\d{4}/g);
+  if (!matches) return 9999;
+  const gregorian = matches.map(Number).find((year) => year >= 1800);
+  return gregorian ?? Number(matches[0]);
 }
 
 function renderCountryList() {
@@ -776,17 +842,30 @@ function renderTable(filteredRows) {
     </table>
   `;
 
-  els.tableView.querySelectorAll("[data-id]").forEach((row) => {
-    row.addEventListener("click", () => {
+  els.tableView.querySelectorAll("tbody tr[data-id]").forEach((row) => {
+    const selectRow = () => {
       state.selectedId = row.dataset.id;
       renderDetail(filteredRows);
+      els.tableView.querySelectorAll("tbody tr[data-id]").forEach((item) => {
+        const active = item.dataset.id === state.selectedId;
+        item.classList.toggle("active", active);
+        item.setAttribute("aria-selected", String(active));
+      });
+    };
+    row.addEventListener("click", selectRow);
+    row.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        selectRow();
+      }
     });
   });
 }
 
 function tableRow(row) {
+  const active = state.selectedId === row.id;
   return `
-    <tr data-id="${escapeAttr(row.id)}">
+    <tr class="${active ? "active" : ""}" tabindex="0" aria-selected="${active ? "true" : "false"}" data-id="${escapeAttr(row.id)}">
       <td>${escapeHtml(countryLabel(row))}<br><small>${escapeHtml(row.code)} · ${escapeHtml(regionLabel(row.region))}</small></td>
       <td><strong>${escapeHtml(denominationText(row))}</strong><br><small>${escapeHtml(statusLabel(row.status))}</small></td>
       <td>${escapeHtml(imageStatusLabel(row))}</td>
@@ -848,10 +927,14 @@ function renderSources() {
         .filter((item) => item.sourceIds.includes(source.id))
         .map((item) => countryLabel(item))
         .join(state.language === "zh" ? "、" : ", ");
+      const href = safeExternalUrl(source.url);
+      const linkHtml = href
+        ? `<a href="${escapeAttr(href)}" target="_blank" rel="noreferrer">${escapeHtml(source.url)}</a>`
+        : `<span>${escapeHtml(source.url)}</span>`;
       return `
         <article class="source-item">
           <strong>${escapeHtml(source.label)}</strong>
-          <a href="${escapeAttr(source.url)}" target="_blank" rel="noreferrer">${escapeHtml(source.url)}</a>
+          ${linkHtml}
           <small>${escapeHtml(source.type === "official" ? t("officialSource") : t("secondarySource"))}${usedBy ? ` · ${escapeHtml(usedBy)}` : ""}</small>
         </article>
       `;
@@ -869,7 +952,12 @@ function renderDetail(filteredRows) {
   const sourceLinks = selected.sourceIds
     .map((id) => sourceById.get(id))
     .filter(Boolean)
-    .map((source) => `<a href="${escapeAttr(source.url)}" target="_blank" rel="noreferrer">${escapeHtml(source.label)}</a>`)
+    .map((source) => {
+      const href = safeExternalUrl(source.url);
+      return href
+        ? `<a href="${escapeAttr(href)}" target="_blank" rel="noreferrer">${escapeHtml(source.label)}</a>`
+        : `<span>${escapeHtml(source.label)}</span>`;
+    })
     .join("");
 
   els.detailPanel.innerHTML = `
@@ -903,7 +991,7 @@ function renderDetail(filteredRows) {
     </div>
     <h3>${escapeHtml(t("issueData"))}</h3>
     <div class="detail-list">
-      ${detailRow(t("issuer"), selected.issuer)}
+      ${detailRow(t("issuer"), issuerLabel(selected.issuer))}
       ${detailRow(t("dataNotes"), notesText(selected))}
     </div>
     <h3>${escapeHtml(t("sources"))}</h3>
@@ -976,8 +1064,9 @@ function cropStyle(image) {
 }
 
 function imageCredit(images) {
-  const source = images.sourceUrl
-    ? `<a href="${escapeAttr(images.sourceUrl)}" target="_blank" rel="noreferrer">${escapeHtml(images.sourceLabel)}</a>`
+  const safeUrl = safeExternalUrl(images.sourceUrl);
+  const source = safeUrl
+    ? `<a href="${escapeAttr(safeUrl)}" target="_blank" rel="noreferrer">${escapeHtml(images.sourceLabel)}</a>`
     : escapeHtml(images.sourceLabel || t("imageSource"));
   const type = images.sourceType ? `<br>${escapeHtml(t("sourceType"))}: ${escapeHtml(imageSourceTypeLabel(images.sourceType))}` : "";
   return `<p class="image-credit">${escapeHtml(t("imageSource"))}: ${source}${type}<br>${escapeHtml(t("license"))}: ${escapeHtml(images.license || t("missingValue"))}</p>`;
@@ -1119,6 +1208,10 @@ function dateSystemLabel(value) {
   return state.language === "en" ? dateSystemTranslations[value] || value : value;
 }
 
+function issuerLabel(issuer) {
+  return state.language === "en" ? issuerTranslations[issuer] || issuer : issuer;
+}
+
 function obverseText(row) {
   return state.language === "en" && coinEn[row.id]?.obverse ? coinEn[row.id].obverse : row.obverse;
 }
@@ -1150,10 +1243,56 @@ function activeCollator() {
 }
 
 function getTone(row) {
-  const text = `${row.material} ${row.denomination}`.toLowerCase();
-  if (text.includes("雙金屬") || text.includes("bimetal")) return "tone-bimetal";
-  if (text.includes("銅") || text.includes("copper") || text.includes("bronze")) return "tone-copper";
-  if (text.includes("黃") || text.includes("gold") || text.includes("brass")) return "tone-gold";
+  const text = String(row.material || "").toLowerCase();
+  if (text.includes("雙金屬") || text.includes("雙色包覆") || text.includes("bimetal")) {
+    return "tone-bimetal";
+  }
+  if (
+    text.includes("北歐金") ||
+    text.includes("黃銅") ||
+    text.includes("青銅") ||
+    text.includes("黃金") ||
+    text.includes("鍍金") ||
+    text.includes("brass") ||
+    text.includes("bronze") ||
+    text.includes("gold")
+  ) {
+    return "tone-gold";
+  }
+  if (
+    text.includes("白銅") ||
+    text.includes("銅鎳") ||
+    text.includes("銅鋅鎳") ||
+    text.includes("cupronickel")
+  ) {
+    return "tone-silver";
+  }
+  if (
+    text.includes("鍍銅") ||
+    text.includes("純銅") ||
+    text.includes("紅銅") ||
+    text.includes("銅包") ||
+    text.includes("銅鋅錫") ||
+    text.includes("copper")
+  ) {
+    return "tone-copper";
+  }
+  if (
+    text.includes("鎳") ||
+    text.includes("鋼") ||
+    text.includes("鋁") ||
+    text.includes("不鏽鋼") ||
+    text.includes("nickel") ||
+    text.includes("steel") ||
+    text.includes("aluminium") ||
+    text.includes("aluminum") ||
+    text.includes("silver")
+  ) {
+    return "tone-silver";
+  }
+  if (text.includes("銅")) {
+    return "tone-copper";
+  }
   return "tone-silver";
 }
 
@@ -1164,27 +1303,49 @@ function shortLabel(value) {
 }
 
 function exportCsv(filteredRows) {
-  const columns = [
-    ["countryZh", state.language === "en" ? "Country zh" : "國家/地區"],
-    ["countryEn", "Country"],
-    ["region", t("region")],
-    ["code", state.language === "en" ? "Currency code" : "幣別"],
-    ["currency", state.language === "en" ? "Currency zh" : "貨幣"],
-    ["denomination", t("denomination")],
-    ["status", state.language === "en" ? "Status zh" : "流通狀態"],
-    ["dateRangeOnCoin", t("coinDateRange")],
-    ["dateSystem", t("dateSystem")],
-    ["coinSize", t("coinSize")],
-    ["mintYear", t("mintYear")],
-    ["specSource", t("sourceType")],
-    ["obverse", t("obverseDesign")],
-    ["reverse", t("reverseDesign")],
-    ["material", t("material")],
-    ["edge", t("edge")],
-    ["issuer", t("issuer")],
-    ["sourceStatus", t("source")],
-    ["imageSource", t("imageSource")]
-  ];
+  const columns =
+    state.language === "en"
+      ? [
+          ["countryEn", t("countryRegion")],
+          ["region", t("region")],
+          ["code", "Currency code"],
+          ["currency", "Currency"],
+          ["denomination", t("denomination")],
+          ["status", "Status"],
+          ["dateRangeOnCoin", t("coinDateRange")],
+          ["dateSystem", t("dateSystem")],
+          ["coinSize", t("coinSize")],
+          ["mintYear", t("mintYear")],
+          ["specSource", t("sourceType")],
+          ["obverse", t("obverseDesign")],
+          ["reverse", t("reverseDesign")],
+          ["material", t("material")],
+          ["edge", t("edge")],
+          ["issuer", t("issuer")],
+          ["sourceStatus", t("source")],
+          ["imageSource", t("imageSource")]
+        ]
+      : [
+          ["countryZh", "國家/地區"],
+          ["countryEn", "Country"],
+          ["region", t("region")],
+          ["code", "幣別"],
+          ["currency", "貨幣"],
+          ["denomination", t("denomination")],
+          ["status", "流通狀態"],
+          ["dateRangeOnCoin", t("coinDateRange")],
+          ["dateSystem", t("dateSystem")],
+          ["coinSize", t("coinSize")],
+          ["mintYear", t("mintYear")],
+          ["specSource", t("sourceType")],
+          ["obverse", t("obverseDesign")],
+          ["reverse", t("reverseDesign")],
+          ["material", t("material")],
+          ["edge", t("edge")],
+          ["issuer", t("issuer")],
+          ["sourceStatus", t("source")],
+          ["imageSource", t("imageSource")]
+        ];
   const lines = [
     columns.map(([, label]) => csvCell(label)).join(","),
     ...filteredRows.map((row) => columns.map(([key]) => csvCell(csvValue(row, key))).join(","))
@@ -1197,11 +1358,14 @@ function exportCsv(filteredRows) {
   document.body.appendChild(anchor);
   anchor.click();
   anchor.remove();
-  URL.revokeObjectURL(url);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 function csvValue(row, key) {
-  if (key === "region") return state.language === "en" ? regionLabel(row.region) : row.region;
+  if (key === "region") return regionLabel(row.region);
+  if (key === "currency") return currencyLabel(row);
+  if (key === "status") return statusLabel(row.status);
+  if (key === "issuer") return issuerLabel(row.issuer);
   if (key === "sourceStatus") return sourceStatusLabel(row.sourceStatus);
   if (key === "imageSource") return row.images?.sourceLabel || "";
   if (key === "coinSize") return formatCoinSize(row);
@@ -1238,7 +1402,22 @@ function cssUrl(value) {
   return String(value ?? "")
     .replaceAll("\\", "\\\\")
     .replaceAll("'", "\\'")
+    .replaceAll(")", "\\)")
+    .replaceAll("\r", "")
     .replaceAll("\n", "");
+}
+
+function safeExternalUrl(value) {
+  if (!value) return null;
+  try {
+    const parsed = new URL(String(value));
+    if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+      return parsed.href;
+    }
+  } catch {
+    return null;
+  }
+  return null;
 }
 
 init();
