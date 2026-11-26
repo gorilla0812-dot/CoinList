@@ -12,92 +12,263 @@
     <script src="app.js" defer></script>
   </head>
   <body>
-    <header class="topbar">
-      <div>
-        <p class="eyebrow">Circulating Coin Viewer</p>
-        <h1 data-i18n="appTitle">現行流通硬幣檢視系統</h1>
-      </div>
-      <div class="top-actions">
-        <div class="language-toggle" aria-label="Language">
-          <button class="lang-button active" data-lang="zh" type="button">中文</button>
-          <button class="lang-button" data-lang="en" type="button">EN</button>
+    <header class="site-header">
+      <div class="topbar">
+        <div class="brand">
+          <div class="brand-title-row">
+            <h1 data-i18n="appTitle">現行流通硬幣檢視系統</h1>
+            <span class="proposal-badge" data-i18n="proposalBadge">方案 C · 圖鑑劇院</span>
+          </div>
         </div>
-        <button class="ghost-button theme-toggle" id="themeToggle" type="button" title="切換深色/淺色模式" data-i18n-title="themeToggleTitle" aria-label="Toggle theme">🌙</button>
-        <button class="ghost-button" id="exportCsv" type="button" title="匯出目前篩選結果" data-i18n-title="exportTitle">CSV</button>
-        <button class="ghost-button" id="resetFilters" type="button" title="清除所有篩選" data-i18n="reset" data-i18n-title="resetTitle">重設</button>
+
+        <div class="topbar-center">
+          <div class="search-field" id="searchField">
+            <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input
+              id="searchBox"
+              type="search"
+              placeholder="搜尋國家、面值、圖樣、材質..."
+              data-i18n-placeholder="searchPlaceholder"
+              aria-label="搜尋硬幣"
+              data-i18n-aria-label="search"
+            >
+          </div>
+
+          <button
+            class="action-button filter-trigger"
+            id="filterToggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="filterDrawer"
+          >
+            <svg class="btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+            <span data-i18n="filters">篩選</span>
+            <span class="badge-count hidden" id="filterCountBadge">0</span>
+          </button>
+
+          <div class="segmented view-toggle" role="tablist" aria-label="檢視模式" data-i18n-aria-label="viewMode">
+            <button class="seg-button active" data-view="gallery" type="button" role="tab" aria-selected="true" data-i18n="gallery">畫廊</button>
+            <button class="seg-button" data-view="table" type="button" role="tab" aria-selected="false" data-i18n="table">表格</button>
+            <button class="seg-button" data-view="scale" type="button" role="tab" aria-selected="false" data-i18n="scale">比例</button>
+            <button class="seg-button" data-view="sources" type="button" role="tab" aria-selected="false" data-i18n="sources">來源</button>
+          </div>
+
+          <div class="segmented face-toggle desktop-face-toggle" id="desktopFaceToggle" role="group" aria-label="硬幣顯示面" data-i18n-aria-label="faceControlLabel">
+            <button class="seg-button active" data-face="obverse" type="button" aria-pressed="true" data-i18n="faceObverse">看正面</button>
+            <button class="seg-button" data-face="reverse" type="button" aria-pressed="false" data-i18n="faceReverse">看反面</button>
+            <button class="seg-button" data-face="both" type="button" aria-pressed="false" data-i18n="faceBoth">正反並排</button>
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <button
+            class="icon-button mobile-only"
+            id="mobileSearchToggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobileSearchBar"
+            aria-label="搜尋"
+            data-i18n-aria-label="search"
+          >
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </button>
+          <button
+            class="icon-button mobile-only filter-mobile-btn"
+            id="mobileFilterToggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="filterDrawer"
+            aria-label="篩選"
+            data-i18n-aria-label="filters"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+            <span class="badge-dot hidden" id="mobileFilterDot"></span>
+          </button>
+          <div class="language-toggle" role="group" aria-label="Language">
+            <button class="lang-button active" data-lang="zh" type="button">中文</button>
+            <button class="lang-button" data-lang="en" type="button">EN</button>
+          </div>
+          <button class="icon-button theme-toggle" id="themeToggle" type="button" title="切換深色／淺色模式" data-i18n-title="themeToggleTitle" aria-label="Toggle theme">🌙</button>
+          <button class="action-button desktop-only" id="exportCsv" type="button" title="匯出目前篩選結果" data-i18n-title="exportTitle">CSV</button>
+        </div>
+      </div>
+
+      <div class="mobile-search-bar hidden" id="mobileSearchBar">
+        <div class="search-field">
+          <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input
+            id="mobileSearchBox"
+            type="search"
+            placeholder="搜尋國家、面值、圖樣、材質..."
+            data-i18n-placeholder="searchPlaceholder"
+            aria-label="搜尋硬幣"
+            data-i18n-aria-label="search"
+          >
+        </div>
+      </div>
+
+      <nav class="country-strip-bar" aria-label="國家/地區快選" data-i18n-aria-label="countries">
+        <button class="strip-arrow" id="stripPrev" type="button" aria-label="向左捲動" data-i18n-aria-label="scrollLeft">‹</button>
+        <div class="country-strip" id="countryStrip"></div>
+        <button class="strip-arrow" id="stripNext" type="button" aria-label="向右捲動" data-i18n-aria-label="scrollRight">›</button>
+        <button class="strip-wrap-btn desktop-only" id="stripWrapToggle" type="button" aria-pressed="false" data-i18n="expandCountries">展開</button>
+      </nav>
+
+      <div class="mobile-controls-strip mobile-only">
+        <div class="segmented face-toggle mobile-face-toggle" id="mobileFaceToggle" role="group" aria-label="硬幣顯示面" data-i18n-aria-label="faceControlLabel">
+          <button class="seg-button active" data-face="obverse" type="button" aria-pressed="true" data-i18n="faceObverseShort">正面</button>
+          <button class="seg-button" data-face="reverse" type="button" aria-pressed="false" data-i18n="faceReverseShort">反面</button>
+          <button class="seg-button" data-face="both" type="button" aria-pressed="false" data-i18n="faceBothShort">並排</button>
+        </div>
+        <div class="segmented view-toggle mobile-view-toggle" role="tablist" aria-label="檢視模式" data-i18n-aria-label="viewMode">
+          <button class="seg-button active" data-view="gallery" type="button" role="tab" aria-selected="true" data-i18n="gallery">畫廊</button>
+          <button class="seg-button" data-view="table" type="button" role="tab" aria-selected="false" data-i18n="table">表格</button>
+          <button class="seg-button" data-view="scale" type="button" role="tab" aria-selected="false" data-i18n="scale">比例</button>
+          <button class="seg-button" data-view="sources" type="button" role="tab" aria-selected="false" data-i18n="sources">來源</button>
+        </div>
       </div>
     </header>
 
-    <main class="layout">
-      <aside class="sidebar">
-        <section class="panel">
+    <main class="main-canvas">
+      <div class="canvas-bar">
+        <div class="canvas-heading">
+          <h2 id="resultTitle" data-i18n="allCoins">全部硬幣</h2>
+          <p id="resultSubtitle"></p>
+        </div>
+        <div class="canvas-meta-actions">
+          <span class="gallery-hint desktop-only" id="galleryHint" data-i18n="galleryHint">點擊硬幣進入劇院鑑賞 · 點擊 ↻ 單枚翻面</span>
+          <button class="text-reset-btn hidden" id="inlineResetBtn" type="button" data-i18n="reset">重設</button>
+        </div>
+      </div>
+
+      <section id="galleryView" class="gallery-grid" aria-live="polite"></section>
+      <section id="tableView" class="table-wrap hidden"></section>
+      <section id="scaleView" class="scale-wrap hidden"></section>
+      <section id="sourcesView" class="sources-wrap hidden"></section>
+    </main>
+
+    <!-- Filter Popover / Slide-over Drawer -->
+    <div class="drawer-backdrop hidden" id="filterBackdrop" aria-hidden="true"></div>
+    <aside class="filter-drawer hidden" id="filterDrawer" role="dialog" aria-modal="true" aria-labelledby="filterDrawerTitle">
+      <div class="drawer-header">
+        <h2 id="filterDrawerTitle" data-i18n="filtersAndStats">篩選與資料總覽</h2>
+        <button class="icon-button" id="closeFilterDrawer" type="button" aria-label="關閉" data-i18n-aria-label="close">✕</button>
+      </div>
+      <div class="drawer-body">
+        <section class="drawer-section">
+          <h3 data-i18n="filterOptions">篩選條件</h3>
+          <div class="drawer-controls">
+            <label>
+              <span data-i18n="region">地區</span>
+              <select id="regionFilter"></select>
+            </label>
+            <label>
+              <span data-i18n="statusFilterLabel">流通狀態</span>
+              <select id="statusFilter"></select>
+            </label>
+            <label>
+              <span data-i18n="source">來源</span>
+              <select id="sourceFilter"></select>
+            </label>
+            <label>
+              <span data-i18n="sort">排序</span>
+              <select id="sortBy"></select>
+            </label>
+          </div>
+          <div class="drawer-action-row">
+            <button class="action-button primary" id="applyFilterDrawer" type="button" data-i18n="done">完成</button>
+            <button class="action-button" id="resetFilters" type="button" title="清除所有篩選" data-i18n="reset" data-i18n-title="resetTitle">重設</button>
+            <button class="action-button mobile-only" id="mobileExportCsv" type="button" title="匯出目前篩選結果" data-i18n-title="exportTitle">CSV</button>
+          </div>
+        </section>
+
+        <section class="drawer-section">
+          <h3 data-i18n="collectionOverview">館藏統計</h3>
           <div class="metric-grid" id="metrics"></div>
         </section>
 
-        <section class="panel controls">
-          <label>
-            <span data-i18n="search">搜尋</span>
-            <input id="searchBox" type="search" placeholder="國家、面值、圖樣、材質" data-i18n-placeholder="searchPlaceholder">
-          </label>
-          <label>
-            <span data-i18n="region">地區</span>
-            <select id="regionFilter"></select>
-          </label>
-          <label>
-            <span data-i18n="source">來源</span>
-            <select id="sourceFilter">
-              <option value="all">全部</option>
-              <option value="official">官方來源</option>
-              <option value="secondary">次級來源</option>
-            </select>
-          </label>
-          <label>
-            <span data-i18n="sort">排序</span>
-            <select id="sortBy">
-              <option value="country">國家/地區</option>
-              <option value="value">面值</option>
-              <option value="date">年代區間</option>
-            </select>
-          </label>
-        </section>
-
-        <section class="panel country-panel">
-          <div class="panel-heading">
-            <h2 data-i18n="countries">國家/地區</h2>
-            <span id="countryCount"></span>
+        <section class="drawer-section">
+          <div class="notice">
+            <strong data-i18n="noticeTitle">資料口徑</strong>
+            <span data-i18n="noticeText">年代區間指該圖樣或版本在硬幣上可見的鑄造年份；舊版法償硬幣仍可能同時流通。</span>
           </div>
-          <div class="country-list" id="countryList"></div>
         </section>
-      </aside>
+      </div>
+    </aside>
 
-      <section class="workspace">
-        <div class="workspace-head">
-          <div>
-            <h2 id="resultTitle" data-i18n="allCoins">全部硬幣</h2>
-            <p id="resultSubtitle"></p>
-          </div>
-          <div class="view-toggle" role="tablist" aria-label="檢視模式" data-i18n-aria-label="viewMode">
-            <button class="toggle-button active" data-view="cards" type="button" role="tab" aria-selected="true" data-i18n="cards">卡片</button>
-            <button class="toggle-button" data-view="table" type="button" role="tab" aria-selected="false" data-i18n="table">表格</button>
-            <button class="toggle-button" data-view="scale" type="button" role="tab" aria-selected="false" data-i18n="scale">比例</button>
-            <button class="toggle-button" data-view="sources" type="button" role="tab" aria-selected="false" data-i18n="sources">來源</button>
+    <!-- Immersive Theater + Filmstrip Modal -->
+    <div
+      class="theater hidden"
+      id="theaterModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="theaterTitle"
+    >
+      <div class="theater-topbar">
+        <div class="theater-left">
+          <button class="theater-btn back-btn" id="theaterClose" type="button">
+            <span aria-hidden="true">←</span>
+            <span class="back-label" data-i18n="backToGallery">返回畫廊</span>
+          </button>
+          <div class="theater-heading">
+            <h2 id="theaterTitle"></h2>
+            <p id="theaterSubtitle"></p>
           </div>
         </div>
 
-        <div class="notice">
-          <strong data-i18n="noticeTitle">資料口徑</strong>
-          <span data-i18n="noticeText">年代區間指該圖樣或版本在硬幣上可見的鑄造年份；舊版法償硬幣仍可能同時流通。</span>
+        <div class="theater-controls">
+          <div class="theater-seg desktop-only" id="theaterModeToggle" role="group" aria-label="劇院檢視" data-i18n-aria-label="theaterViewMode">
+            <button class="theater-seg-btn active" data-theater-mode="pair" type="button" data-i18n="sideBySide">並排</button>
+            <button class="theater-seg-btn" data-theater-mode="single" type="button" data-i18n="singleCloseUp">單面特寫</button>
+          </div>
+
+          <button class="theater-btn compare-btn" id="theaterCompareBtn" type="button" aria-pressed="false">
+            <span aria-hidden="true">⚖</span>
+            <span class="btn-label" id="theaterCompareLabel" data-i18n="addCompare">加入比對</span>
+          </button>
+
+          <button class="theater-btn info-btn" id="theaterInfoBtn" type="button" aria-pressed="false" aria-controls="theaterInfoDrawer">
+            <span class="btn-label" data-i18n="details">詳情</span>
+            <kbd class="desktop-only">I</kbd>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile stage face switcher -->
+      <div class="theater-mobile-bar mobile-only" id="theaterMobileBar">
+        <div class="theater-seg" id="theaterMobileFaceToggle" role="group" aria-label="硬幣顯示面" data-i18n-aria-label="faceControlLabel">
+          <button class="theater-seg-btn active" data-mobile-stage="obverse" type="button" data-i18n="faceObverseShort">正面</button>
+          <button class="theater-seg-btn" data-mobile-stage="reverse" type="button" data-i18n="faceReverseShort">反面</button>
+          <button class="theater-seg-btn" data-mobile-stage="pair" type="button" data-i18n="faceBothShort">並排</button>
+        </div>
+      </div>
+
+      <div class="theater-workspace" id="theaterWorkspace">
+        <div class="theater-stage-area" id="theaterStageArea">
+          <button class="stage-nav prev" id="theaterPrev" type="button" aria-label="上一枚" data-i18n-aria-label="prevCoin">‹</button>
+          <div class="theater-stage" id="theaterStage"></div>
+          <button class="stage-nav next" id="theaterNext" type="button" aria-label="下一枚" data-i18n-aria-label="nextCoin">›</button>
         </div>
 
-        <div id="cardsView" class="coin-grid"></div>
-        <div id="tableView" class="table-wrap hidden"></div>
-        <div id="scaleView" class="scale-wrap hidden"></div>
-        <div id="sourcesView" class="sources-wrap hidden"></div>
-      </section>
+        <aside class="theater-info-drawer hidden" id="theaterInfoDrawer" aria-label="硬幣詳情" data-i18n-aria-label="coinDetails">
+          <div class="theater-info-head">
+            <h3 data-i18n="coinDetails">硬幣詳情</h3>
+            <button class="theater-icon-btn" id="theaterInfoClose" type="button" aria-label="關閉詳情" data-i18n-aria-label="close">✕</button>
+          </div>
+          <div class="theater-info-body" id="theaterInfoBody"></div>
+        </aside>
+      </div>
 
-      <aside class="detail-panel" id="detailPanel">
-        <div class="detail-empty" data-i18n="selectCoin">選取一枚硬幣查看圖樣、年代與來源。</div>
-      </aside>
-    </main>
+      <div class="theater-spec-bar" id="theaterSpecBar"></div>
+
+      <div class="filmstrip-dock">
+        <div class="filmstrip-meta">
+          <span id="filmstripPosition"></span>
+          <span class="filmstrip-shortcuts desktop-only" data-i18n="theaterShortcuts">← → 切換 · Space 翻面 · C 比對 · I 詳情 · Esc 離開</span>
+          <span class="filmstrip-shortcuts mobile-only" data-i18n="mobileSwipeHint">左右滑動換幣</span>
+        </div>
+        <div class="filmstrip" id="theaterFilmstrip" role="listbox" aria-label="硬幣膠捲" data-i18n-aria-label="filmstripLabel"></div>
+      </div>
+    </div>
   </body>
 </html>

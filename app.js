@@ -25,36 +25,82 @@ function validOption(value, allowed, fallback) {
 const state = {
   search: "",
   region: "all",
+  statusGroup: "all",
   source: "all",
   sortBy: "country",
   country: "all",
-  view: "cards",
+  view: "gallery",
+  faceMode: "obverse", // "obverse" | "reverse" | "both"
+  flippedCoins: new Set(),
   selectedId: null,
+  theaterOpen: false,
+  theaterMode: "pair", // desktop: "pair" | "single"
+  theaterSingleSide: "obverse", // "obverse" | "reverse"
+  theaterMobileStage: "obverse", // mobile: "obverse" | "reverse" | "pair"
+  theaterInfoOpen: false,
+  compareMode: false,
+  compareBaseId: null,
+  compareBaseSide: "obverse",
+  compareActiveSide: "obverse",
+  stripWrapped: false,
   language: validOption(readStorage("coinViewerLanguage"), ["zh", "en"], "zh"),
   theme: validOption(readStorage("coinViewerTheme"), ["light", "dark"], "light")
 };
 
 let lastFilteredRows = [];
 let searchTimer = null;
+let lastFocusedBeforeTheater = null;
+let touchStartX = null;
+let touchStartY = null;
 
 const translations = {
   zh: {
-    documentTitle: "現行流通硬幣檢視系統",
+    documentTitle: "現行流通硬幣檢視系統 · 方案 C 圖鑑劇院",
     appTitle: "現行流通硬幣檢視系統",
+    proposalBadge: "方案 C · 圖鑑劇院",
     reset: "重設",
     resetTitle: "清除所有篩選",
     exportTitle: "匯出目前篩選結果",
     search: "搜尋",
-    searchPlaceholder: "國家、面值、圖樣、材質",
+    searchPlaceholder: "搜尋國家、面值、圖樣、材質...",
+    filters: "篩選",
+    filtersAndStats: "篩選與資料總覽",
+    filterOptions: "篩選條件",
+    collectionOverview: "館藏統計",
+    statusFilterLabel: "流通狀態",
+    statusAll: "全部狀態",
+    statusCommon: "常見流通",
+    statusCirculating: "一般流通中",
+    statusUncommon: "較少見 / 低面額",
+    statusDemonetized: "已退出流通",
+    done: "完成",
+    close: "關閉",
     region: "地區",
     source: "來源",
     sort: "排序",
     countries: "國家/地區",
+    expandCountries: "展開",
+    collapseCountries: "收合",
+    scrollLeft: "向左捲動",
+    scrollRight: "向右捲動",
     allCoins: "全部硬幣",
+    gallery: "畫廊",
     cards: "卡片",
     table: "表格",
+    scale: "比例",
     sources: "來源",
     viewMode: "檢視模式",
+    faceControlLabel: "硬幣顯示面",
+    faceObverse: "看正面",
+    faceReverse: "看反面",
+    faceBoth: "正反並排",
+    faceObverseShort: "正面",
+    faceReverseShort: "反面",
+    faceBothShort: "並排",
+    commonReversePill: "共同反面",
+    euroCommonReverse: "歐元共同反面",
+    flipCoin: "翻轉此硬幣正反面",
+    galleryHint: "點擊硬幣進入劇院鑑賞 · 點擊 ↻ 單枚翻面",
     noticeTitle: "資料口徑",
     noticeText: "年代區間指該圖樣或版本在硬幣上可見的鑄造年份；舊版法償硬幣仍可能同時流通。",
     selectCoin: "選取一枚硬幣查看圖樣、年代與來源。",
@@ -118,31 +164,81 @@ const translations = {
     missingValue: "未填",
     missingImage: "尚未帶入可靠圖片",
     imagePending: "圖片待補",
-    scale: "比例",
-    scaleHint: "依硬幣實際直徑等比例排列（由小到大），可直接比較大小。",
+    scaleHint: "依硬幣實際直徑等比例排列（由小到大），點擊任一枚進入劇院鑑賞。",
     scaleNoData: "目前篩選結果沒有可用的直徑資料。",
     themeToggleTitle: "切換深色／淺色模式",
+    backToGallery: "返回畫廊",
+    theaterViewMode: "劇院檢視",
+    sideBySide: "並排",
+    singleCloseUp: "單面特寫",
+    addCompare: "加入比對",
+    exitCompare: "結束比對",
+    comparePinned: "已釘選 A",
+    compareTarget: "比對對象 B（點下方膠捲切換）",
+    compareHint: "點下方膠捲或按 ← → 切換右側比對硬幣",
+    swapCompare: "交換",
+    flipSide: "翻面",
+    details: "詳情",
+    coinDetails: "硬幣詳情",
+    prevCoin: "上一枚",
+    nextCoin: "下一枚",
+    filmstripLabel: "硬幣膠捲",
+    theaterShortcuts: "← → 切換 · Space 翻面 · C 比對 · I 詳情 · Esc 離開",
+    mobileSwipeHint: "左右滑動換幣 · 點下方膠捲快跳",
+    clickToZoom: "點擊特寫",
+    clickToFlip: "點擊翻面",
+    diameterDiff: (a, b) => `直徑比對：${a} vs ${b}`,
     records: (count) => `${count} 筆`,
     visibleCount: (count) => `${count}`,
     withImages: (count, total) => `${count}/${total}`
   },
   en: {
-    documentTitle: "Circulating Coin Viewer",
+    documentTitle: "Circulating Coin Viewer · Option C Gallery",
     appTitle: "Circulating Coin Viewer",
+    proposalBadge: "Option C · Gallery",
     reset: "Reset",
     resetTitle: "Clear all filters",
     exportTitle: "Export current filtered results",
     search: "Search",
-    searchPlaceholder: "Country, denomination, design, material",
+    searchPlaceholder: "Search country, denomination, design, material...",
+    filters: "Filters",
+    filtersAndStats: "Filters & Collection Stats",
+    filterOptions: "Filter options",
+    collectionOverview: "Collection overview",
+    statusFilterLabel: "Circulation status",
+    statusAll: "All statuses",
+    statusCommon: "Common",
+    statusCirculating: "In circulation",
+    statusUncommon: "Uncommon / low value",
+    statusDemonetized: "Demonetized",
+    done: "Done",
+    close: "Close",
     region: "Region",
     source: "Source",
     sort: "Sort",
     countries: "Countries / areas",
+    expandCountries: "Expand",
+    collapseCountries: "Collapse",
+    scrollLeft: "Scroll left",
+    scrollRight: "Scroll right",
     allCoins: "All coins",
+    gallery: "Gallery",
     cards: "Cards",
     table: "Table",
+    scale: "Scale",
     sources: "Sources",
     viewMode: "View mode",
+    faceControlLabel: "Coin face display",
+    faceObverse: "Obverse",
+    faceReverse: "Reverse",
+    faceBoth: "Both sides",
+    faceObverseShort: "Obverse",
+    faceReverseShort: "Reverse",
+    faceBothShort: "Both",
+    commonReversePill: "Common rev.",
+    euroCommonReverse: "Euro common reverse",
+    flipCoin: "Flip coin face",
+    galleryHint: "Click any coin for Theater view · Click ↻ to flip single coin",
     noticeTitle: "Data scope",
     noticeText: "Date ranges mean mint years visible on that design or version; older legal-tender coins may still circulate.",
     selectCoin: "Select a coin to inspect its design, date range, and sources.",
@@ -206,11 +302,31 @@ const translations = {
     missingValue: "Not filled",
     missingImage: "No reliable image added yet",
     imagePending: "Image pending",
-    scale: "Relative size",
-    scaleHint: "Coins laid out to true relative diameter (small to large) for direct size comparison.",
+    scaleHint: "Coins laid out to true relative diameter (small to large). Click any coin to open Theater view.",
     scaleNoData: "No diameter data is available for the current filter.",
     themeToggleTitle: "Toggle dark / light mode",
-    records: (count) => `${count} records`,
+    backToGallery: "Back to gallery",
+    theaterViewMode: "Theater layout",
+    sideBySide: "Side-by-side",
+    singleCloseUp: "Close-up",
+    addCompare: "Compare",
+    exitCompare: "Exit compare",
+    comparePinned: "Pinned A",
+    compareTarget: "Compare B (pick via filmstrip)",
+    compareHint: "Click filmstrip or press ← → to swap right coin",
+    swapCompare: "Swap",
+    flipSide: "Flip",
+    details: "Details",
+    coinDetails: "Coin details",
+    prevCoin: "Previous coin",
+    nextCoin: "Next coin",
+    filmstripLabel: "Coin filmstrip",
+    theaterShortcuts: "← → Navigate · Space Flip · C Compare · I Details · Esc Close",
+    mobileSwipeHint: "Swipe left/right · Tap filmstrip to jump",
+    clickToZoom: "Click to close-up",
+    clickToFlip: "Click to flip",
+    diameterDiff: (a, b) => `Diameter: ${a} vs ${b}`,
+    records: (count) => `${count} coins`,
     visibleCount: (count) => `${count}`,
     withImages: (count, total) => `${count}/${total}`
   }
@@ -380,30 +496,77 @@ const rows = jurisdictions.flatMap((jurisdiction) => {
     jurisdictionNotes: jurisdiction.notes
   }));
 });
+const rowById = new Map(rows.map((row) => [row.id, row]));
 
 const els = {
   metrics: document.getElementById("metrics"),
   searchBox: document.getElementById("searchBox"),
+  mobileSearchBox: document.getElementById("mobileSearchBox"),
+  mobileSearchToggle: document.getElementById("mobileSearchToggle"),
+  mobileSearchBar: document.getElementById("mobileSearchBar"),
+  filterToggle: document.getElementById("filterToggle"),
+  mobileFilterToggle: document.getElementById("mobileFilterToggle"),
+  filterCountBadge: document.getElementById("filterCountBadge"),
+  mobileFilterDot: document.getElementById("mobileFilterDot"),
+  filterDrawer: document.getElementById("filterDrawer"),
+  filterBackdrop: document.getElementById("filterBackdrop"),
+  closeFilterDrawer: document.getElementById("closeFilterDrawer"),
+  applyFilterDrawer: document.getElementById("applyFilterDrawer"),
   regionFilter: document.getElementById("regionFilter"),
+  statusFilter: document.getElementById("statusFilter"),
   sourceFilter: document.getElementById("sourceFilter"),
   sortBy: document.getElementById("sortBy"),
-  countryList: document.getElementById("countryList"),
-  countryCount: document.getElementById("countryCount"),
+  countryStrip: document.getElementById("countryStrip"),
+  stripPrev: document.getElementById("stripPrev"),
+  stripNext: document.getElementById("stripNext"),
+  stripWrapToggle: document.getElementById("stripWrapToggle"),
   resultTitle: document.getElementById("resultTitle"),
   resultSubtitle: document.getElementById("resultSubtitle"),
-  cardsView: document.getElementById("cardsView"),
+  galleryHint: document.getElementById("galleryHint"),
+  inlineResetBtn: document.getElementById("inlineResetBtn"),
+  galleryView: document.getElementById("galleryView"),
   tableView: document.getElementById("tableView"),
   scaleView: document.getElementById("scaleView"),
   sourcesView: document.getElementById("sourcesView"),
-  detailPanel: document.getElementById("detailPanel"),
   resetFilters: document.getElementById("resetFilters"),
   exportCsv: document.getElementById("exportCsv"),
+  mobileExportCsv: document.getElementById("mobileExportCsv"),
   themeToggle: document.getElementById("themeToggle"),
-  langButtons: document.querySelectorAll("[data-lang]")
+  langButtons: document.querySelectorAll("[data-lang]"),
+  viewButtons: document.querySelectorAll("[data-view]"),
+  faceButtons: document.querySelectorAll("[data-face]"),
+  desktopFaceToggle: document.getElementById("desktopFaceToggle"),
+  mobileFaceToggle: document.getElementById("mobileFaceToggle"),
+
+  // Theater elements
+  theaterModal: document.getElementById("theaterModal"),
+  theaterClose: document.getElementById("theaterClose"),
+  theaterTitle: document.getElementById("theaterTitle"),
+  theaterSubtitle: document.getElementById("theaterSubtitle"),
+  theaterModeToggle: document.getElementById("theaterModeToggle"),
+  theaterMobileFaceToggle: document.getElementById("theaterMobileFaceToggle"),
+  theaterMobileBar: document.getElementById("theaterMobileBar"),
+  theaterCompareBtn: document.getElementById("theaterCompareBtn"),
+  theaterCompareLabel: document.getElementById("theaterCompareLabel"),
+  theaterInfoBtn: document.getElementById("theaterInfoBtn"),
+  theaterInfoDrawer: document.getElementById("theaterInfoDrawer"),
+  theaterInfoClose: document.getElementById("theaterInfoClose"),
+  theaterInfoBody: document.getElementById("theaterInfoBody"),
+  theaterStageArea: document.getElementById("theaterStageArea"),
+  theaterStage: document.getElementById("theaterStage"),
+  theaterPrev: document.getElementById("theaterPrev"),
+  theaterNext: document.getElementById("theaterNext"),
+  theaterSpecBar: document.getElementById("theaterSpecBar"),
+  theaterFilmstrip: document.getElementById("theaterFilmstrip"),
+  filmstripPosition: document.getElementById("filmstripPosition")
 };
 
 const collatorZh = new Intl.Collator("zh-Hant");
 const collatorEn = new Intl.Collator("en");
+
+function isMobileViewport() {
+  return window.innerWidth <= 820;
+}
 
 function init() {
   applyTheme();
@@ -453,8 +616,14 @@ function applyLanguage() {
     button.classList.toggle("active", active);
     button.setAttribute("aria-pressed", String(active));
   });
+  if (els.stripWrapToggle) {
+    els.stripWrapToggle.textContent = state.stripWrapped ? t("collapseCountries") : t("expandCountries");
+  }
   renderFilters();
   renderMetrics();
+  if (state.theaterOpen) {
+    renderTheater();
+  }
 }
 
 function renderMetrics() {
@@ -474,9 +643,6 @@ function metric(value, label) {
 }
 
 function renderFilters() {
-  const currentRegion = state.region;
-  const currentSource = state.source;
-  const currentSort = state.sortBy;
   const collator = activeCollator();
   const regions = ["all", ...new Set(jurisdictions.map((item) => item.region))].sort((a, b) => {
     if (a === "all") return -1;
@@ -485,15 +651,27 @@ function renderFilters() {
   });
 
   els.regionFilter.innerHTML = regions
-    .map((region) => `<option value="${escapeAttr(region)}">${escapeHtml(region === "all" ? t("all") : regionLabel(region))}</option>`)
+    .map((region) => `<option value="${escapeAttr(region)}">${escapeHtml(region === "all" ? t("allRegions") : regionLabel(region))}</option>`)
     .join("");
+
+  els.statusFilter.innerHTML = [
+    ["all", t("statusAll")],
+    ["common", t("statusCommon")],
+    ["circulating", t("statusCirculating")],
+    ["uncommon", t("statusUncommon")],
+    ["demonetized", t("statusDemonetized")]
+  ]
+    .map(([value, label]) => `<option value="${escapeAttr(value)}">${escapeHtml(label)}</option>`)
+    .join("");
+
   els.sourceFilter.innerHTML = [
-    ["all", t("all")],
+    ["all", t("allSources")],
     ["official", t("officialSource")],
     ["secondary", t("secondarySource")]
   ]
     .map(([value, label]) => `<option value="${escapeAttr(value)}">${escapeHtml(label)}</option>`)
     .join("");
+
   els.sortBy.innerHTML = [
     ["country", t("sortCountry")],
     ["value", t("sortValue")],
@@ -502,24 +680,110 @@ function renderFilters() {
     .map(([value, label]) => `<option value="${escapeAttr(value)}">${escapeHtml(label)}</option>`)
     .join("");
 
-  els.regionFilter.value = currentRegion;
-  els.sourceFilter.value = currentSource;
-  els.sortBy.value = currentSort;
+  els.regionFilter.value = state.region;
+  els.statusFilter.value = state.statusGroup;
+  els.sourceFilter.value = state.source;
+  els.sortBy.value = state.sortBy;
+}
+
+function matchStatusGroup(status, group) {
+  if (group === "all") return true;
+  const text = String(status || "");
+  if (group === "demonetized") return text.includes("已退出");
+  if (group === "common") return text.includes("常見");
+  if (group === "uncommon") return text.includes("少見") || text.includes("罕用") || text.includes("低面額");
+  if (group === "circulating") return text.includes("流通中") && !text.includes("低面額") && !text.includes("罕用");
+  return true;
+}
+
+function syncSearchInputs(rawValue) {
+  if (els.searchBox && els.searchBox.value !== rawValue) els.searchBox.value = rawValue;
+  if (els.mobileSearchBox && els.mobileSearchBox.value !== rawValue) els.mobileSearchBox.value = rawValue;
+  const query = normalizeText(rawValue);
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    state.search = query;
+    render();
+  }, 140);
+}
+
+function openFilterDrawer() {
+  els.filterDrawer.classList.remove("hidden");
+  els.filterBackdrop.classList.remove("hidden");
+  els.filterToggle.setAttribute("aria-expanded", "true");
+  els.mobileFilterToggle.setAttribute("aria-expanded", "true");
+  els.closeFilterDrawer.focus();
+}
+
+function closeFilterDrawer() {
+  els.filterDrawer.classList.add("hidden");
+  els.filterBackdrop.classList.add("hidden");
+  els.filterToggle.setAttribute("aria-expanded", "false");
+  els.mobileFilterToggle.setAttribute("aria-expanded", "false");
+}
+
+function resetAllFilters() {
+  clearTimeout(searchTimer);
+  state.search = "";
+  state.region = "all";
+  state.statusGroup = "all";
+  state.source = "all";
+  state.sortBy = "country";
+  state.country = "all";
+  state.flippedCoins.clear();
+  if (els.searchBox) els.searchBox.value = "";
+  if (els.mobileSearchBox) els.mobileSearchBox.value = "";
+  renderFilters();
+  render();
+}
+
+function syncFaceButtons() {
+  els.faceButtons.forEach((btn) => {
+    const active = btn.dataset.face === state.faceMode;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", String(active));
+  });
+}
+
+function syncViewButtons() {
+  els.viewButtons.forEach((btn) => {
+    const active = btn.dataset.view === state.view;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-selected", String(active));
+  });
+  const showFace = state.view === "gallery";
+  els.desktopFaceToggle.classList.toggle("hidden", !showFace);
+  els.mobileFaceToggle.classList.toggle("hidden", !showFace);
+  els.galleryHint.classList.toggle("hidden", !showFace);
 }
 
 function bindEvents() {
-  els.searchBox.addEventListener("input", (event) => {
-    const query = normalizeText(event.target.value);
-    clearTimeout(searchTimer);
-    searchTimer = setTimeout(() => {
-      state.search = query;
-      render();
-    }, 150);
+  els.searchBox.addEventListener("input", (event) => syncSearchInputs(event.target.value));
+  els.mobileSearchBox.addEventListener("input", (event) => syncSearchInputs(event.target.value));
+
+  els.mobileSearchToggle.addEventListener("click", () => {
+    const willOpen = els.mobileSearchBar.classList.contains("hidden");
+    els.mobileSearchBar.classList.toggle("hidden", !willOpen);
+    els.mobileSearchToggle.setAttribute("aria-expanded", String(willOpen));
+    if (willOpen) {
+      els.mobileSearchBox.focus();
+    }
   });
+
+  els.filterToggle.addEventListener("click", openFilterDrawer);
+  els.mobileFilterToggle.addEventListener("click", openFilterDrawer);
+  els.closeFilterDrawer.addEventListener("click", closeFilterDrawer);
+  els.applyFilterDrawer.addEventListener("click", closeFilterDrawer);
+  els.filterBackdrop.addEventListener("click", closeFilterDrawer);
 
   els.regionFilter.addEventListener("change", (event) => {
     state.region = event.target.value;
     state.country = "all";
+    render();
+  });
+
+  els.statusFilter.addEventListener("change", (event) => {
+    state.statusGroup = event.target.value;
     render();
   });
 
@@ -534,16 +798,23 @@ function bindEvents() {
     render();
   });
 
-  document.querySelectorAll("[data-view]").forEach((button) => {
+  els.viewButtons.forEach((button) => {
     button.addEventListener("click", () => {
       state.view = button.dataset.view;
-      document.querySelectorAll("[data-view]").forEach((item) => {
-        const active = item === button;
-        item.classList.toggle("active", active);
-        item.setAttribute("aria-selected", String(active));
-      });
+      syncViewButtons();
       renderActiveView(lastFilteredRows);
       switchView();
+    });
+  });
+
+  els.faceButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      state.faceMode = button.dataset.face;
+      state.flippedCoins.clear();
+      syncFaceButtons();
+      if (state.view === "gallery") {
+        renderGallery(lastFilteredRows);
+      }
     });
   });
 
@@ -556,20 +827,11 @@ function bindEvents() {
     });
   });
 
-  els.resetFilters.addEventListener("click", () => {
-    clearTimeout(searchTimer);
-    state.search = "";
-    state.region = "all";
-    state.source = "all";
-    state.sortBy = "country";
-    state.country = "all";
-    state.selectedId = null;
-    els.searchBox.value = "";
-    applyLanguage();
-    render();
-  });
+  els.resetFilters.addEventListener("click", resetAllFilters);
+  els.inlineResetBtn.addEventListener("click", resetAllFilters);
 
   els.exportCsv.addEventListener("click", () => exportCsv(getFilteredRows()));
+  els.mobileExportCsv.addEventListener("click", () => exportCsv(getFilteredRows()));
 
   if (els.themeToggle) {
     els.themeToggle.addEventListener("click", () => {
@@ -578,6 +840,137 @@ function bindEvents() {
       applyTheme();
     });
   }
+
+  // Country strip arrows & wrap toggle
+  els.stripPrev.addEventListener("click", () => {
+    els.countryStrip.scrollBy({ left: -320, behavior: "smooth" });
+  });
+  els.stripNext.addEventListener("click", () => {
+    els.countryStrip.scrollBy({ left: 320, behavior: "smooth" });
+  });
+  els.stripWrapToggle.addEventListener("click", () => {
+    state.stripWrapped = !state.stripWrapped;
+    els.countryStrip.classList.toggle("is-wrapped", state.stripWrapped);
+    els.stripWrapToggle.setAttribute("aria-pressed", String(state.stripWrapped));
+    els.stripWrapToggle.textContent = state.stripWrapped ? t("collapseCountries") : t("expandCountries");
+    els.stripPrev.classList.toggle("hidden", state.stripWrapped);
+    els.stripNext.classList.toggle("hidden", state.stripWrapped);
+  });
+
+  // Theater controls
+  els.theaterClose.addEventListener("click", closeTheater);
+  els.theaterPrev.addEventListener("click", () => navigateTheater(-1));
+  els.theaterNext.addEventListener("click", () => navigateTheater(1));
+  els.theaterInfoBtn.addEventListener("click", toggleTheaterInfo);
+  els.theaterInfoClose.addEventListener("click", () => setTheaterInfo(false));
+  els.theaterCompareBtn.addEventListener("click", toggleCompareMode);
+
+  els.theaterModeToggle.querySelectorAll("[data-theater-mode]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.compareMode = false;
+      state.theaterMode = btn.dataset.theaterMode;
+      renderTheater();
+    });
+  });
+
+  els.theaterMobileFaceToggle.querySelectorAll("[data-mobile-stage]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.compareMode = false;
+      state.theaterMobileStage = btn.dataset.mobileStage;
+      renderTheater();
+    });
+  });
+
+  // Touch swipe inside Theater stage
+  els.theaterStageArea.addEventListener(
+    "touchstart",
+    (event) => {
+      if (event.touches.length !== 1) return;
+      touchStartX = event.touches[0].clientX;
+      touchStartY = event.touches[0].clientY;
+    },
+    { passive: true }
+  );
+
+  els.theaterStageArea.addEventListener(
+    "touchend",
+    (event) => {
+      if (touchStartX === null || touchStartY === null) return;
+      const touch = event.changedTouches[0];
+      const dx = touch.clientX - touchStartX;
+      const dy = touch.clientY - touchStartY;
+      touchStartX = null;
+      touchStartY = null;
+      if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        navigateTheater(dx < 0 ? 1 : -1);
+      }
+    },
+    { passive: true }
+  );
+
+  // Global keyboard shortcuts
+  document.addEventListener("keydown", (event) => {
+    const tag = document.activeElement?.tagName;
+    const isTyping = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+
+    if (event.key === "Escape") {
+      if (!els.filterDrawer.classList.contains("hidden")) {
+        event.preventDefault();
+        closeFilterDrawer();
+        return;
+      }
+      if (state.theaterOpen) {
+        event.preventDefault();
+        if (state.theaterInfoOpen && isMobileViewport()) {
+          setTheaterInfo(false);
+        } else {
+          closeTheater();
+        }
+      }
+      return;
+    }
+
+    if (!state.theaterOpen || isTyping) return;
+
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      navigateTheater(-1);
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      navigateTheater(1);
+    } else if (event.key === " ") {
+      event.preventDefault();
+      handleTheaterSpaceToggle();
+    } else if (event.key === "i" || event.key === "I") {
+      event.preventDefault();
+      toggleTheaterInfo();
+    } else if (event.key === "c" || event.key === "C") {
+      event.preventDefault();
+      toggleCompareMode();
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    if (state.theaterOpen) {
+      renderTheaterStage();
+    }
+  });
+}
+
+function updateFilterIndicators() {
+  let activeCount = 0;
+  if (state.region !== "all") activeCount += 1;
+  if (state.statusGroup !== "all") activeCount += 1;
+  if (state.source !== "all") activeCount += 1;
+  if (state.sortBy !== "country") activeCount += 1;
+
+  els.filterCountBadge.textContent = String(activeCount);
+  els.filterCountBadge.classList.toggle("hidden", activeCount === 0);
+  els.filterToggle.classList.toggle("has-active", activeCount > 0);
+  els.mobileFilterDot.classList.toggle("hidden", activeCount === 0);
+
+  const anyResettable = activeCount > 0 || state.country !== "all" || Boolean(state.search);
+  els.inlineResetBtn.classList.toggle("hidden", !anyResettable);
 }
 
 function resolveSelectedId(filteredRows) {
@@ -585,14 +978,14 @@ function resolveSelectedId(filteredRows) {
     state.selectedId = null;
     return;
   }
-  if (!filteredRows.some((row) => row.id === state.selectedId)) {
-    state.selectedId = filteredRows[0].id;
+  if (state.selectedId && !filteredRows.some((row) => row.id === state.selectedId)) {
+    state.selectedId = state.theaterOpen ? filteredRows[0].id : null;
   }
 }
 
 function renderActiveView(filteredRows) {
-  if (state.view === "cards") {
-    renderCards(filteredRows);
+  if (state.view === "gallery") {
+    renderGallery(filteredRows);
   } else if (state.view === "table") {
     renderTable(filteredRows);
   } else if (state.view === "scale") {
@@ -606,11 +999,20 @@ function render() {
   const filteredRows = getFilteredRows();
   resolveSelectedId(filteredRows);
   lastFilteredRows = filteredRows;
-  renderCountryList();
+  updateFilterIndicators();
+  syncViewButtons();
+  syncFaceButtons();
+  renderCountryStrip();
   renderResultHeader(filteredRows);
   renderActiveView(filteredRows);
-  renderDetail(filteredRows);
   switchView();
+  if (state.theaterOpen) {
+    if (!filteredRows.length) {
+      closeTheater();
+    } else {
+      renderTheater();
+    }
+  }
 }
 
 function getFilteredRows() {
@@ -618,6 +1020,7 @@ function getFilteredRows() {
   const collator = activeCollator();
   let output = rows.filter((row) => {
     if (state.region !== "all" && row.region !== state.region) return false;
+    if (!matchStatusGroup(row.status, state.statusGroup)) return false;
     if (state.source !== "all" && row.sourceStatus !== state.source) return false;
     if (state.country !== "all" && row.jurisdictionId !== state.country) return false;
     if (!text) return true;
@@ -693,40 +1096,42 @@ function extractYear(value) {
   return gregorian ?? Number(matches[0]);
 }
 
-function renderCountryList() {
+function renderCountryStrip() {
   const collator = activeCollator();
   const visibleJurisdictions = jurisdictions
     .filter((item) => state.region === "all" || item.region === state.region)
     .filter((item) => state.source === "all" || item.sourceStatus === state.source)
     .sort((a, b) => collator.compare(countryLabel(a), countryLabel(b)));
 
-  els.countryCount.textContent = callT("visibleCount", visibleJurisdictions.length);
-  const allActive = state.country === "all" ? "active" : "";
   const allCount = rows.filter((row) => {
     if (state.region !== "all" && row.region !== state.region) return false;
     if (state.source !== "all" && row.sourceStatus !== state.source) return false;
+    if (!matchStatusGroup(row.status, state.statusGroup)) return false;
     return true;
   }).length;
 
-  els.countryList.innerHTML = `
-    <button class="country-button ${allActive}" type="button" data-country="all">
-      <span>${escapeHtml(t("all"))}</span><small>${allCount}</small>
+  const allActive = state.country === "all" ? "active" : "";
+
+  els.countryStrip.innerHTML = `
+    <button class="country-chip ${allActive}" type="button" data-country="all" aria-pressed="${state.country === "all"}">
+      <span>${escapeHtml(t("all"))}</span>
+      <span class="chip-count">${allCount}</span>
     </button>
     ${visibleJurisdictions
       .map((item) => {
-        const count = item.coins.length;
-        const active = state.country === item.id ? "active" : "";
+        const count = item.coins.filter((coin) => matchStatusGroup(coin.status, state.statusGroup)).length;
+        const active = state.country === item.id;
         return `
-          <button class="country-button ${active}" type="button" data-country="${escapeAttr(item.id)}">
-            <span>${escapeHtml(countryLabel(item))}<br><small>${escapeHtml(item.code)} · ${escapeHtml(currencyLabel(item))}</small></span>
-            <small>${count}</small>
+          <button class="country-chip ${active ? "active" : ""}" type="button" data-country="${escapeAttr(item.id)}" aria-pressed="${active}">
+            <span>${escapeHtml(countryLabel(item))}</span>
+            <span class="chip-count">${count}</span>
           </button>
         `;
       })
       .join("")}
   `;
 
-  els.countryList.querySelectorAll("[data-country]").forEach((button) => {
+  els.countryStrip.querySelectorAll("[data-country]").forEach((button) => {
     button.addEventListener("click", () => {
       state.country = button.dataset.country;
       state.selectedId = null;
@@ -738,82 +1143,208 @@ function renderCountryList() {
 function renderResultHeader(filteredRows) {
   const jurisdiction = jurisdictions.find((item) => item.id === state.country);
   els.resultTitle.textContent = jurisdiction ? countryLabel(jurisdiction) : t("allCoins");
-  const regions = state.region === "all" ? t("allRegions") : regionLabel(state.region);
-  const source = state.source === "all" ? t("allSources") : sourceStatusLabel(state.source);
-  els.resultSubtitle.textContent = `${regions} · ${source} · ${callT("records", filteredRows.length)}`;
+  const parts = [callT("records", filteredRows.length)];
+  if (state.region !== "all") parts.push(regionLabel(state.region));
+  if (state.source !== "all") parts.push(sourceStatusLabel(state.source));
+  if (state.statusGroup !== "all") {
+    const opt = els.statusFilter.selectedOptions?.[0];
+    if (opt) parts.push(opt.textContent);
+  }
+  if (state.search) parts.push(`"${state.search}"`);
+  els.resultSubtitle.textContent = parts.join(" · ");
 }
 
-function renderCards(filteredRows) {
+/* ==================== Gallery Rendering ==================== */
+function getCoinDisplaySide(row, requestedFace) {
+  const hasObv = Boolean(row.images?.obverse?.url);
+  const hasRev = Boolean(row.images?.reverse?.url);
+  const hasComb = Boolean(row.images?.combined?.url);
+
+  if (!hasObv && hasRev) {
+    return {
+      image: row.images.reverse,
+      actualSide: "reverse",
+      fellBackToCommonRev: requestedFace === "obverse"
+    };
+  }
+  if (requestedFace === "reverse") {
+    if (hasRev) return { image: row.images.reverse, actualSide: "reverse", fellBackToCommonRev: false };
+    if (hasObv) return { image: row.images.obverse, actualSide: "obverse", fellBackToCommonRev: false };
+  } else {
+    if (hasObv) return { image: row.images.obverse, actualSide: "obverse", fellBackToCommonRev: false };
+    if (hasRev) return { image: row.images.reverse, actualSide: "reverse", fellBackToCommonRev: false };
+  }
+  if (hasComb) {
+    return { image: row.images.combined, actualSide: "combined", fellBackToCommonRev: false };
+  }
+  return { image: null, actualSide: "none", fellBackToCommonRev: false };
+}
+
+function effectiveSingleFaceForCard(row) {
+  const flipped = state.flippedCoins.has(row.id);
+  const base = state.faceMode === "reverse" ? "reverse" : "obverse";
+  if (!flipped) return base;
+  return base === "obverse" ? "reverse" : "obverse";
+}
+
+function renderGallery(filteredRows) {
+  const isPairMode = state.faceMode === "both";
+  els.galleryView.classList.toggle("mode-both", isPairMode);
+
   if (!filteredRows.length) {
-    els.cardsView.innerHTML = `<div class="empty-state">${escapeHtml(t("noMatches"))}</div>`;
+    els.galleryView.innerHTML = `<div class="empty-state">${escapeHtml(t("noMatches"))}</div>`;
     return;
   }
 
-  els.cardsView.innerHTML = filteredRows.map((row) => coinCard(row)).join("");
+  els.galleryView.innerHTML = filteredRows.map((row) => galleryCardMarkup(row, isPairMode)).join("");
 
-  els.cardsView.querySelectorAll("[data-id]").forEach((card) => {
-    card.addEventListener("click", () => {
-      state.selectedId = card.dataset.id;
-      renderDetail(filteredRows);
-      els.cardsView.querySelectorAll(".coin-card").forEach((item) => {
-        item.classList.toggle("active", item.dataset.id === state.selectedId);
-      });
+  els.galleryView.querySelectorAll(".gallery-card-open").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      openTheater(btn.dataset.id, btn);
+    });
+  });
+
+  els.galleryView.querySelectorAll(".card-flip-btn").forEach((btn) => {
+    btn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      const id = btn.dataset.flipId;
+      flipSingleGalleryCard(id);
     });
   });
 }
 
-function coinCard(row) {
+function galleryCardMarkup(row, isPairMode) {
   const tone = getTone(row);
   const active = state.selectedId === row.id ? "active" : "";
-  const warning = row.sourceStatus === "secondary" ? `<span class="pill warn">${escapeHtml(t("secondarySource"))}</span>` : "";
+  const canFlip = hasImagePair(row);
+  const isFlipped = state.flippedCoins.has(row.id);
+
+  let stageHtml = "";
+  if (isPairMode) {
+    stageHtml = galleryPairStage(row);
+  } else {
+    const requestedFace = effectiveSingleFaceForCard(row);
+    const display = getCoinDisplaySide(row, requestedFace);
+    stageHtml = gallerySingleStage(row, display, isFlipped);
+  }
+
+  const flipButton =
+    !isPairMode && canFlip
+      ? `<button class="card-flip-btn ${isFlipped ? "is-flipped" : ""}" type="button" data-flip-id="${escapeAttr(row.id)}" title="${escapeAttr(t("flipCoin"))}" aria-label="${escapeAttr(t("flipCoin"))}" aria-pressed="${isFlipped}">↻</button>`
+      : "";
+
   return `
-    <button class="coin-card ${tone} ${active}" type="button" data-id="${escapeAttr(row.id)}">
-      ${cardVisual(row)}
-      <div class="coin-meta">
-        <h3>${escapeHtml(denominationText(row))}</h3>
-        <div class="country-line">${escapeHtml(countryLabel(row))} · ${escapeHtml(currencyLabel(row))}</div>
-        <div class="pill-row">
-          <span class="pill">${escapeHtml(dateRangeText(row))}</span>
-          <span class="pill">${escapeHtml(statusLabel(row.status))}</span>
-          ${sizePill(row)}
-          ${mintYearPill(row)}
-          ${warning}
+    <article class="gallery-card ${tone} ${active}" data-card-id="${escapeAttr(row.id)}">
+      ${flipButton}
+      <button class="gallery-card-open" type="button" data-id="${escapeAttr(row.id)}">
+        <div class="gallery-stage">
+          ${stageHtml}
         </div>
-        <p class="motif">${escapeHtml(obverseText(row))} / ${escapeHtml(reverseText(row))}</p>
-      </div>
-    </button>
+        <div class="gallery-caption">
+          <div class="gallery-caption-top">
+            <h3>${escapeHtml(denominationText(row))}</h3>
+            <span class="gallery-code">${escapeHtml(row.code)}</span>
+          </div>
+          <p class="gallery-sub">${escapeHtml(countryLabel(row))} · ${escapeHtml(dateRangeText(row))}</p>
+        </div>
+      </button>
+    </article>
   `;
 }
 
-function cardVisual(row) {
-  if (hasAnyImage(row)) {
+function gallerySingleStage(row, display, isFlipped) {
+  if (!display.image) {
+    return `<div class="coin-disc-fallback">${shortLabel(denominationText(row))}</div>`;
+  }
+  const croppedClass = display.image.crop ? "is-cropped" : "";
+  const badgeHtml = display.fellBackToCommonRev
+    ? `<span class="common-rev-pill">${escapeHtml(t("commonReversePill"))}</span>`
+    : isFlipped
+      ? `<span class="flipped-side-pill">${escapeHtml(display.actualSide === "reverse" ? t("reverse") : t("obverse"))}</span>`
+      : "";
+  return `
+    <div class="coin-frame ${croppedClass}">
+      ${imageMarkup(display.image, "gallery-coin-img")}
+    </div>
+    ${badgeHtml}
+  `;
+}
+
+function galleryPairStage(row) {
+  if (!hasAnyImage(row)) {
+    return `<div class="coin-disc-fallback">${shortLabel(denominationText(row))}</div>`;
+  }
+  if (!row.images.obverse?.url && row.images.reverse?.url) {
+    const rev = row.images.reverse;
     return `
-      <div class="coin-visual">
-        <div class="coin-photos">
-          ${smallImage(row.images.obverse, t("obverse"))}
-          ${smallImage(row.images.reverse || row.images.combined, row.images.reverse ? t("reverse") : t("imageStatus"))}
+      <div class="pair-side-col">
+        <div class="coin-frame ${rev.crop ? "is-cropped" : ""}">
+          ${imageMarkup(rev, "gallery-coin-img")}
         </div>
+        <span class="pair-side-label">${escapeHtml(t("commonReversePill"))}</span>
       </div>
     `;
   }
+  if (row.images.combined?.url && !row.images.obverse?.url && !row.images.reverse?.url) {
+    const comb = row.images.combined;
+    return `
+      <div class="pair-side-col">
+        <div class="coin-frame ${comb.crop ? "is-cropped" : ""}">
+          ${imageMarkup(comb, "gallery-coin-img")}
+        </div>
+        <span class="pair-side-label">${escapeHtml(t("frontBack"))}</span>
+      </div>
+    `;
+  }
+  const obv = row.images.obverse;
+  const rev = row.images.reverse;
   return `
-    <div class="coin-visual">
-      <div class="coin-face">${shortLabel(denominationText(row))}</div>
-      <div class="coin-face reverse">${shortLabel(row.code)}</div>
+    <div class="pair-side-col">
+      <div class="coin-frame ${obv?.crop ? "is-cropped" : ""}">
+        ${obv ? imageMarkup(obv, "gallery-coin-img") : `<div class="coin-disc-fallback">${shortLabel(denominationText(row))}</div>`}
+      </div>
+      <span class="pair-side-label">${escapeHtml(t("obverse"))}</span>
+    </div>
+    <div class="pair-side-col">
+      <div class="coin-frame ${rev?.crop ? "is-cropped" : ""}">
+        ${rev ? imageMarkup(rev, "gallery-coin-img") : `<div class="coin-disc-fallback">${shortLabel(row.code)}</div>`}
+      </div>
+      <span class="pair-side-label">${escapeHtml(t("reverse"))}</span>
     </div>
   `;
 }
 
-function smallImage(image, label) {
-  if (!image?.url) return "";
-  return `
-    <div class="coin-photo">
-      ${imageMarkup(image, "coin-image-small")}
-      <small>${escapeHtml(label)}</small>
-    </div>
-  `;
+function flipSingleGalleryCard(id) {
+  const row = rowById.get(id);
+  if (!row || !hasImagePair(row)) return;
+  const card = els.galleryView.querySelector(`[data-card-id="${CSS.escape(id)}"]`);
+  if (!card) return;
+
+  if (state.flippedCoins.has(id)) {
+    state.flippedCoins.delete(id);
+  } else {
+    state.flippedCoins.add(id);
+  }
+
+  const isFlipped = state.flippedCoins.has(id);
+  card.classList.add("is-flipping");
+  setTimeout(() => {
+    const stage = card.querySelector(".gallery-stage");
+    const btn = card.querySelector(".card-flip-btn");
+    if (stage) {
+      const requestedFace = effectiveSingleFaceForCard(row);
+      const display = getCoinDisplaySide(row, requestedFace);
+      stage.innerHTML = gallerySingleStage(row, display, isFlipped);
+    }
+    if (btn) {
+      btn.classList.toggle("is-flipped", isFlipped);
+      btn.setAttribute("aria-pressed", String(isFlipped));
+    }
+    card.classList.remove("is-flipping");
+  }, 140);
 }
 
+/* ==================== Table View ==================== */
 function renderTable(filteredRows) {
   if (!filteredRows.length) {
     els.tableView.innerHTML = `<div class="empty-state">${escapeHtml(t("noMatches"))}</div>`;
@@ -842,21 +1373,13 @@ function renderTable(filteredRows) {
     </table>
   `;
 
-  els.tableView.querySelectorAll("tbody tr[data-id]").forEach((row) => {
-    const selectRow = () => {
-      state.selectedId = row.dataset.id;
-      renderDetail(filteredRows);
-      els.tableView.querySelectorAll("tbody tr[data-id]").forEach((item) => {
-        const active = item.dataset.id === state.selectedId;
-        item.classList.toggle("active", active);
-        item.setAttribute("aria-selected", String(active));
-      });
-    };
-    row.addEventListener("click", selectRow);
-    row.addEventListener("keydown", (event) => {
+  els.tableView.querySelectorAll("tbody tr[data-id]").forEach((rowEl) => {
+    const activate = () => openTheater(rowEl.dataset.id, rowEl);
+    rowEl.addEventListener("click", activate);
+    rowEl.addEventListener("keydown", (event) => {
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
-        selectRow();
+        activate();
       }
     });
   });
@@ -864,11 +1387,15 @@ function renderTable(filteredRows) {
 
 function tableRow(row) {
   const active = state.selectedId === row.id;
+  const thumbImg = row.images?.obverse || row.images?.reverse || row.images?.combined;
+  const thumbHtml = thumbImg
+    ? `<span class="table-thumb">${imageMarkup(thumbImg, "table-coin-img")}</span>`
+    : "";
   return `
     <tr class="${active ? "active" : ""}" tabindex="0" aria-selected="${active ? "true" : "false"}" data-id="${escapeAttr(row.id)}">
       <td>${escapeHtml(countryLabel(row))}<br><small>${escapeHtml(row.code)} · ${escapeHtml(regionLabel(row.region))}</small></td>
       <td><strong>${escapeHtml(denominationText(row))}</strong><br><small>${escapeHtml(statusLabel(row.status))}</small></td>
-      <td>${escapeHtml(imageStatusLabel(row))}</td>
+      <td><div class="table-thumb-cell">${thumbHtml}<span>${escapeHtml(imageStatusLabel(row))}</span></div></td>
       <td>${escapeHtml(formatCoinSize(row))}</td>
       <td>${escapeHtml(mintYearLabel(row))}</td>
       <td>${escapeHtml(dateRangeText(row))}<br><small>${escapeHtml(dateSystemLabel(row.dateSystem))}</small></td>
@@ -880,6 +1407,7 @@ function tableRow(row) {
   `;
 }
 
+/* ==================== Scale View (Real Coin Thumbnails) ==================== */
 const SCALE_PX_PER_MM = 4;
 
 function renderScale(filteredRows) {
@@ -898,11 +1426,7 @@ function renderScale(filteredRows) {
 
   els.scaleView.querySelectorAll("[data-id]").forEach((node) => {
     node.addEventListener("click", () => {
-      state.selectedId = node.dataset.id;
-      renderDetail(filteredRows);
-      els.scaleView.querySelectorAll(".scale-coin").forEach((item) => {
-        item.classList.toggle("active", item.dataset.id === state.selectedId);
-      });
+      openTheater(node.dataset.id, node);
     });
   });
 }
@@ -912,14 +1436,18 @@ function scaleCoin(row) {
   const active = state.selectedId === row.id ? "active" : "";
   const px = Math.round(row.specs.diameterMm * SCALE_PX_PER_MM);
   const title = `${countryLabel(row)} ${denominationText(row)}`;
+  const primaryImg = row.images?.obverse || row.images?.reverse || row.images?.combined;
+  const discInner = primaryImg ? imageMarkup(primaryImg, "scale-coin-img") : shortLabel(denominationText(row));
+  const photoClass = primaryImg ? "has-photo" : "";
   return `
     <button class="scale-coin ${tone} ${active}" type="button" data-id="${escapeAttr(row.id)}" title="${escapeAttr(title)}">
-      <span class="scale-disc" style="width:${px}px;height:${px}px;">${shortLabel(denominationText(row))}</span>
-      <span class="scale-caption">${escapeHtml(denominationText(row))}<br><small>${escapeHtml(formatMm(row.specs.diameterMm))}</small></span>
+      <span class="scale-disc ${photoClass}" style="width:${px}px;height:${px}px;">${discInner}</span>
+      <span class="scale-caption"><strong>${escapeHtml(denominationText(row))}</strong><small>${escapeHtml(countryLabel(row))} · ${escapeHtml(formatMm(row.specs.diameterMm))}</small></span>
     </button>
   `;
 }
 
+/* ==================== Sources View ==================== */
 function renderSources() {
   els.sourcesView.innerHTML = data.sources
     .map((source) => {
@@ -942,13 +1470,369 @@ function renderSources() {
     .join("");
 }
 
-function renderDetail(filteredRows) {
-  const selected = filteredRows.find((row) => row.id === state.selectedId) || filteredRows[0];
-  if (!selected) {
-    els.detailPanel.innerHTML = `<div class="detail-empty">${escapeHtml(t("noCoin"))}</div>`;
+/* ==================== Theater + Filmstrip + 2-Coin Compare ==================== */
+function openTheater(coinId, triggerEl) {
+  if (!lastFilteredRows.length) return;
+  lastFocusedBeforeTheater = triggerEl || document.activeElement;
+  state.selectedId = coinId;
+  state.theaterOpen = true;
+  state.compareMode = false;
+  state.compareBaseId = null;
+  state.theaterSingleSide = state.faceMode === "reverse" ? "reverse" : "obverse";
+  state.theaterMobileStage = state.faceMode === "both" ? "pair" : state.faceMode;
+  state.theaterInfoOpen = false;
+
+  els.theaterModal.classList.remove("hidden");
+  document.body.classList.add("modal-open");
+  highlightActiveSelectionInMainView();
+  renderTheater();
+  els.theaterClose.focus();
+}
+
+function closeTheater() {
+  state.theaterOpen = false;
+  state.compareMode = false;
+  state.compareBaseId = null;
+  state.theaterInfoOpen = false;
+  els.theaterModal.classList.add("hidden");
+  document.body.classList.remove("modal-open");
+  if (lastFocusedBeforeTheater && typeof lastFocusedBeforeTheater.focus === "function") {
+    lastFocusedBeforeTheater.focus();
+  }
+}
+
+function highlightActiveSelectionInMainView() {
+  els.galleryView.querySelectorAll(".gallery-card").forEach((card) => {
+    card.classList.toggle("active", card.dataset.cardId === state.selectedId);
+  });
+  els.tableView.querySelectorAll("tbody tr[data-id]").forEach((tr) => {
+    const active = tr.dataset.id === state.selectedId;
+    tr.classList.toggle("active", active);
+    tr.setAttribute("aria-selected", String(active));
+  });
+  els.scaleView.querySelectorAll(".scale-coin").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.id === state.selectedId);
+  });
+}
+
+function getSelectedIndex() {
+  const idx = lastFilteredRows.findIndex((row) => row.id === state.selectedId);
+  return idx >= 0 ? idx : 0;
+}
+
+function navigateTheater(delta) {
+  if (!lastFilteredRows.length) return;
+  const idx = getSelectedIndex();
+  const nextIdx = (idx + delta + lastFilteredRows.length) % lastFilteredRows.length;
+  state.selectedId = lastFilteredRows[nextIdx].id;
+  highlightActiveSelectionInMainView();
+  renderTheater();
+}
+
+function toggleTheaterInfo() {
+  setTheaterInfo(!state.theaterInfoOpen);
+}
+
+function setTheaterInfo(open) {
+  state.theaterInfoOpen = open;
+  els.theaterInfoDrawer.classList.toggle("hidden", !open);
+  els.theaterInfoBtn.setAttribute("aria-pressed", String(open));
+  if (open) {
+    renderTheaterInfoBody();
+  }
+}
+
+function toggleCompareMode() {
+  if (!lastFilteredRows.length) return;
+  if (state.compareMode) {
+    state.compareMode = false;
+    state.compareBaseId = null;
+  } else {
+    state.compareMode = true;
+    state.compareBaseId = state.selectedId;
+    state.compareBaseSide = "obverse";
+    state.compareActiveSide = "obverse";
+    // Auto-select a second coin so 2-coin comparison is immediately visible
+    if (lastFilteredRows.length > 1) {
+      const idx = getSelectedIndex();
+      const nextCoin = lastFilteredRows[(idx + 1) % lastFilteredRows.length];
+      state.selectedId = nextCoin.id;
+    }
+  }
+  renderTheater();
+}
+
+function handleTheaterSpaceToggle() {
+  if (state.compareMode) {
+    state.compareBaseSide = state.compareBaseSide === "obverse" ? "reverse" : "obverse";
+    state.compareActiveSide = state.compareActiveSide === "obverse" ? "reverse" : "obverse";
+    renderTheaterStage();
     return;
   }
-  state.selectedId = selected.id;
+  if (isMobileViewport()) {
+    if (state.theaterMobileStage === "pair") {
+      state.theaterMobileStage = "obverse";
+    } else {
+      state.theaterMobileStage = state.theaterMobileStage === "obverse" ? "reverse" : "obverse";
+    }
+    renderTheater();
+    return;
+  }
+  if (state.theaterMode === "pair") {
+    state.theaterMode = "single";
+    state.theaterSingleSide = "obverse";
+  } else {
+    state.theaterSingleSide = state.theaterSingleSide === "obverse" ? "reverse" : "obverse";
+  }
+  renderTheater();
+}
+
+function renderTheater() {
+  const idx = getSelectedIndex();
+  const coin = lastFilteredRows[idx];
+  if (!coin) return;
+
+  // Header
+  if (state.compareMode && state.compareBaseId && rowById.get(state.compareBaseId)) {
+    const baseCoin = rowById.get(state.compareBaseId);
+    els.theaterTitle.textContent = `${denominationText(baseCoin)}  vs  ${denominationText(coin)}`;
+    els.theaterSubtitle.textContent = `${countryLabel(baseCoin)} (${baseCoin.code}) · ${countryLabel(coin)} (${coin.code})`;
+  } else {
+    els.theaterTitle.textContent = denominationText(coin);
+    els.theaterSubtitle.textContent = `${countryLabel(coin)} · ${currencyLabel(coin)} (${coin.code})`;
+  }
+
+  // Toggle states
+  els.theaterModeToggle.querySelectorAll("[data-theater-mode]").forEach((btn) => {
+    btn.classList.toggle("active", !state.compareMode && btn.dataset.theaterMode === state.theaterMode);
+  });
+  els.theaterMobileFaceToggle.querySelectorAll("[data-mobile-stage]").forEach((btn) => {
+    btn.classList.toggle("active", !state.compareMode && btn.dataset.mobileStage === state.theaterMobileStage);
+  });
+  els.theaterMobileBar.classList.toggle("hidden", state.compareMode);
+
+  els.theaterCompareBtn.setAttribute("aria-pressed", String(state.compareMode));
+  els.theaterCompareBtn.classList.toggle("active", state.compareMode);
+  els.theaterCompareLabel.textContent = state.compareMode ? t("exitCompare") : t("addCompare");
+
+  els.theaterInfoDrawer.classList.toggle("hidden", !state.theaterInfoOpen);
+  els.theaterInfoBtn.setAttribute("aria-pressed", String(state.theaterInfoOpen));
+
+  els.theaterPrev.disabled = lastFilteredRows.length <= 1;
+  els.theaterNext.disabled = lastFilteredRows.length <= 1;
+
+  renderTheaterStage();
+  renderTheaterSpecBar(coin);
+  if (state.theaterInfoOpen) {
+    renderTheaterInfoBody();
+  }
+  renderFilmstrip(idx);
+  preloadNeighborImages(idx);
+}
+
+function renderTheaterStage() {
+  const coin = lastFilteredRows[getSelectedIndex()];
+  if (!coin) return;
+
+  if (state.compareMode) {
+    const baseCoin = rowById.get(state.compareBaseId) || coin;
+    renderCompareStage(baseCoin, coin);
+    return;
+  }
+
+  const mobile = isMobileViewport();
+  const isSingle = mobile ? state.theaterMobileStage !== "pair" : state.theaterMode === "single";
+  const singleFace = mobile ? state.theaterMobileStage : state.theaterSingleSide;
+
+  if (!hasAnyImage(coin)) {
+    els.theaterStage.innerHTML = `<div class="coin-disc-fallback">${shortLabel(denominationText(coin))}</div>`;
+    return;
+  }
+
+  // Special case: eur-common-* (only reverse image, no obverse) -> centered single large image
+  if (!coin.images.obverse?.url && coin.images.reverse?.url) {
+    const rev = coin.images.reverse;
+    els.theaterStage.innerHTML = `
+      <div class="stage-plate">
+        <div class="stage-coin-box is-single ${rev.crop ? "is-cropped" : ""}">
+          ${imageMarkup(rev, "theater-coin-img", true)}
+        </div>
+        <div class="stage-side-caption">
+          <span>${escapeHtml(t("euroCommonReverse"))}</span>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  // Combined-only image
+  if (coin.images.combined?.url && !coin.images.obverse?.url && !coin.images.reverse?.url) {
+    const comb = coin.images.combined;
+    els.theaterStage.innerHTML = `
+      <div class="stage-plate">
+        <div class="stage-coin-box is-single ${comb.crop ? "is-cropped" : ""}">
+          ${imageMarkup(comb, "theater-coin-img", true)}
+        </div>
+        <div class="stage-side-caption"><span>${escapeHtml(t("frontBack"))}</span></div>
+      </div>
+    `;
+    return;
+  }
+
+  if (isSingle) {
+    const display = getCoinDisplaySide(coin, singleFace);
+    const img = display.image;
+    const sideLabel = display.actualSide === "reverse" ? t("reverse") : t("obverse");
+    els.theaterStage.innerHTML = `
+      <div class="stage-plate">
+        <button class="stage-coin-box is-single ${img?.crop ? "is-cropped" : ""}" id="stageSingleFlip" type="button" title="${escapeAttr(t("clickToFlip"))}">
+          ${img ? imageMarkup(img, "theater-coin-img", true) : ""}
+        </button>
+        <div class="stage-side-caption">
+          <span>${escapeHtml(sideLabel)}</span>
+          ${
+            hasImagePair(coin)
+              ? `<button class="stage-flip-pill" id="stageFlipBtn" type="button">↻ ${escapeHtml(t("flipSide"))}</button>`
+              : ""
+          }
+        </div>
+      </div>
+    `;
+    const doFlip = () => {
+      if (!hasImagePair(coin)) return;
+      if (mobile) {
+        state.theaterMobileStage = state.theaterMobileStage === "obverse" ? "reverse" : "obverse";
+      } else {
+        state.theaterSingleSide = state.theaterSingleSide === "obverse" ? "reverse" : "obverse";
+      }
+      renderTheater();
+    };
+    document.getElementById("stageSingleFlip")?.addEventListener("click", doFlip);
+    document.getElementById("stageFlipBtn")?.addEventListener("click", doFlip);
+  } else {
+    const obv = coin.images.obverse;
+    const rev = coin.images.reverse;
+    els.theaterStage.innerHTML = `
+      <div class="stage-pair">
+        <div class="stage-plate">
+          <button class="stage-coin-box ${obv?.crop ? "is-cropped" : ""}" data-zoom-side="obverse" type="button" title="${escapeAttr(t("clickToZoom"))}">
+            ${obv ? imageMarkup(obv, "theater-coin-img", true) : ""}
+          </button>
+          <div class="stage-side-caption"><span>${escapeHtml(t("obverse"))}</span></div>
+        </div>
+        <div class="stage-plate">
+          <button class="stage-coin-box ${rev?.crop ? "is-cropped" : ""}" data-zoom-side="reverse" type="button" title="${escapeAttr(t("clickToZoom"))}">
+            ${rev ? imageMarkup(rev, "theater-coin-img", true) : ""}
+          </button>
+          <div class="stage-side-caption"><span>${escapeHtml(t("reverse"))}</span></div>
+        </div>
+      </div>
+    `;
+    els.theaterStage.querySelectorAll("[data-zoom-side]").forEach((box) => {
+      box.addEventListener("click", () => {
+        const side = box.dataset.zoomSide;
+        if (isMobileViewport()) {
+          state.theaterMobileStage = side;
+        } else {
+          state.theaterMode = "single";
+          state.theaterSingleSide = side;
+        }
+        renderTheater();
+      });
+    });
+  }
+}
+
+function renderCompareStage(coinA, coinB) {
+  const dispA = getCoinDisplaySide(coinA, state.compareBaseSide);
+  const dispB = getCoinDisplaySide(coinB, state.compareActiveSide);
+  const dA = formatMm(coinA.specs?.diameterMm) || t("missingValue");
+  const dB = formatMm(coinB.specs?.diameterMm) || t("missingValue");
+
+  els.theaterStage.innerHTML = `
+    <div class="compare-stage">
+      <div class="compare-banner">
+        <span>⚖ ${escapeHtml(callT("diameterDiff", dA, dB))}</span>
+        <span class="desktop-only">· ${escapeHtml(t("compareHint"))}</span>
+        <button class="stage-flip-pill" id="compareSwapBtn" type="button">⇄ ${escapeHtml(t("swapCompare"))}</button>
+      </div>
+      <div class="compare-grid">
+        <div class="compare-slot">
+          <div class="compare-slot-head">
+            <span class="compare-slot-tag">${escapeHtml(t("comparePinned"))}</span>
+            ${hasImagePair(coinA) ? `<button class="stage-flip-pill" id="flipCompareA" type="button">↻ ${escapeHtml(dispA.actualSide === "reverse" ? t("reverse") : t("obverse"))}</button>` : ""}
+          </div>
+          <div class="stage-coin-box ${dispA.image?.crop ? "is-cropped" : ""}">
+            ${dispA.image ? imageMarkup(dispA.image, "theater-coin-img", true) : `<div class="coin-disc-fallback">${shortLabel(denominationText(coinA))}</div>`}
+          </div>
+          <div class="compare-slot-title">
+            <strong>${escapeHtml(denominationText(coinA))}</strong>
+            <span>${escapeHtml(countryLabel(coinA))} · ${escapeHtml(dateRangeText(coinA))}</span>
+          </div>
+          <div class="compare-slot-specs">${escapeHtml(compactSpecLine(coinA))}</div>
+        </div>
+
+        <div class="compare-slot is-active-slot">
+          <div class="compare-slot-head">
+            <span class="compare-slot-tag">${escapeHtml(t("compareTarget"))}</span>
+            ${hasImagePair(coinB) ? `<button class="stage-flip-pill" id="flipCompareB" type="button">↻ ${escapeHtml(dispB.actualSide === "reverse" ? t("reverse") : t("obverse"))}</button>` : ""}
+          </div>
+          <div class="stage-coin-box ${dispB.image?.crop ? "is-cropped" : ""}">
+            ${dispB.image ? imageMarkup(dispB.image, "theater-coin-img", true) : `<div class="coin-disc-fallback">${shortLabel(denominationText(coinB))}</div>`}
+          </div>
+          <div class="compare-slot-title">
+            <strong>${escapeHtml(denominationText(coinB))}</strong>
+            <span>${escapeHtml(countryLabel(coinB))} · ${escapeHtml(dateRangeText(coinB))}</span>
+          </div>
+          <div class="compare-slot-specs">${escapeHtml(compactSpecLine(coinB))}</div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById("flipCompareA")?.addEventListener("click", () => {
+    state.compareBaseSide = state.compareBaseSide === "obverse" ? "reverse" : "obverse";
+    renderTheaterStage();
+  });
+  document.getElementById("flipCompareB")?.addEventListener("click", () => {
+    state.compareActiveSide = state.compareActiveSide === "obverse" ? "reverse" : "obverse";
+    renderTheaterStage();
+  });
+  document.getElementById("compareSwapBtn")?.addEventListener("click", () => {
+    const prevBase = state.compareBaseId;
+    state.compareBaseId = state.selectedId;
+    state.selectedId = prevBase;
+    renderTheater();
+  });
+}
+
+function compactSpecLine(row) {
+  const parts = [];
+  if (row.specs?.diameterMm) parts.push(formatMm(row.specs.diameterMm));
+  if (row.specs?.weightG) parts.push(formatGram(row.specs.weightG));
+  if (row.material) parts.push(materialLabel(row));
+  return parts.join(" · ") || t("missingValue");
+}
+
+function renderTheaterSpecBar(coin) {
+  const items = [];
+  if (coin.specs?.diameterMm) items.push(`${t("diameter")} ${formatMm(coin.specs.diameterMm)}`);
+  if (coin.specs?.weightG) items.push(formatGram(coin.specs.weightG));
+  if (coin.material) items.push(materialLabel(coin));
+  if (coin.dateRangeOnCoin) items.push(dateRangeText(coin));
+
+  els.theaterSpecBar.innerHTML = items
+    .map((text, index) => `${index > 0 ? '<span class="spec-sep" aria-hidden="true">·</span>' : ""}<span class="spec-chip">${escapeHtml(text)}</span>`)
+    .join("");
+}
+
+function renderTheaterInfoBody() {
+  const selected = lastFilteredRows[getSelectedIndex()];
+  if (!selected) {
+    els.theaterInfoBody.innerHTML = `<p>${escapeHtml(t("noCoin"))}</p>`;
+    return;
+  }
+
   const sourceLinks = selected.sourceIds
     .map((id) => sourceById.get(id))
     .filter(Boolean)
@@ -960,90 +1844,139 @@ function renderDetail(filteredRows) {
     })
     .join("");
 
-  els.detailPanel.innerHTML = `
-    ${detailImages(selected)}
-    <h2>${escapeHtml(denominationText(selected))}</h2>
-    <p class="country-line">${escapeHtml(countryLabel(selected))} · ${escapeHtml(currencyLabel(selected))} · ${escapeHtml(selected.code)}</p>
+  els.theaterInfoBody.innerHTML = `
     <div class="pill-row">
       <span class="pill">${escapeHtml(statusLabel(selected.status))}</span>
       <span class="pill">${escapeHtml(sourceStatusLabel(selected.sourceStatus))}</span>
       <span class="pill">${escapeHtml(imageStatusLabel(selected))}</span>
-      ${sizePill(selected)}
       ${mintYearPill(selected)}
     </div>
-    <h3>${escapeHtml(t("patternAndDate"))}</h3>
-    <div class="detail-list">
-      ${detailRow(t("coinDateRange"), dateRangeText(selected))}
-      ${detailRow(t("dateSystem"), dateSystemLabel(selected.dateSystem))}
-      ${detailRow(t("obverse"), obverseText(selected))}
-      ${detailRow(t("reverse"), reverseText(selected))}
-      ${detailRow(t("material"), materialLabel(selected))}
-      ${detailRow(t("edge"), edgeLabel(selected))}
-    </div>
-    <h3>${escapeHtml(t("specs"))}</h3>
-    <div class="detail-list">
-      ${detailRow(t("diameter"), formatMm(selected.specs?.diameterMm))}
-      ${detailRow(t("weight"), formatGram(selected.specs?.weightG))}
-      ${detailRow(t("thickness"), formatMm(selected.specs?.thicknessMm))}
-      ${detailRow(t("shape"), localSpecText(selected.specs, "shape"))}
-      ${detailRow(t("mintYear"), mintYearLabel(selected))}
-      ${detailRow(t("sourceType"), specSourceLabel(selected.specs))}
-    </div>
-    <h3>${escapeHtml(t("issueData"))}</h3>
-    <div class="detail-list">
-      ${detailRow(t("issuer"), issuerLabel(selected.issuer))}
-      ${detailRow(t("dataNotes"), notesText(selected))}
-    </div>
-    <h3>${escapeHtml(t("sources"))}</h3>
-    <div class="source-links">${sourceLinks}</div>
-  `;
-}
 
-function detailImages(row) {
-  if (!hasAnyImage(row)) {
-    return `<div class="image-missing">${escapeHtml(t("missingImage"))}</div>`;
-  }
-  if (row.images.combined && !row.images.obverse && !row.images.reverse) {
-    return `
-      <div class="detail-images">
-        ${detailImageCard(t("imageStatus"), row.images.combined)}
+    <div>
+      <h4>${escapeHtml(t("patternAndDate"))}</h4>
+      <div class="theater-detail-list">
+        ${theaterDetailRow(t("obverse"), obverseText(selected))}
+        ${theaterDetailRow(t("reverse"), reverseText(selected))}
+        ${theaterDetailRow(t("coinDateRange"), dateRangeText(selected))}
+        ${theaterDetailRow(t("dateSystem"), dateSystemLabel(selected.dateSystem))}
+        ${theaterDetailRow(t("material"), materialLabel(selected))}
+        ${theaterDetailRow(t("edge"), edgeLabel(selected))}
       </div>
-      ${imageCredit(row.images)}
-    `;
-  }
-  return `
-    <div class="detail-images">
-      ${detailImageCard(t("obverse"), row.images.obverse)}
-      ${detailImageCard(t("reverse"), row.images.reverse)}
     </div>
-    ${imageCredit(row.images)}
-  `;
-}
 
-function detailImageCard(label, image) {
-  if (!image?.url) {
-    return `
-      <div class="detail-image-card">
-        <div class="image-missing">${escapeHtml(t("imagePending"))}</div>
-        <strong>${escapeHtml(label)}</strong>
+    <div>
+      <h4>${escapeHtml(t("specs"))}</h4>
+      <div class="theater-detail-list">
+        ${theaterDetailRow(t("diameter"), formatMm(selected.specs?.diameterMm))}
+        ${theaterDetailRow(t("weight"), formatGram(selected.specs?.weightG))}
+        ${theaterDetailRow(t("thickness"), formatMm(selected.specs?.thicknessMm))}
+        ${theaterDetailRow(t("shape"), localSpecText(selected.specs, "shape"))}
+        ${theaterDetailRow(t("mintYear"), mintYearLabel(selected))}
+        ${theaterDetailRow(t("sourceType"), specSourceLabel(selected.specs))}
       </div>
-    `;
-  }
+    </div>
+
+    <div>
+      <h4>${escapeHtml(t("issueData"))}</h4>
+      <div class="theater-detail-list">
+        ${theaterDetailRow(t("issuer"), issuerLabel(selected.issuer))}
+        ${theaterDetailRow(t("dataNotes"), notesText(selected))}
+      </div>
+    </div>
+
+    <div>
+      <h4>${escapeHtml(t("sources"))}</h4>
+      <div class="theater-source-links">${sourceLinks}</div>
+    </div>
+
+    ${selected.images ? theaterImageCredit(selected.images) : ""}
+  `;
+}
+
+function theaterDetailRow(label, value) {
   return `
-    <div class="detail-image-card">
-      ${imageMarkup(image, "coin-image-large")}
-      <strong>${escapeHtml(label)}</strong>
-      <small>${escapeHtml(localImageAlt(image))}</small>
+    <div class="theater-detail-row">
+      <span>${escapeHtml(label)}</span>
+      <p>${escapeHtml(value || t("missingValue"))}</p>
     </div>
   `;
 }
 
-function imageMarkup(image, className) {
+function theaterImageCredit(images) {
+  const safeUrl = safeExternalUrl(images.sourceUrl);
+  const source = safeUrl
+    ? `<a href="${escapeAttr(safeUrl)}" target="_blank" rel="noreferrer">${escapeHtml(images.sourceLabel)}</a>`
+    : escapeHtml(images.sourceLabel || t("imageSource"));
+  const type = images.sourceType ? ` · ${escapeHtml(imageSourceTypeLabel(images.sourceType))}` : "";
+  return `<p class="theater-credit">${escapeHtml(t("imageSource"))}: ${source}${type}<br>${escapeHtml(t("license"))}: ${escapeHtml(images.license || t("missingValue"))}</p>`;
+}
+
+function renderFilmstrip(activeIndex) {
+  els.filmstripPosition.textContent = `${activeIndex + 1} / ${lastFilteredRows.length}`;
+
+  els.theaterFilmstrip.innerHTML = lastFilteredRows
+    .map((row, idx) => {
+      const isActive = idx === activeIndex;
+      const isPinned = state.compareMode && state.compareBaseId === row.id;
+      const thumb = row.images?.obverse || row.images?.reverse || row.images?.combined;
+      const eager = Math.abs(idx - activeIndex) <= 3;
+      return `
+        <button
+          class="film-item ${isActive ? "active" : ""} ${isPinned ? "is-pinned" : ""}"
+          type="button"
+          role="option"
+          aria-selected="${isActive}"
+          data-film-id="${escapeAttr(row.id)}"
+          title="${escapeAttr(`${countryLabel(row)} · ${denominationText(row)}`)}"
+        >
+          <span class="film-thumb">
+            ${thumb ? imageMarkup(thumb, "film-img", eager) : shortLabel(denominationText(row))}
+          </span>
+          <span class="film-label">${escapeHtml(denominationText(row))}</span>
+        </button>
+      `;
+    })
+    .join("");
+
+  els.theaterFilmstrip.querySelectorAll("[data-film-id]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.selectedId = btn.dataset.filmId;
+      highlightActiveSelectionInMainView();
+      renderTheater();
+    });
+  });
+
+  const activeItem = els.theaterFilmstrip.querySelector(".film-item.active");
+  if (activeItem && typeof activeItem.scrollIntoView === "function") {
+    activeItem.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+  }
+}
+
+function preloadNeighborImages(activeIndex) {
+  const total = lastFilteredRows.length;
+  if (total <= 1) return;
+  for (let offset = -3; offset <= 3; offset += 1) {
+    if (offset === 0) continue;
+    const neighbor = lastFilteredRows[(activeIndex + offset + total) % total];
+    if (!neighbor?.images) continue;
+    [neighbor.images.obverse, neighbor.images.reverse].forEach((side) => {
+      if (side?.url && !side.crop) {
+        const pre = new Image();
+        pre.decoding = "async";
+        pre.src = side.url;
+      }
+    });
+  }
+}
+
+/* ==================== Image & Formatting Helpers ==================== */
+function imageMarkup(image, className, eager = false) {
   const alt = localImageAlt(image);
   if (image.crop) {
     return `<span class="coin-image-crop ${escapeAttr(className)}" role="img" aria-label="${escapeAttr(alt)}" style="${cropStyle(image)}"></span>`;
   }
-  return `<img class="${escapeAttr(className)}" src="${escapeAttr(image.url)}" alt="${escapeAttr(alt)}" loading="lazy" referrerpolicy="no-referrer">`;
+  const loadingAttr = eager ? "eager" : "lazy";
+  return `<img class="${escapeAttr(className)}" src="${escapeAttr(image.url)}" alt="${escapeAttr(alt)}" loading="${loadingAttr}" decoding="async" referrerpolicy="no-referrer">`;
 }
 
 function cropStyle(image) {
@@ -1061,29 +1994,6 @@ function cropStyle(image) {
     `background-size: ${(sourceWidth / cropWidth) * 100}% ${(sourceHeight / cropHeight) * 100}%`,
     `background-position: ${positionX}% ${positionY}%`
   ].join(";");
-}
-
-function imageCredit(images) {
-  const safeUrl = safeExternalUrl(images.sourceUrl);
-  const source = safeUrl
-    ? `<a href="${escapeAttr(safeUrl)}" target="_blank" rel="noreferrer">${escapeHtml(images.sourceLabel)}</a>`
-    : escapeHtml(images.sourceLabel || t("imageSource"));
-  const type = images.sourceType ? `<br>${escapeHtml(t("sourceType"))}: ${escapeHtml(imageSourceTypeLabel(images.sourceType))}` : "";
-  return `<p class="image-credit">${escapeHtml(t("imageSource"))}: ${source}${type}<br>${escapeHtml(t("license"))}: ${escapeHtml(images.license || t("missingValue"))}</p>`;
-}
-
-function detailRow(label, value) {
-  return `
-    <div class="detail-row">
-      <span>${escapeHtml(label)}</span>
-      <p>${escapeHtml(value || t("missingValue"))}</p>
-    </div>
-  `;
-}
-
-function sizePill(row) {
-  if (!row.specs?.diameterMm) return "";
-  return `<span class="pill spec">${escapeHtml(formatCoinSize(row))}</span>`;
 }
 
 function mintYearPill(row) {
@@ -1156,7 +2066,7 @@ function formatNumber(value) {
 }
 
 function switchView() {
-  els.cardsView.classList.toggle("hidden", state.view !== "cards");
+  els.galleryView.classList.toggle("hidden", state.view !== "gallery");
   els.tableView.classList.toggle("hidden", state.view !== "table");
   els.scaleView.classList.toggle("hidden", state.view !== "scale");
   els.sourcesView.classList.toggle("hidden", state.view !== "sources");
