@@ -13,7 +13,7 @@ The current project is a browser-only static app. It can be opened directly from
 
 ## 2026-11-27 Update
 
-Current verified scale: **32 jurisdictions (19 official, 13 secondary; 26 named source entries), 205 coins, 205 image entries (197 full obverse+reverse pairs + 8 intentionally reverse-only Euro common-side coins), 384 local image files (0 missing, 0 orphans), ~48MB `assets/coin-images/`, ~46MB `.git`**. Specs (`data/coin-specs.js`) cover 205/205 coins, and English i18n (`data/coins-en.js`) covers 205/205 coins and 32/32 jurisdiction notes.
+Current verified scale: **32 jurisdictions (19 official, 13 secondary; 26 named source entries), 205 coins, 205 image entries (197 full obverse+reverse pairs + 8 intentionally reverse-only Euro common-side coins), 401 local image files (0 missing, 0 orphans, 0 composite crops), ~47MB `assets/coin-images/`, ~46MB `.git`**. Specs (`data/coin-specs.js`) cover 205/205 coins, and English i18n (`data/coins-en.js`) covers 205/205 coins and 32/32 jurisdiction notes.
 
 Work completed on 2026-11-27:
 
@@ -24,12 +24,17 @@ Work completed on 2026-11-27:
    - Fixed selection sync (`resolveSelectedId()` before view render) and table accessibility (`tabindex`, Enter/Space keyboard selection, active row highlighting, `role="tab"` + `aria-selected`).
    - Fixed Iranian Solar Hijri date-range sorting in `extractYear()` so SH years convert to Gregorian equivalents when sorting.
    - Added English `issuerTranslations`, localized CSV export headers/values in EN mode, `safeExternalUrl()` validation, safe `localStorage` wrappers, and dark-mode contrast fixes.
-3. **Gallery + Theater & Filmstrip UI upgrade** (`8f90e2d` + production polish commit):
+3. **Gallery + Theater & Filmstrip UI upgrade** (`8f90e2d`, `8a5a7c0`):
    - Replaced the legacy card + fixed side-panel layout with a gallery-first visual experience: large coin cards, global face switcher (`看正面` / `看反面` / `正反並排`), single-coin 3D flip (`↻`), horizontal country quick-select strip with expand toggle, and a slide-over Filter & Collection Stats drawer.
    - Added the immersive **Theater & Filmstrip** modal with side-by-side / single close-up view, **2-coin Compare** mode, slide-in Info drawer (specs, design descriptions, issuer, sources, license), bottom Filmstrip navigator, and keyboard shortcuts (`←`/`→`, `Space`, `C`, `I`, `Esc`).
    - Upgraded **Scale view** (`比例`) to render real coin thumbnails sized proportionally to `diameterMm`.
    - Added **Mobile UX** (2-column gallery, dedicated mobile face/view strip, mobile theater with touch swipe, zero horizontal overflow at `390×844`).
    - Removed the temporary Proposal C prototype badge/title suffix for production, regenerated compressed reference screenshots (`coin-viewer-screenshot.jpg` and `coin-viewer-mobile.jpg`), and updated docs.
+4. **Local coin image audit fixes** (`906e26c`): fixed obverse/reverse swaps, re-encoded WebP-as-JPG mismatches (0 format-vs-extension mismatches), and corrected metadata inaccuracies.
+5. **23-coin Numista image upgrade & PHP standalone photo migration** *(pending commit)*:
+   - Replaced 16 audited coin image pairs/obverses with verified, compressed (≤512px progressive JPEG) Numista community photos (`jpy-1` #983, `krw-5` #7855, `krw-10` #1654, `inr-0-50` #23187 watermark-free lotus series, `inr-1` #24941 standard circulating ₹1 with synced `coins.js`/`coins-en.js`, `usd-0-05` #50 forward-facing Jefferson, `xcd-0-10` #5712 & `xcd-0-25` #5714 IRB QEII 4th portrait, `aud-0-05`/`0-10`/`0-20`/`0-50` per-denomination silver Charles III obverses paired with clean official RAM reverses, `hkd-5` #1576 & `hkd-0-20` #1584 color-matched `.jpg` pairs, `idr-1000` #102251 with §5 obverse/reverse orientation aligned to `coins.js`, and `try-0-10` #399188 natural brass color).
+   - Replaced all 7 low-res composite-cropped Philippines coins (`php-0-01` through `php-20`, including nonagonal `php-5` and bimetallic `php-20`) with standalone 512px Numista `.jpg` pairs (`#138806`–`#187353`), deleted obsolete `php-0-01-obverse.png` (and 7 obsolete India/HK `.png` files), and removed unused `officialCroppedPair`/`crop` helpers from `data/coin-images.js`.
+   - Total `assets/coin-images/`: **401 files**, **~47MB**, 0 missing, 0 orphans, 0 format mismatches, 0 files >512px, 0 files <240px.
 
 ## 2026-08-25 – 2026-11-26 Update (Historical)
 
@@ -76,9 +81,11 @@ Helper functions added in `data/coin-images.js`: `commonsPdPair` (public-domain)
 
 ## Current Git State
 
-Branch `main` (2026-11-27, ready to push to `origin/main` after final polish commit):
+Branch `main` (2026-11-27):
 
-- *(pending polish commit)* (2026-11-27) `Polish gallery-theater UI for production and update docs & screenshots`
+- *(pending Numista replacement commit)* (2026-11-27) `Replace 23 audited coin images via Numista workflow and upgrade PHP crops to standalone photos`
+- `906e26c` (2026-11-27) `Fix local coin image swaps, WebP-as-JPG encoding, and metadata inaccuracies`
+- `8a5a7c0` (2026-11-27) `Polish gallery-theater UI for production and update docs & screenshots`
 - `8f90e2d` (2026-11-27) `Implement Proposal C: Visual Flip Gallery + Theater & Filmstrip Mode`
 - `832918c` (2026-11-27) `Fix review issues: numista source, metal tones, selection sync, i18n, and dark-mode contrast`
 - `5a13c4f` (2026-11-26) `Update .dockerignore, README.md, and handoff documentation`
@@ -104,8 +111,8 @@ Main app files (all at repo root):
 - `data/coins.js` (32 jurisdictions, 205 coins, Chinese master data + source index)
 - `data/coins-en.js` (English free-text for all 205 coins and 32 jurisdiction notes)
 - `data/coin-specs.js` (dimensions, weight, thickness, shape, mint-year flags — 205/205)
-- `data/coin-images.js` (205 image entries, crop metadata, source/license attribution)
-- `assets/coin-images/` (384 local image files, ~48MB)
+- `data/coin-images.js` (205 image entries, source/license attribution)
+- `assets/coin-images/` (401 local image files, ~47MB)
 - `.gitignore`
 - `.dockerignore` (excludes `.git`, `.gitignore`, `.DS_Store`, `Doc/`, `README.md`, and `.jpg`/`.png` reference screenshots from Zeabur builds)
 - `README.md`
@@ -134,7 +141,7 @@ Documentation folder (`Doc/`):
 - Dark mode toggle with `localStorage` persistence; theming is fully CSS-variable based with verified dark-mode contrast.
 - Coin specs (diameter/weight/thickness/shape/mint-year) in `data/coin-specs.js`, shown in gallery, table, theater spec bar / info drawer, and CSV.
 - Coin image metadata separated into `data/coin-images.js`.
-- Cropped image rendering supported for composite images (CSS background crop via `crop(...)`; currently used by `php-0-01-obverse.png`).
+- Cropped image rendering supported in `app.js` for composite images (0 coins currently use composite crops after migrating `php-*` to standalone photos).
 - All coin images stored locally under `assets/coin-images/`.
 
 ## Current Data Coverage (verified 2026-11-27)
@@ -144,23 +151,23 @@ Documentation folder (`Doc/`):
 - Image entries: **205** (every coin has at least one image)
 - Records with both obverse and reverse images: **197**
 - Records intentionally one-sided (reverse only): **8** (`eur-common-0-01` … `eur-common-2` — Euro common side; national side varies by member state)
-- Local image files in `assets/coin-images/`: **384** (402 total image-side refs across 205 coins minus 18 shared reuses: `php-0-01-obverse.png` referenced 14 times across 7 PHP coins, `aud-obverse-charles.jpg` referenced 6 times across 6 AUD coins; **0 missing files, 0 orphans**)
-- `assets/coin-images/` total size: **~48MB** (keep compressed ≤512px / ≤1024px for composite crops for Zeabur)
+- Local image files in `assets/coin-images/`: **401** (402 total image-side refs across 205 coins minus 1 shared reuse: `aud-obverse-charles.jpg` shared by golden `aud-1` and `aud-2`; **0 missing files, 0 orphans, 0 composite crops**)
+- `assets/coin-images/` total size: **~47MB** (keep compressed ≤512px for Zeabur)
 - `.git` directory size: **~46MB** (after 2026-08-25 `git filter-repo` history slimming)
 - Specs (`data/coin-specs.js`): **205/205**
 - English i18n (`data/coins-en.js`): **205/205** coins, **32/32** jurisdiction notes
 - Data files: `coins.js` (zh), `coins-en.js` (en), `coin-specs.js`, `coin-images.js`
 
-## Image Source Status (verified 2026-11-26)
+## Image Source Status (verified 2026-11-27)
 
 All 31 national/currency series have full obverse+reverse pairs; only **Euro common side** (`euro-common`, 8 coins) is intentionally reverse-only.
 
 `sourceType` distribution across the 205 entries in `data/coin-images.js`:
 
-- `official`: **38** (Taiwan, Philippines, Euro common side, Australia, Switzerland, plus partial Japan/US)
-- `public-domain`: **16** (Brazil, Canada 5/6, partial US/Saint Lucia)
-- `free-license`: **8** (partial Indonesia, India, Mexico)
-- `third-party`: **143** (Numista community photos and Wikipedia/reference images across South Korea, Singapore, Hong Kong, Malaysia, Thailand, UK per-denomination KCIII obverses, Canada `cad-2`, Euro national series, Venezuela, Sweden, Hungary, Iran, Turkey, etc.)
+- `official`: **27** (Taiwan, Euro common side, Australia `$1`/`$2`, Switzerland, plus partial Japan/US)
+- `public-domain`: **13** (Brazil, Canada 5/6, partial US/Saint Lucia)
+- `free-license`: **6** (partial Indonesia, India, Mexico)
+- `third-party`: **159** (Numista community photos and Wikipedia/reference images across South Korea, Singapore, Hong Kong, Malaysia, Philippines, Thailand, Australia 5¢–50¢ KCIII silver obverses, UK per-denomination KCIII obverses, Canada `cad-2`, Euro national series, Venezuela, Sweden, Hungary, Iran, Turkey, etc.)
 
 Notable resolved caveats:
 
@@ -176,20 +183,20 @@ Labeling rule (still applies): non-official images must be marked as `third-part
 Resolved:
 
 1. ✅ Coin size info (diameter/weight/thickness/shape) — in `data/coin-specs.js` (205/205).
-2. ✅ Images downloaded locally to `assets/coin-images/` (384 files, 0 missing, 0 orphans).
+2. ✅ Images downloaded locally to `assets/coin-images/` (401 files, 0 missing, 0 orphans, 0 composite crops).
 3. ✅ Mint-year-visible flags — in `data/coin-specs.js`.
-4. ✅ Taiwan, Singapore, Canada (`cad-2` obverse), Hong Kong (`hkd-0-50`/`hkd-2`/`hkd-5`), and UK per-denomination obverses resolved.
+4. ✅ Taiwan, Singapore, Canada (`cad-2` obverse), Hong Kong (`hkd-*` color-matched complete pairs), Australia (silver per-denomination 5¢–50¢ KCIII obverses), Philippines (7 standalone high-res pairs replacing composite crop), and UK per-denomination obverses resolved.
 5. ✅ Scale view (upgraded to real coin thumbnails), dark mode, and full English i18n (`data/coins-en.js`) implemented.
-6. ✅ Repo & deployment slimming: images compressed (~48MB), PDFs dropped & screenshots converted to JPEG (`70c52f1`), git history slimmed (`0cf12ca`, `.git` ~46MB), `.dockerignore` updated (`5a13c4f`).
+6. ✅ Repo & deployment slimming: images compressed (~47MB), PDFs dropped & screenshots converted to JPEG (`70c52f1`), git history slimmed (`0cf12ca`, `.git` ~46MB), `.dockerignore` updated (`5a13c4f`).
 7. ✅ `#7` code & data review issues (`832918c`, 2026-11-27): added `numista` to `COIN_DATA.sources` (26 sources), fixed `getTone()` metal-color classification, fixed selection sync & table keyboard accessibility, fixed Iranian Solar Hijri year sorting in `extractYear()`, translated Chinese `issuer` strings & localized EN CSV export, updated `meta.scope` to 32 jurisdictions, and improved dark-mode contrast.
-8. ✅ Large-coin UI/UX upgrade (`8f90e2d`, 2026-11-27): Gallery + global face switcher + 3D flip + Theater & Filmstrip modal + 2-coin Compare + Scale real coin thumbnails + Mobile UX.
+8. ✅ Large-coin UI/UX upgrade (`8f90e2d`, `8a5a7c0`, 2026-11-27): Gallery + global face switcher + 3D flip + Theater & Filmstrip modal + 2-coin Compare + Scale real coin thumbnails + Mobile UX.
+9. ✅ Full image & metadata audit (`906e26c` + 23-coin Numista batch replacement, 2026-11-27): resolved obverse/reverse swaps, WebP-as-JPG mismatches, watermarked/mismatched/green-tinted/low-res coin photos, and migrated all 7 `php-*` coins from composite crops to standalone 512px photos.
 
 Still open / optional future improvements:
 
-1. (Optional) Asset quality polish: 7 `php-*` coins cropped from composite `php-0-01-obverse.png` (1024×466) have lower effective crop resolution (75–151px) when enlarged in Theater mode; `usd-0-01`/`usd-1` `.jpg` files are WEBP-encoded internally (browsers decode them fine, but re-encoding or renaming would be cleaner).
-2. (Optional) Verify/refine Singapore (`sgd-*`) reverse descriptions in `data/coins.js` against official MAS wording if desired (currently 5¢ Esplanade, 10¢ public housing, 20¢ Changi Airport, 50¢ Port of Singapore, $1 Merlion & Vanda Miss Joaquim).
-3. (Optional) Upgrade `secondary`-source countries (e.g. Thailand or Euro national series) with official mint/central bank pages where available.
-4. (Optional) Expand to more countries (e.g. China, Vietnam, South Africa — note Mexico and Brazil were already added in `435fac5`), following `Doc/Numista_Image_Workflow.md` and updating all 4 data files + `app.js` lookup maps.
+1. (Optional) Verify/refine Singapore (`sgd-*`) reverse descriptions in `data/coins.js` against official MAS wording if desired (currently 5¢ Esplanade, 10¢ public housing, 20¢ Changi Airport, 50¢ Port of Singapore, $1 Merlion & Vanda Miss Joaquim).
+2. (Optional) Upgrade `secondary`-source countries (e.g. Thailand or Euro national series) with official mint/central bank pages where available.
+3. (Optional) Expand to more countries (e.g. China, Vietnam, South Africa — note Mexico and Brazil were already added in `435fac5`), following `Doc/Numista_Image_Workflow.md` and updating all 4 data files + `app.js` lookup maps.
 
 Historical reference — recommended `coin-specs.js` data structure (already implemented):
 
@@ -218,9 +225,8 @@ Original suggested fields:
 
 Work in small commits to avoid context-window overflow:
 
-1. Optionally replace the 7 composite-cropped `php-*` coin images with individual high-res (≤512px) per-denomination photos for sharper Theater close-ups, and clean up `usd-0-01`/`usd-1` extension/format mismatch.
-2. Optionally verify/refine Singapore reverse descriptions or upgrade secondary-source countries to official sources.
-3. Optionally expand to more countries (one country per small commit; remember to compress images per `Doc/Numista_Image_Workflow.md` §3C and update `coins.js`, `coins-en.js`, `coin-specs.js`, `coin-images.js`, and `app.js` translation maps).
+1. Optionally verify/refine Singapore reverse descriptions or upgrade secondary-source countries to official sources.
+2. Optionally expand to more countries (one country per small commit; remember to compress images per `Doc/Numista_Image_Workflow.md` §3C and update `coins.js`, `coins-en.js`, `coin-specs.js`, `coin-images.js`, and `app.js` translation maps).
 
 ## Verification & Tooling Notes (macOS, verified 2026-11-26)
 

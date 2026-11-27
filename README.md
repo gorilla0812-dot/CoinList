@@ -6,8 +6,8 @@
 
 - **32 個國家／地區／貨幣體系**（19 個官方來源、13 個次級來源）
 - **205 枚**現行流通硬幣版本
-- **384 個本機圖片檔**（`assets/coin-images/`，約 48MB，0 缺檔、0 孤兒檔）：
-  - **197 枚**完整正反面實圖（其中菲律賓共用 1 張合成裁切圖 `php-0-01-obverse.png`，澳洲共用 1 張查爾斯三世正面圖 `aud-obverse-charles.jpg`）
+- **401 個本機圖片檔**（`assets/coin-images/`，約 47MB，0 缺檔、0 孤兒檔）：
+  - **197 枚**完整正反面實圖（其中澳洲 `$1`／`$2` 共用 1 張金色查爾斯三世正面圖 `aud-obverse-charles.jpg`，其餘含菲律賓全系列與澳洲銀色小額幣皆為獨立正反面實圖，已無合成裁切圖）
   - **8 枚**歐元區共同面（`eur-common-0-01` 至 `eur-common-2`），依設計僅收錄共同面反面（國家面隨歐元區各成員國而異）
 - **205 / 205** 枚完整規格資料（直徑、重量、厚度、形狀、鑄造年份標示與年代系統）
 - **205 / 205** 枚與 **32 / 32** 個國家／地區完整中英雙語內容
@@ -56,8 +56,8 @@ python3 -m http.server 8000
 │   ├── coins.js               # 32 國／205 枚硬幣中文主資料與來源清單
 │   ├── coins-en.js            # 英文自由文字（正反面描述、年代區間、各國備註）
 │   ├── coin-specs.js          # 直徑、重量、厚度、形狀與鑄造年份資訊
-│   └── coin-images.js         # 圖片索引、裁切座標與來源／授權中繼資料
-├── assets/coin-images/        # 384 個本機硬幣圖片（~48MB）
+│   └── coin-images.js         # 圖片索引與來源／授權中繼資料
+├── assets/coin-images/        # 401 個本機硬幣圖片（~47MB）
 ├── .dockerignore              # Zeabur 靜態映像檔排除清單
 └── Doc/
     ├── CoinList_Project_Handoff.md   # 專案交接與維護紀錄
@@ -67,7 +67,7 @@ python3 -m http.server 8000
 ## 部署說明（Zeabur）
 
 - 專案部署於 **Zeabur** 靜態服務（`zeabur/caddy-static`），推送至 `main` 分支即自動觸發建置與部署。
-- Zeabur 靜態建置會打包 repo 目錄，`.dockerignore` 已排除 `.git`、`Doc/`、`README.md`、`.DS_Store` 與參考截圖（`.jpg`／`.png`），確保部署映像檔精簡（約 48MB）。
+- Zeabur 靜態建置會打包 repo 目錄，`.dockerignore` 已排除 `.git`、`Doc/`、`README.md`、`.DS_Store` 與參考截圖（`.jpg`／`.png`），確保部署映像檔精簡（約 47MB）。
 - **圖片壓縮規範**：新增或替換硬幣圖片後，務必壓縮至長邊 ≤512px（共用裁切合成圖 ≤1024px），避免未壓縮原圖撐爆 Zeabur 免費方案建置上限（詳細步驟見 `Doc/Numista_Image_Workflow.md` §3C）。
 
 ## 資料與圖片來源口徑

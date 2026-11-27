@@ -97,7 +97,7 @@ window.COIN_IMAGES = {
 
   "jpy-1": referencePair(
     "Numista (community photo)",
-    "https://en.numista.com/5437",
+    "https://en.numista.com/983",
     "assets/coin-images/jpy-1-obverse.jpg",
     "assets/coin-images/jpy-1-reverse.jpg",
     "1 yen",
@@ -159,7 +159,7 @@ window.COIN_IMAGES = {
   ),
   "krw-5": referencePair(
     "Numista (community photo)",
-    "https://en.numista.com/9657",
+    "https://en.numista.com/7855",
     "assets/coin-images/krw-5-obverse.jpg",
     "assets/coin-images/krw-5-reverse.jpg",
     "5 won",
@@ -168,7 +168,7 @@ window.COIN_IMAGES = {
   ),
   "krw-10": referencePair(
     "Numista (community photo)",
-    "https://en.numista.com/978",
+    "https://en.numista.com/1654",
     "assets/coin-images/krw-10-obverse.jpg",
     "assets/coin-images/krw-10-reverse.jpg",
     "10 won",
@@ -203,10 +203,42 @@ window.COIN_IMAGES = {
     "third-party"
   ),
 
-  "aud-0-05": ramPair("Australia 5 cents", "assets/coin-images/aud-0-05-reverse.jpg"),
-  "aud-0-10": ramPair("Australia 10 cents", "assets/coin-images/aud-0-10-reverse.jpg"),
-  "aud-0-20": ramPair("Australia 20 cents", "assets/coin-images/aud-0-20-reverse.jpg"),
-  "aud-0-50": ramPair("Australia 50 cents", "assets/coin-images/aud-0-50-reverse.jpg"),
+  "aud-0-05": referencePair(
+    "Numista (community photo) — obverse / Royal Australian Mint — reverse",
+    "https://en.numista.com/410263",
+    "assets/coin-images/aud-0-05-obverse.jpg",
+    "assets/coin-images/aud-0-05-reverse.jpg",
+    "Australia 5 cents",
+    "Obverse: Third-party community photo from Numista; see source page for photographer credit and licence. Reverse: official Royal Australian Mint design (stored locally)",
+    "third-party"
+  ),
+  "aud-0-10": referencePair(
+    "Numista (community photo) — obverse / Royal Australian Mint — reverse",
+    "https://en.numista.com/416666",
+    "assets/coin-images/aud-0-10-obverse.jpg",
+    "assets/coin-images/aud-0-10-reverse.jpg",
+    "Australia 10 cents",
+    "Obverse: Third-party community photo from Numista; see source page for photographer credit and licence. Reverse: official Royal Australian Mint design (stored locally)",
+    "third-party"
+  ),
+  "aud-0-20": referencePair(
+    "Numista (community photo) — obverse / Royal Australian Mint — reverse",
+    "https://en.numista.com/416669",
+    "assets/coin-images/aud-0-20-obverse.jpg",
+    "assets/coin-images/aud-0-20-reverse.jpg",
+    "Australia 20 cents",
+    "Obverse: Third-party community photo from Numista; see source page for photographer credit and licence. Reverse: official Royal Australian Mint design (stored locally)",
+    "third-party"
+  ),
+  "aud-0-50": referencePair(
+    "Numista (community photo) — obverse / Royal Australian Mint — reverse",
+    "https://en.numista.com/416678",
+    "assets/coin-images/aud-0-50-obverse.jpg",
+    "assets/coin-images/aud-0-50-reverse.jpg",
+    "Australia 50 cents",
+    "Obverse: Third-party community photo from Numista; see source page for photographer credit and licence. Reverse: official Royal Australian Mint design (stored locally)",
+    "third-party"
+  ),
   "aud-1": ramPair("Australia 1 dollar", "assets/coin-images/aud-1-reverse.jpg"),
   "aud-2": ramPair("Australia 2 dollars", "assets/coin-images/aud-2-reverse.jpg"),
 
@@ -382,61 +414,68 @@ window.COIN_IMAGES = {
     "5 francs"
   ),
 
-  "php-0-01": officialCroppedPair(
-    "Bangko Sentral ng Pilipinas",
-    "https://www.bsp.gov.ph/Pages/CoinsAndNotes/Coins/NewGenerationCurrencyCoinSeries.aspx",
-    "assets/coin-images/php-0-01-obverse.png",
-    crop(2048, 932, 1803, 348, 151, 151),
-    crop(2048, 932, 1804, 536, 150, 150),
-    "1 sentimo"
+  "php-0-01": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/138806",
+    "assets/coin-images/php-0-01-obverse.jpg",
+    "assets/coin-images/php-0-01-reverse.jpg",
+    "1 sentimo",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
   ),
-  "php-0-05": officialCroppedPair(
-    "Bangko Sentral ng Pilipinas",
-    "https://www.bsp.gov.ph/Pages/CoinsAndNotes/Coins/NewGenerationCurrencyCoinSeries.aspx",
-    "assets/coin-images/php-0-01-obverse.png",
-    crop(2048, 932, 1631, 337, 163, 163),
-    crop(2048, 932, 1632, 536, 161, 161),
-    "5 sentimo"
+  "php-0-05": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/138809",
+    "assets/coin-images/php-0-05-obverse.jpg",
+    "assets/coin-images/php-0-05-reverse.jpg",
+    "5 sentimo",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
   ),
-  "php-0-25": officialCroppedPair(
-    "Bangko Sentral ng Pilipinas",
-    "https://www.bsp.gov.ph/Pages/CoinsAndNotes/Coins/NewGenerationCurrencyCoinSeries.aspx",
-    "assets/coin-images/php-0-01-obverse.png",
-    crop(2048, 932, 1419, 298, 203, 203),
-    crop(2048, 932, 1418, 534, 204, 204),
-    "25 sentimo"
+  "php-0-25": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/138807",
+    "assets/coin-images/php-0-25-obverse.jpg",
+    "assets/coin-images/php-0-25-reverse.jpg",
+    "25 sentimo",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
   ),
-  "php-1": officialCroppedPair(
-    "Bangko Sentral ng Pilipinas",
-    "https://www.bsp.gov.ph/Pages/CoinsAndNotes/Coins/NewGenerationCurrencyCoinSeries.aspx",
-    "assets/coin-images/php-0-01-obverse.png",
-    crop(2048, 932, 1180, 270, 232, 232),
-    crop(2048, 932, 1180, 532, 233, 233),
-    "1 piso"
+  "php-1": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/138687",
+    "assets/coin-images/php-1-obverse.jpg",
+    "assets/coin-images/php-1-reverse.jpg",
+    "1 piso",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
   ),
-  "php-5": officialCroppedPair(
-    "Bangko Sentral ng Pilipinas",
-    "https://www.bsp.gov.ph/Pages/CoinsAndNotes/Coins/NewGenerationCurrencyCoinSeries.aspx",
-    "assets/coin-images/php-0-01-obverse.png",
-    crop(2048, 932, 646, 252, 251, 251),
-    crop(2048, 932, 646, 532, 251, 251),
-    "5 piso"
+  "php-5": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/187351",
+    "assets/coin-images/php-5-obverse.jpg",
+    "assets/coin-images/php-5-reverse.jpg",
+    "5 piso",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
   ),
-  "php-10": officialCroppedPair(
-    "Bangko Sentral ng Pilipinas",
-    "https://www.bsp.gov.ph/Pages/CoinsAndNotes/Coins/NewGenerationCurrencyCoinSeries.aspx",
-    "assets/coin-images/php-0-01-obverse.png",
-    crop(2048, 932, 371, 230, 274, 274),
-    crop(2048, 932, 371, 530, 273, 273),
-    "10 piso"
+  "php-10": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/138688",
+    "assets/coin-images/php-10-obverse.jpg",
+    "assets/coin-images/php-10-reverse.jpg",
+    "10 piso",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
   ),
-  "php-20": officialCroppedPair(
-    "Bangko Sentral ng Pilipinas",
-    "https://www.bsp.gov.ph/Pages/CoinsAndNotes/Coins/NewGenerationCurrencyCoinSeries.aspx",
-    "assets/coin-images/php-0-01-obverse.png",
-    crop(2048, 932, 62, 201, 303, 303),
-    crop(2048, 932, 63, 530, 302, 302),
-    "20 piso"
+  "php-20": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/187353",
+    "assets/coin-images/php-20-obverse.jpg",
+    "assets/coin-images/php-20-reverse.jpg",
+    "20 piso",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
   ),
 
   "cad-0-05": commonsPdPair(
@@ -494,12 +533,12 @@ window.COIN_IMAGES = {
     "third-party"
   ),
   "hkd-0-20": referencePair(
-    "Numista (obverse) / English Wikipedia (reverse)",
+    "Numista (community photo)",
     "https://en.numista.com/1584",
-    "assets/coin-images/hkd-0-20-obverse.png",
-    "assets/coin-images/hkd-0-20-reverse.png",
+    "assets/coin-images/hkd-0-20-obverse.jpg",
+    "assets/coin-images/hkd-0-20-reverse.jpg",
     "Hong Kong 20 cents",
-    "Obverse: Numista community photo (complete coin). Reverse: English Wikipedia reference image (non-free)",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
     "third-party"
   ),
   "hkd-0-50": referencePair(
@@ -530,12 +569,12 @@ window.COIN_IMAGES = {
     "third-party"
   ),
   "hkd-5": referencePair(
-    "Numista – © Square Root Lolly (obverse) / Wikimedia Commons (reverse)",
+    "Numista (community photo)",
     "https://en.numista.com/1576",
-    "assets/coin-images/hkd-5-obverse.png",
-    "assets/coin-images/hkd-5-reverse.png",
+    "assets/coin-images/hkd-5-obverse.jpg",
+    "assets/coin-images/hkd-5-reverse.jpg",
     "Hong Kong 5 dollars",
-    "Obverse: Numista community photo © Square Root Lolly, complete-coin image. Reverse: CC BY-SA 4.0 (Wikimedia Commons)",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
     "third-party"
   ),
   "hkd-10": referencePair(
@@ -610,12 +649,14 @@ window.COIN_IMAGES = {
     "Third-party community photo from Numista; see source page for photographer credit and licence",
     "third-party"
   ),
-  "idr-1000": commonsFreePair(
-    "Wikimedia Commons / Bank Indonesia",
-    "https://commons.wikimedia.org/wiki/Category:Coins_of_Indonesia",
+  "idr-1000": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/102251",
     "assets/coin-images/idr-1000-obverse.jpg",
     "assets/coin-images/idr-1000-reverse.jpg",
-    "Indonesian 1000 rupiah 2016 series"
+    "Indonesian 1000 rupiah 2016 series",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
   ),
 
   "thb-0-25": referencePair(
@@ -675,19 +716,21 @@ window.COIN_IMAGES = {
 
   "inr-0-50": referencePair(
     "Numista (community photo)",
-    "https://en.numista.com/5698",
-    "assets/coin-images/inr-0-50-obverse.png",
-    "assets/coin-images/inr-0-50-reverse.png",
+    "https://en.numista.com/23187",
+    "assets/coin-images/inr-0-50-obverse.jpg",
+    "assets/coin-images/inr-0-50-reverse.jpg",
     "Indian 50 paise 2011 series",
     "Third-party community photo from Numista; see source page for photographer credit and licence",
     "third-party"
   ),
-  "inr-1": commonsFreePair(
-    "Wikimedia Commons / Government of India",
-    "https://commons.wikimedia.org/wiki/Category:1_Indian_rupee_coins",
-    "assets/coin-images/inr-1-obverse.png",
+  "inr-1": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/24941",
+    "assets/coin-images/inr-1-obverse.jpg",
     "assets/coin-images/inr-1-reverse.jpg",
-    "Indian 1 rupee 2019 series"
+    "Indian 1 rupee",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
   ),
   "inr-2": commonsFreePair(
     "Wikimedia Commons / Government of India",
@@ -798,12 +841,14 @@ window.COIN_IMAGES = {
     "assets/coin-images/usd-0-01-reverse.jpg",
     "Lincoln penny"
   ),
-  "usd-0-05": publicDomainPair(
-    "Wikimedia Commons / U.S. Mint public domain",
-    "https://commons.wikimedia.org/wiki/Category:Jefferson_nickel",
+  "usd-0-05": referencePair(
+    "Numista (community photo)",
+    "https://en.numista.com/50",
     "assets/coin-images/usd-0-05-obverse.jpg",
     "assets/coin-images/usd-0-05-reverse.jpg",
-    "Jefferson nickel"
+    "Jefferson nickel",
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
   ),
   "usd-0-10": publicDomainPair(
     "Wikimedia Commons / U.S. Mint public domain",
@@ -933,22 +978,22 @@ window.COIN_IMAGES = {
     "East Caribbean 1 dollar"
   ),
   "xcd-0-10": referencePair(
-    "Bibliothèque nationale de France / Wikimedia Commons",
-    "https://commons.wikimedia.org/wiki/Category:Coins_of_East_Caribbean_States",
+    "Numista (community photo)",
+    "https://en.numista.com/5712",
     "assets/coin-images/xcd-0-10-obverse.jpg",
     "assets/coin-images/xcd-0-10-reverse.jpg",
     "East Caribbean 10 cents",
-    "Public domain (BnF) reference; obverse shows the earlier QEII portrait (1987 strike), same round shape and Golden Hind reverse as the current coin",
-    "public-domain"
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
   ),
   "xcd-0-25": referencePair(
-    "Bibliothèque nationale de France / Wikimedia Commons",
-    "https://commons.wikimedia.org/wiki/Category:Coins_of_East_Caribbean_States",
+    "Numista (community photo)",
+    "https://en.numista.com/5714",
     "assets/coin-images/xcd-0-25-obverse.jpg",
     "assets/coin-images/xcd-0-25-reverse.jpg",
     "East Caribbean 25 cents",
-    "Public domain (BnF) reference; obverse shows the earlier QEII portrait (1987 strike), same round shape and Golden Hind reverse as the current coin",
-    "public-domain"
+    "Third-party community photo from Numista; see source page for photographer credit and licence",
+    "third-party"
   ),
 
   "vef-0-01": referencePair(
@@ -1678,7 +1723,7 @@ window.COIN_IMAGES = {
   ),
   "try-0-10": referencePair(
     "Numista (community photo)",
-    "https://en.numista.com/6165",
+    "https://en.numista.com/399188",
     "assets/coin-images/try-0-10-obverse.jpg",
     "assets/coin-images/try-0-10-reverse.jpg",
     "Turkey 10 kuruş",
@@ -1751,17 +1796,6 @@ function officialSingle(sourceLabel, sourceUrl, url, label) {
       altEn: `${label} coin design`
     }
   };
-}
-
-function officialCroppedPair(sourceLabel, sourceUrl, imageUrl, obverseCrop, reverseCrop, label) {
-  return officialMixedPair(
-    sourceLabel,
-    sourceUrl,
-    { url: imageUrl, crop: obverseCrop },
-    { url: imageUrl, crop: reverseCrop },
-    label,
-    "Official public reference image; cropped from official composite"
-  );
 }
 
 function officialMixedPair(sourceLabel, sourceUrl, obverse, reverse, label, license = "Official public reference image") {
@@ -1853,8 +1887,4 @@ function imageSide(image, altZh, altEn) {
     altZh,
     altEn
   };
-}
-
-function crop(sourceWidth, sourceHeight, x, y, width, height) {
-  return { sourceWidth, sourceHeight, x, y, width, height };
 }

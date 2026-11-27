@@ -130,7 +130,7 @@ window.COIN_EN = {
 
     // India
     "inr-0-50": { obverse: "Indian state emblem", reverse: "Denomination and year", dateRange: "2011–present series, still circulating" },
-    "inr-1": { obverse: "Indian state emblem with Bharat/India", reverse: "Denomination, rupee symbol and agricultural-grain motif", dateRange: "2019–present (new series)" },
+    "inr-1": { obverse: "Indian state emblem with Bharat/India", reverse: "Denomination, rupee symbol and lotus/agricultural-grain motif (photo shows 2011–2019 circulating lotus series)", dateRange: "2011–present (2011 lotus series and 2019 grain series circulate together)" },
     "inr-2": { obverse: "Indian state emblem with Bharat/India", reverse: "Denomination, rupee symbol and agricultural-grain motif", dateRange: "2019–present (new series)" },
     "inr-5": { obverse: "Indian state emblem with Bharat/India", reverse: "Denomination, rupee symbol and agricultural-grain motif", dateRange: "2019–present (new series)" },
     "inr-10": { obverse: "Indian state emblem with Bharat/India", reverse: "Denomination, rupee symbol and agricultural-grain motif", dateRange: "2019–present (new series; older designs also legal tender)" },

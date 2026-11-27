@@ -1531,10 +1531,10 @@ window.COIN_DATA = {
           "denomination": "₹1",
           "value": 1,
           "status": "流通中",
-          "dateRangeOnCoin": "2019-至今（新版系列）",
+          "dateRangeOnCoin": "2011-至今（2011 蓮花系列與 2019 穀物新版並行流通）",
           "dateSystem": "西元",
           "obverse": "印度國徽與 Bharat/India",
-          "reverse": "面值、盧比符號與農業穀物圖樣",
+          "reverse": "面值、盧比符號與蓮花／穀物圖樣（附圖為 2011–2019 蓮花系列流通版）",
           "material": "不鏽鋼",
           "edge": "平邊"
         },
