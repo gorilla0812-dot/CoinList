@@ -3,6 +3,18 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#11151a" media="(prefers-color-scheme: dark)">
+    <script>
+      try {
+        var s = localStorage.getItem("coinViewerTheme");
+        if (s === "light" || s === "dark") {
+          document.querySelector('meta[name="color-scheme"]').content = s;
+          document.documentElement.setAttribute("data-theme", s);
+        }
+      } catch (e) {}
+    </script>
     <title>現行流通硬幣檢視系統</title>
     <link rel="stylesheet" href="styles.css">
     <script src="data/coins.js" defer></script>
@@ -12,6 +24,7 @@
     <script src="app.js" defer></script>
   </head>
   <body>
+    <a class="skip-link" href="#mainCanvas" data-i18n="skipToMain">跳至主要內容</a>
     <header class="site-header">
       <div class="topbar">
         <div class="brand">
@@ -25,8 +38,10 @@
             <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
             <input
               id="searchBox"
+              name="coinSearch"
               type="search"
-              placeholder="搜尋國家、面值、圖樣、材質..."
+              autocomplete="off"
+              placeholder="搜尋國家、面值、圖樣、材質…"
               data-i18n-placeholder="searchPlaceholder"
               aria-label="搜尋硬幣"
               data-i18n-aria-label="search"
@@ -87,7 +102,7 @@
             <button class="lang-button active" data-lang="zh" type="button">中文</button>
             <button class="lang-button" data-lang="en" type="button">EN</button>
           </div>
-          <button class="icon-button theme-toggle" id="themeToggle" type="button" title="切換深色／淺色模式" data-i18n-title="themeToggleTitle" aria-label="Toggle theme">🌙</button>
+          <button class="icon-button theme-toggle" id="themeToggle" type="button" title="切換深色／淺色模式" data-i18n-title="themeToggleTitle" aria-label="切換深色／淺色模式" data-i18n-aria-label="themeToggleTitle">🌙</button>
           <button class="action-button desktop-only" id="exportCsv" type="button" title="匯出目前篩選結果" data-i18n-title="exportTitle">CSV</button>
         </div>
       </div>
@@ -97,8 +112,10 @@
           <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <input
             id="mobileSearchBox"
+            name="coinSearchMobile"
             type="search"
-            placeholder="搜尋國家、面值、圖樣、材質..."
+            autocomplete="off"
+            placeholder="搜尋國家、面值、圖樣、材質…"
             data-i18n-placeholder="searchPlaceholder"
             aria-label="搜尋硬幣"
             data-i18n-aria-label="search"
@@ -128,7 +145,7 @@
       </div>
     </header>
 
-    <main class="main-canvas">
+    <main class="main-canvas" id="mainCanvas">
       <div class="canvas-bar">
         <div class="canvas-heading">
           <h2 id="resultTitle" data-i18n="allCoins">全部硬幣</h2>
@@ -141,17 +158,23 @@
       </div>
 
       <section id="galleryView" class="gallery-grid" aria-live="polite"></section>
-      <section id="tableView" class="table-wrap hidden"></section>
+      <section
+        id="tableView"
+        class="table-wrap hidden"
+        tabindex="0"
+        role="region"
+        aria-label="硬幣資料表格"
+        data-i18n-aria-label="tableRegionLabel"
+      ></section>
       <section id="scaleView" class="scale-wrap hidden"></section>
       <section id="sourcesView" class="sources-wrap hidden"></section>
     </main>
 
-    <!-- Filter Popover / Slide-over Drawer -->
-    <div class="drawer-backdrop hidden" id="filterBackdrop" aria-hidden="true"></div>
-    <aside class="filter-drawer hidden" id="filterDrawer" role="dialog" aria-modal="true" aria-labelledby="filterDrawerTitle">
+    <!-- Native Modal Filter Drawer -->
+    <dialog class="filter-drawer" id="filterDrawer" closedby="any" aria-labelledby="filterDrawerTitle">
       <div class="drawer-header">
         <h2 id="filterDrawerTitle" data-i18n="filtersAndStats">篩選與資料總覽</h2>
-        <button class="icon-button" id="closeFilterDrawer" type="button" aria-label="關閉" data-i18n-aria-label="close">✕</button>
+        <button class="icon-button" id="closeFilterDrawer" type="button" autofocus aria-label="關閉" data-i18n-aria-label="close">✕</button>
       </div>
       <div class="drawer-body">
         <section class="drawer-section">
@@ -159,19 +182,19 @@
           <div class="drawer-controls">
             <label>
               <span data-i18n="region">地區</span>
-              <select id="regionFilter"></select>
+              <select id="regionFilter" name="regionFilter"></select>
             </label>
             <label>
               <span data-i18n="statusFilterLabel">流通狀態</span>
-              <select id="statusFilter"></select>
+              <select id="statusFilter" name="statusFilter"></select>
             </label>
             <label>
               <span data-i18n="source">來源</span>
-              <select id="sourceFilter"></select>
+              <select id="sourceFilter" name="sourceFilter"></select>
             </label>
             <label>
               <span data-i18n="sort">排序</span>
-              <select id="sortBy"></select>
+              <select id="sortBy" name="sortBy"></select>
             </label>
           </div>
           <div class="drawer-action-row">
@@ -193,19 +216,13 @@
           </div>
         </section>
       </div>
-    </aside>
+    </dialog>
 
-    <!-- Immersive Theater + Filmstrip Modal -->
-    <div
-      class="theater hidden"
-      id="theaterModal"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="theaterTitle"
-    >
+    <!-- Native Modal Immersive Theater + Filmstrip -->
+    <dialog class="theater" id="theaterModal" aria-labelledby="theaterTitle">
       <div class="theater-topbar">
         <div class="theater-left">
-          <button class="theater-btn back-btn" id="theaterClose" type="button">
+          <button class="theater-btn back-btn" id="theaterClose" type="button" autofocus>
             <span aria-hidden="true">←</span>
             <span class="back-label" data-i18n="backToGallery">返回畫廊</span>
           </button>
@@ -268,6 +285,6 @@
         </div>
         <div class="filmstrip" id="theaterFilmstrip" role="listbox" aria-label="硬幣膠捲" data-i18n-aria-label="filmstripLabel"></div>
       </div>
-    </div>
+    </dialog>
   </body>
 </html>

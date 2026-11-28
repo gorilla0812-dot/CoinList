@@ -18,9 +18,20 @@ function writeStorage(key, value) {
   }
 }
 
+function removeStorage(key) {
+  try {
+    localStorage.removeItem(key);
+  } catch {
+    // Ignore storage errors in private or sandboxed browsing modes.
+  }
+}
+
 function validOption(value, allowed, fallback) {
   return allowed.includes(value) ? value : fallback;
 }
+
+const colorSchemeMedia = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+const reducedMotionMedia = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
 
 const state = {
   search: "",
@@ -44,12 +55,11 @@ const state = {
   compareActiveSide: "obverse",
   stripWrapped: false,
   language: validOption(readStorage("coinViewerLanguage"), ["zh", "en"], "zh"),
-  theme: validOption(readStorage("coinViewerTheme"), ["light", "dark"], "light")
+  themeOverride: validOption(readStorage("coinViewerTheme"), ["light", "dark"], null)
 };
 
 let lastFilteredRows = [];
 let searchTimer = null;
-let lastFocusedBeforeTheater = null;
 let touchStartX = null;
 let touchStartY = null;
 
@@ -61,7 +71,10 @@ const translations = {
     resetTitle: "清除所有篩選",
     exportTitle: "匯出目前篩選結果",
     search: "搜尋",
-    searchPlaceholder: "搜尋國家、面值、圖樣、材質...",
+    searchPlaceholder: "搜尋國家、面值、圖樣、材質…",
+    skipToMain: "跳至主要內容",
+    tableRegionLabel: "硬幣資料表格",
+    tableCaption: "現行流通硬幣規格、圖樣與來源資料表",
     filters: "篩選",
     filtersAndStats: "篩選與資料總覽",
     filterOptions: "篩選條件",
@@ -198,7 +211,10 @@ const translations = {
     resetTitle: "Clear all filters",
     exportTitle: "Export current filtered results",
     search: "Search",
-    searchPlaceholder: "Search country, denomination, design, material...",
+    searchPlaceholder: "Search country, denomination, design, material…",
+    skipToMain: "Skip to main content",
+    tableRegionLabel: "Circulating coins data table",
+    tableCaption: "Circulating coin specifications, designs, and sources",
     filters: "Filters",
     filtersAndStats: "Filters & Collection Stats",
     filterOptions: "Filter options",
@@ -507,7 +523,6 @@ const els = {
   filterCountBadge: document.getElementById("filterCountBadge"),
   mobileFilterDot: document.getElementById("mobileFilterDot"),
   filterDrawer: document.getElementById("filterDrawer"),
-  filterBackdrop: document.getElementById("filterBackdrop"),
   closeFilterDrawer: document.getElementById("closeFilterDrawer"),
   applyFilterDrawer: document.getElementById("applyFilterDrawer"),
   regionFilter: document.getElementById("regionFilter"),
@@ -573,15 +588,76 @@ function init() {
   render();
 }
 
+function getSystemScheme() {
+  return colorSchemeMedia?.matches ? "dark" : "light";
+}
+
+function getEffectiveTheme() {
+  return state.themeOverride ?? getSystemScheme();
+}
+
 function applyTheme() {
-  if (state.theme === "dark") {
-    document.documentElement.setAttribute("data-theme", "dark");
+  const meta = document.querySelector('meta[name="color-scheme"]');
+  if (state.themeOverride === "dark" || state.themeOverride === "light") {
+    if (meta) meta.content = state.themeOverride;
+    document.documentElement.setAttribute("data-theme", state.themeOverride);
   } else {
+    if (meta) meta.content = "light dark";
     document.documentElement.removeAttribute("data-theme");
   }
+  const effective = getEffectiveTheme();
+  const themeColorHex = effective === "dark" ? "#11151a" : "#f4f2ec";
+  document.querySelectorAll('meta[name="theme-color"]').forEach((tag) => {
+    if (state.themeOverride) {
+      tag.setAttribute("content", themeColorHex);
+    } else if (tag.media.includes("dark")) {
+      tag.setAttribute("content", "#11151a");
+    } else {
+      tag.setAttribute("content", "#f4f2ec");
+    }
+  });
   if (els.themeToggle) {
-    els.themeToggle.textContent = state.theme === "dark" ? "☀️" : "🌙";
-    els.themeToggle.setAttribute("aria-pressed", String(state.theme === "dark"));
+    els.themeToggle.textContent = effective === "dark" ? "☀️" : "🌙";
+    els.themeToggle.setAttribute("aria-pressed", String(effective === "dark"));
+  }
+}
+
+let supportsDisplayTransition;
+function canTransitionDisplay() {
+  if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+  if (!window.CSS?.supports?.("transition-behavior", "allow-discrete") || !document.body) {
+    return false;
+  }
+  const probe = document.createElement("div");
+  probe.style.cssText = "transition: display 1s allow-discrete !important; display: block;";
+  document.body.appendChild(probe);
+  getComputedStyle(probe).display;
+  probe.style.display = "none";
+  supportsDisplayTransition = getComputedStyle(probe).display === "block";
+  probe.remove();
+  return supportsDisplayTransition;
+}
+
+function supportsTopLayerExit() {
+  return Boolean(window.CSS?.supports?.("overlay", "auto") && canTransitionDisplay());
+}
+
+async function closeTopLayer(dialog) {
+  if (!dialog || !dialog.open || dialog.hasAttribute("data-closing")) return;
+  if (!supportsTopLayerExit()) {
+    dialog.setAttribute("data-closing", "");
+    const animations = typeof dialog.getAnimations === "function" ? dialog.getAnimations({ subtree: true }) : [];
+    if (animations.length > 0) {
+      await Promise.race([
+        Promise.allSettled(animations.map((a) => a.finished)),
+        new Promise((r) => setTimeout(r, 400))
+      ]);
+    }
+    if (!dialog.hasAttribute("data-closing")) return;
+    dialog.removeAttribute("data-closing");
+  }
+  if (dialog.open) {
+    dialog.close();
   }
 }
 
@@ -706,16 +782,19 @@ function syncSearchInputs(rawValue) {
 }
 
 function openFilterDrawer() {
-  els.filterDrawer.classList.remove("hidden");
-  els.filterBackdrop.classList.remove("hidden");
+  if (els.filterDrawer.open) return;
+  els.filterDrawer.removeAttribute("data-closing");
+  els.filterDrawer.showModal();
   els.filterToggle.setAttribute("aria-expanded", "true");
   els.mobileFilterToggle.setAttribute("aria-expanded", "true");
-  els.closeFilterDrawer.focus();
 }
 
 function closeFilterDrawer() {
-  els.filterDrawer.classList.add("hidden");
-  els.filterBackdrop.classList.add("hidden");
+  closeTopLayer(els.filterDrawer);
+}
+
+function onFilterDrawerClosed() {
+  els.filterDrawer.removeAttribute("data-closing");
   els.filterToggle.setAttribute("aria-expanded", "false");
   els.mobileFilterToggle.setAttribute("aria-expanded", "false");
 }
@@ -772,7 +851,37 @@ function bindEvents() {
   els.mobileFilterToggle.addEventListener("click", openFilterDrawer);
   els.closeFilterDrawer.addEventListener("click", closeFilterDrawer);
   els.applyFilterDrawer.addEventListener("click", closeFilterDrawer);
-  els.filterBackdrop.addEventListener("click", closeFilterDrawer);
+
+  els.filterDrawer.addEventListener("close", onFilterDrawerClosed);
+  els.filterDrawer.addEventListener("cancel", (event) => {
+    if (!supportsTopLayerExit() && event.cancelable) {
+      event.preventDefault();
+      closeFilterDrawer();
+    }
+  });
+
+  // Fallback for browsers without <dialog closedby="any"> (e.g. Safari)
+  if (!("closedBy" in HTMLDialogElement.prototype)) {
+    const outsideDialog = (event, dialog) => {
+      const rect = dialog.getBoundingClientRect();
+      return (
+        event.clientX < rect.left ||
+        event.clientX > rect.right ||
+        event.clientY < rect.top ||
+        event.clientY > rect.bottom
+      );
+    };
+    let pressedOutside = false;
+    els.filterDrawer.addEventListener("pointerdown", (event) => {
+      pressedOutside = outsideDialog(event, els.filterDrawer);
+    });
+    els.filterDrawer.addEventListener("pointerup", (event) => {
+      if (pressedOutside && outsideDialog(event, els.filterDrawer)) {
+        closeFilterDrawer();
+      }
+      pressedOutside = false;
+    });
+  }
 
   els.regionFilter.addEventListener("change", (event) => {
     state.region = event.target.value;
@@ -833,11 +942,28 @@ function bindEvents() {
 
   if (els.themeToggle) {
     els.themeToggle.addEventListener("click", () => {
-      state.theme = state.theme === "dark" ? "light" : "dark";
-      writeStorage("coinViewerTheme", state.theme);
+      const target = getEffectiveTheme() === "dark" ? "light" : "dark";
+      if (target === getSystemScheme()) {
+        state.themeOverride = null;
+        removeStorage("coinViewerTheme");
+      } else {
+        state.themeOverride = target;
+        writeStorage("coinViewerTheme", target);
+      }
       applyTheme();
     });
   }
+
+  colorSchemeMedia?.addEventListener("change", () => {
+    applyTheme();
+  });
+
+  window.addEventListener("storage", (event) => {
+    if (event.key === "coinViewerTheme") {
+      state.themeOverride = validOption(event.newValue, ["light", "dark"], null);
+      applyTheme();
+    }
+  });
 
   // Country strip arrows & wrap toggle
   els.stripPrev.addEventListener("click", () => {
@@ -855,8 +981,20 @@ function bindEvents() {
     els.stripNext.classList.toggle("hidden", state.stripWrapped);
   });
 
-  // Theater controls
+  // Theater controls & native dialog lifecycle
   els.theaterClose.addEventListener("click", closeTheater);
+  els.theaterModal.addEventListener("close", onTheaterClosed);
+  els.theaterModal.addEventListener("cancel", (event) => {
+    if (state.theaterInfoOpen && isMobileViewport() && event.cancelable) {
+      event.preventDefault();
+      setTheaterInfo(false);
+      return;
+    }
+    if (!supportsTopLayerExit() && event.cancelable) {
+      event.preventDefault();
+      closeTheater();
+    }
+  });
   els.theaterPrev.addEventListener("click", () => navigateTheater(-1));
   els.theaterNext.addEventListener("click", () => navigateTheater(1));
   els.theaterInfoBtn.addEventListener("click", toggleTheaterInfo);
@@ -906,27 +1044,10 @@ function bindEvents() {
     { passive: true }
   );
 
-  // Global keyboard shortcuts
+  // Theater keyboard shortcuts (Esc is handled natively by <dialog>)
   document.addEventListener("keydown", (event) => {
     const tag = document.activeElement?.tagName;
     const isTyping = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
-
-    if (event.key === "Escape") {
-      if (!els.filterDrawer.classList.contains("hidden")) {
-        event.preventDefault();
-        closeFilterDrawer();
-        return;
-      }
-      if (state.theaterOpen) {
-        event.preventDefault();
-        if (state.theaterInfoOpen && isMobileViewport()) {
-          setTheaterInfo(false);
-        } else {
-          closeTheater();
-        }
-      }
-      return;
-    }
 
     if (!state.theaterOpen || isTyping) return;
 
@@ -1025,7 +1146,7 @@ function getFilteredRows() {
     return searchable(row).includes(text);
   });
 
-  output = [...output].sort((a, b) => {
+  output = output.toSorted((a, b) => {
     if (state.sortBy === "value") {
       return a.code.localeCompare(b.code) || a.value - b.value || collator.compare(countryLabel(a), countryLabel(b));
     }
@@ -1148,7 +1269,7 @@ function renderResultHeader(filteredRows) {
     const opt = els.statusFilter.selectedOptions?.[0];
     if (opt) parts.push(opt.textContent);
   }
-  if (state.search) parts.push(`"${state.search}"`);
+  if (state.search) parts.push(`“${state.search}”`);
   els.resultSubtitle.textContent = parts.join(" · ");
 }
 
@@ -1194,11 +1315,11 @@ function renderGallery(filteredRows) {
     return;
   }
 
-  els.galleryView.innerHTML = filteredRows.map((row) => galleryCardMarkup(row, isPairMode)).join("");
+  els.galleryView.innerHTML = filteredRows.map((row, idx) => galleryCardMarkup(row, isPairMode, idx)).join("");
 
   els.galleryView.querySelectorAll(".gallery-card-open").forEach((btn) => {
     btn.addEventListener("click", () => {
-      openTheater(btn.dataset.id, btn);
+      openTheater(btn.dataset.id);
     });
   });
 
@@ -1211,19 +1332,24 @@ function renderGallery(filteredRows) {
   });
 }
 
-function galleryCardMarkup(row, isPairMode) {
+function galleryCardMarkup(row, isPairMode, idx = 99) {
   const tone = getTone(row);
   const active = state.selectedId === row.id ? "active" : "";
+  const deferred = idx >= 12 ? "is-deferred" : "";
+  const imgOpts = {
+    eager: idx < 6,
+    fetchPriority: idx < 2 ? "high" : ""
+  };
   const canFlip = hasImagePair(row);
   const isFlipped = state.flippedCoins.has(row.id);
 
   let stageHtml = "";
   if (isPairMode) {
-    stageHtml = galleryPairStage(row);
+    stageHtml = galleryPairStage(row, imgOpts);
   } else {
     const requestedFace = effectiveSingleFaceForCard(row);
     const display = getCoinDisplaySide(row, requestedFace);
-    stageHtml = gallerySingleStage(row, display, isFlipped);
+    stageHtml = gallerySingleStage(row, display, isFlipped, imgOpts);
   }
 
   const flipButton =
@@ -1232,7 +1358,7 @@ function galleryCardMarkup(row, isPairMode) {
       : "";
 
   return `
-    <article class="gallery-card ${tone} ${active}" data-card-id="${escapeAttr(row.id)}">
+    <article class="gallery-card ${tone} ${active} ${deferred}" data-card-id="${escapeAttr(row.id)}">
       ${flipButton}
       <button class="gallery-card-open" type="button" data-id="${escapeAttr(row.id)}">
         <div class="gallery-stage">
@@ -1250,25 +1376,24 @@ function galleryCardMarkup(row, isPairMode) {
   `;
 }
 
-function gallerySingleStage(row, display, isFlipped) {
+function gallerySingleStage(row, display, isFlipped, imgOpts = {}) {
   if (!display.image) {
     return `<div class="coin-disc-fallback">${shortLabel(denominationText(row))}</div>`;
   }
-  const croppedClass = display.image.crop ? "is-cropped" : "";
   const badgeHtml = display.fellBackToCommonRev
     ? `<span class="common-rev-pill">${escapeHtml(t("commonReversePill"))}</span>`
     : isFlipped
       ? `<span class="flipped-side-pill">${escapeHtml(display.actualSide === "reverse" ? t("reverse") : t("obverse"))}</span>`
       : "";
   return `
-    <div class="coin-frame ${croppedClass}">
-      ${imageMarkup(display.image, "gallery-coin-img")}
+    <div class="coin-frame">
+      ${imageMarkup(display.image, "gallery-coin-img", imgOpts)}
     </div>
     ${badgeHtml}
   `;
 }
 
-function galleryPairStage(row) {
+function galleryPairStage(row, imgOpts = {}) {
   if (!hasAnyImage(row)) {
     return `<div class="coin-disc-fallback">${shortLabel(denominationText(row))}</div>`;
   }
@@ -1276,8 +1401,8 @@ function galleryPairStage(row) {
     const rev = row.images.reverse;
     return `
       <div class="pair-side-col">
-        <div class="coin-frame ${rev.crop ? "is-cropped" : ""}">
-          ${imageMarkup(rev, "gallery-coin-img")}
+        <div class="coin-frame">
+          ${imageMarkup(rev, "gallery-coin-img", imgOpts)}
         </div>
         <span class="pair-side-label">${escapeHtml(t("commonReversePill"))}</span>
       </div>
@@ -1287,8 +1412,8 @@ function galleryPairStage(row) {
     const comb = row.images.combined;
     return `
       <div class="pair-side-col">
-        <div class="coin-frame ${comb.crop ? "is-cropped" : ""}">
-          ${imageMarkup(comb, "gallery-coin-img")}
+        <div class="coin-frame">
+          ${imageMarkup(comb, "gallery-coin-img", imgOpts)}
         </div>
         <span class="pair-side-label">${escapeHtml(t("frontBack"))}</span>
       </div>
@@ -1296,16 +1421,17 @@ function galleryPairStage(row) {
   }
   const obv = row.images.obverse;
   const rev = row.images.reverse;
+  const revOpts = { eager: imgOpts.eager, fetchPriority: "" };
   return `
     <div class="pair-side-col">
-      <div class="coin-frame ${obv?.crop ? "is-cropped" : ""}">
-        ${obv ? imageMarkup(obv, "gallery-coin-img") : `<div class="coin-disc-fallback">${shortLabel(denominationText(row))}</div>`}
+      <div class="coin-frame">
+        ${obv ? imageMarkup(obv, "gallery-coin-img", imgOpts) : `<div class="coin-disc-fallback">${shortLabel(denominationText(row))}</div>`}
       </div>
       <span class="pair-side-label">${escapeHtml(t("obverse"))}</span>
     </div>
     <div class="pair-side-col">
-      <div class="coin-frame ${rev?.crop ? "is-cropped" : ""}">
-        ${rev ? imageMarkup(rev, "gallery-coin-img") : `<div class="coin-disc-fallback">${shortLabel(row.code)}</div>`}
+      <div class="coin-frame">
+        ${rev ? imageMarkup(rev, "gallery-coin-img", revOpts) : `<div class="coin-disc-fallback">${shortLabel(row.code)}</div>`}
       </div>
       <span class="pair-side-label">${escapeHtml(t("reverse"))}</span>
     </div>
@@ -1325,44 +1451,63 @@ function flipSingleGalleryCard(id) {
   }
 
   const isFlipped = state.flippedCoins.has(id);
-  card.classList.add("is-flipping");
-  setTimeout(() => {
+  const applyFlip = () => {
     const stage = card.querySelector(".gallery-stage");
     const btn = card.querySelector(".card-flip-btn");
     if (stage) {
       const requestedFace = effectiveSingleFaceForCard(row);
       const display = getCoinDisplaySide(row, requestedFace);
-      stage.innerHTML = gallerySingleStage(row, display, isFlipped);
+      stage.innerHTML = gallerySingleStage(row, display, isFlipped, { eager: true });
     }
     if (btn) {
       btn.classList.toggle("is-flipped", isFlipped);
       btn.setAttribute("aria-pressed", String(isFlipped));
     }
     card.classList.remove("is-flipping");
-  }, 140);
+  };
+
+  if (reducedMotionMedia?.matches) {
+    applyFlip();
+    return;
+  }
+  card.classList.add("is-flipping");
+  setTimeout(applyFlip, 140);
 }
 
 /* ==================== Table View ==================== */
+function cssStringLiteral(value) {
+  return `"${String(value ?? "").replaceAll("\\", "\\\\").replaceAll('"', '\\"')}"`;
+}
+
 function renderTable(filteredRows) {
   if (!filteredRows.length) {
     els.tableView.innerHTML = `<div class="empty-state">${escapeHtml(t("noMatches"))}</div>`;
     return;
   }
 
+  const headers = [
+    t("countryRegion"),
+    t("denomination"),
+    t("imageStatus"),
+    t("coinSize"),
+    t("mintYear"),
+    t("dateRange"),
+    t("obverseDesign"),
+    t("reverseDesign"),
+    t("materialEdge"),
+    t("source")
+  ];
+  const labelVars = headers
+    .slice(1)
+    .map((label, i) => `--label-${i + 2}: ${cssStringLiteral(label)}`)
+    .join("; ");
+
   els.tableView.innerHTML = `
-    <table>
+    <table style="${escapeAttr(labelVars)}">
+      <caption class="sr-only">${escapeHtml(t("tableCaption"))}</caption>
       <thead>
         <tr>
-          <th>${escapeHtml(t("countryRegion"))}</th>
-          <th>${escapeHtml(t("denomination"))}</th>
-          <th>${escapeHtml(t("imageStatus"))}</th>
-          <th>${escapeHtml(t("coinSize"))}</th>
-          <th>${escapeHtml(t("mintYear"))}</th>
-          <th>${escapeHtml(t("dateRange"))}</th>
-          <th>${escapeHtml(t("obverseDesign"))}</th>
-          <th>${escapeHtml(t("reverseDesign"))}</th>
-          <th>${escapeHtml(t("materialEdge"))}</th>
-          <th>${escapeHtml(t("source"))}</th>
+          ${headers.map((label) => `<th scope="col">${escapeHtml(label)}</th>`).join("")}
         </tr>
       </thead>
       <tbody>
@@ -1372,7 +1517,7 @@ function renderTable(filteredRows) {
   `;
 
   els.tableView.querySelectorAll("tbody tr[data-id]").forEach((rowEl) => {
-    const activate = () => openTheater(rowEl.dataset.id, rowEl);
+    const activate = () => openTheater(rowEl.dataset.id);
     rowEl.addEventListener("click", activate);
     rowEl.addEventListener("keydown", (event) => {
       if (event.key === "Enter" || event.key === " ") {
@@ -1391,16 +1536,16 @@ function tableRow(row) {
     : "";
   return `
     <tr class="${active ? "active" : ""}" tabindex="0" aria-selected="${active ? "true" : "false"}" data-id="${escapeAttr(row.id)}">
-      <td>${escapeHtml(countryLabel(row))}<br><small>${escapeHtml(row.code)} · ${escapeHtml(regionLabel(row.region))}</small></td>
-      <td><strong>${escapeHtml(denominationText(row))}</strong><br><small>${escapeHtml(statusLabel(row.status))}</small></td>
+      <th scope="row">${escapeHtml(countryLabel(row))}<br><small>${escapeHtml(row.code)} · ${escapeHtml(regionLabel(row.region))}</small></th>
+      <td><div class="table-cell-val"><strong>${escapeHtml(denominationText(row))}</strong><br><small>${escapeHtml(statusLabel(row.status))}</small></div></td>
       <td><div class="table-thumb-cell">${thumbHtml}<span>${escapeHtml(imageStatusLabel(row))}</span></div></td>
-      <td>${escapeHtml(formatCoinSize(row))}</td>
-      <td>${escapeHtml(mintYearLabel(row))}</td>
-      <td>${escapeHtml(dateRangeText(row))}<br><small>${escapeHtml(dateSystemLabel(row.dateSystem))}</small></td>
-      <td>${escapeHtml(obverseText(row))}</td>
-      <td>${escapeHtml(reverseText(row))}</td>
-      <td>${escapeHtml(materialLabel(row))}<br><small>${escapeHtml(edgeLabel(row))}</small></td>
-      <td>${escapeHtml(sourceStatusLabel(row.sourceStatus))}</td>
+      <td><div class="table-cell-val">${escapeHtml(formatCoinSize(row))}</div></td>
+      <td><div class="table-cell-val">${escapeHtml(mintYearLabel(row))}</div></td>
+      <td><div class="table-cell-val">${escapeHtml(dateRangeText(row))}<br><small>${escapeHtml(dateSystemLabel(row.dateSystem))}</small></div></td>
+      <td><div class="table-cell-val">${escapeHtml(obverseText(row))}</div></td>
+      <td><div class="table-cell-val">${escapeHtml(reverseText(row))}</div></td>
+      <td><div class="table-cell-val">${escapeHtml(materialLabel(row))}<br><small>${escapeHtml(edgeLabel(row))}</small></div></td>
+      <td><div class="table-cell-val">${escapeHtml(sourceStatusLabel(row.sourceStatus))}</div></td>
     </tr>
   `;
 }
@@ -1414,7 +1559,7 @@ function renderScale(filteredRows) {
     els.scaleView.innerHTML = `<div class="empty-state">${escapeHtml(t("scaleNoData"))}</div>`;
     return;
   }
-  const ordered = [...scaled].sort((a, b) => a.specs.diameterMm - b.specs.diameterMm);
+  const ordered = scaled.toSorted((a, b) => a.specs.diameterMm - b.specs.diameterMm);
   els.scaleView.innerHTML = `
     <p class="scale-hint">${escapeHtml(t("scaleHint"))}</p>
     <div class="scale-strip">
@@ -1424,7 +1569,7 @@ function renderScale(filteredRows) {
 
   els.scaleView.querySelectorAll("[data-id]").forEach((node) => {
     node.addEventListener("click", () => {
-      openTheater(node.dataset.id, node);
+      openTheater(node.dataset.id);
     });
   });
 }
@@ -1469,9 +1614,8 @@ function renderSources() {
 }
 
 /* ==================== Theater + Filmstrip + 2-Coin Compare ==================== */
-function openTheater(coinId, triggerEl) {
+function openTheater(coinId) {
   if (!lastFilteredRows.length) return;
-  lastFocusedBeforeTheater = triggerEl || document.activeElement;
   state.selectedId = coinId;
   state.theaterOpen = true;
   state.compareMode = false;
@@ -1480,23 +1624,24 @@ function openTheater(coinId, triggerEl) {
   state.theaterMobileStage = state.faceMode === "both" ? "pair" : state.faceMode;
   state.theaterInfoOpen = false;
 
-  els.theaterModal.classList.remove("hidden");
-  document.body.classList.add("modal-open");
+  els.theaterModal.removeAttribute("data-closing");
+  if (!els.theaterModal.open) {
+    els.theaterModal.showModal();
+  }
   highlightActiveSelectionInMainView();
   renderTheater();
-  els.theaterClose.focus();
 }
 
 function closeTheater() {
+  closeTopLayer(els.theaterModal);
+}
+
+function onTheaterClosed() {
+  els.theaterModal.removeAttribute("data-closing");
   state.theaterOpen = false;
   state.compareMode = false;
   state.compareBaseId = null;
   state.theaterInfoOpen = false;
-  els.theaterModal.classList.add("hidden");
-  document.body.classList.remove("modal-open");
-  if (lastFocusedBeforeTheater && typeof lastFocusedBeforeTheater.focus === "function") {
-    lastFocusedBeforeTheater.focus();
-  }
 }
 
 function highlightActiveSelectionInMainView() {
@@ -1652,8 +1797,8 @@ function renderTheaterStage() {
     const rev = coin.images.reverse;
     els.theaterStage.innerHTML = `
       <div class="stage-plate">
-        <div class="stage-coin-box is-single ${rev.crop ? "is-cropped" : ""}">
-          ${imageMarkup(rev, "theater-coin-img", true)}
+        <div class="stage-coin-box is-single">
+          ${imageMarkup(rev, "theater-coin-img", { eager: true, fetchPriority: "high" })}
         </div>
         <div class="stage-side-caption">
           <span>${escapeHtml(t("euroCommonReverse"))}</span>
@@ -1668,8 +1813,8 @@ function renderTheaterStage() {
     const comb = coin.images.combined;
     els.theaterStage.innerHTML = `
       <div class="stage-plate">
-        <div class="stage-coin-box is-single ${comb.crop ? "is-cropped" : ""}">
-          ${imageMarkup(comb, "theater-coin-img", true)}
+        <div class="stage-coin-box is-single">
+          ${imageMarkup(comb, "theater-coin-img", { eager: true, fetchPriority: "high" })}
         </div>
         <div class="stage-side-caption"><span>${escapeHtml(t("frontBack"))}</span></div>
       </div>
@@ -1683,8 +1828,8 @@ function renderTheaterStage() {
     const sideLabel = display.actualSide === "reverse" ? t("reverse") : t("obverse");
     els.theaterStage.innerHTML = `
       <div class="stage-plate">
-        <button class="stage-coin-box is-single ${img?.crop ? "is-cropped" : ""}" id="stageSingleFlip" type="button" title="${escapeAttr(t("clickToFlip"))}">
-          ${img ? imageMarkup(img, "theater-coin-img", true) : ""}
+        <button class="stage-coin-box is-single" id="stageSingleFlip" type="button" title="${escapeAttr(t("clickToFlip"))}">
+          ${img ? imageMarkup(img, "theater-coin-img", { eager: true, fetchPriority: "high" }) : ""}
         </button>
         <div class="stage-side-caption">
           <span>${escapeHtml(sideLabel)}</span>
@@ -1713,14 +1858,14 @@ function renderTheaterStage() {
     els.theaterStage.innerHTML = `
       <div class="stage-pair">
         <div class="stage-plate">
-          <button class="stage-coin-box ${obv?.crop ? "is-cropped" : ""}" data-zoom-side="obverse" type="button" title="${escapeAttr(t("clickToZoom"))}">
-            ${obv ? imageMarkup(obv, "theater-coin-img", true) : ""}
+          <button class="stage-coin-box" data-zoom-side="obverse" type="button" title="${escapeAttr(t("clickToZoom"))}">
+            ${obv ? imageMarkup(obv, "theater-coin-img", { eager: true, fetchPriority: "high" }) : ""}
           </button>
           <div class="stage-side-caption"><span>${escapeHtml(t("obverse"))}</span></div>
         </div>
         <div class="stage-plate">
-          <button class="stage-coin-box ${rev?.crop ? "is-cropped" : ""}" data-zoom-side="reverse" type="button" title="${escapeAttr(t("clickToZoom"))}">
-            ${rev ? imageMarkup(rev, "theater-coin-img", true) : ""}
+          <button class="stage-coin-box" data-zoom-side="reverse" type="button" title="${escapeAttr(t("clickToZoom"))}">
+            ${rev ? imageMarkup(rev, "theater-coin-img", { eager: true }) : ""}
           </button>
           <div class="stage-side-caption"><span>${escapeHtml(t("reverse"))}</span></div>
         </div>
@@ -1760,8 +1905,8 @@ function renderCompareStage(coinA, coinB) {
             <span class="compare-slot-tag">${escapeHtml(t("comparePinned"))}</span>
             ${hasImagePair(coinA) ? `<button class="stage-flip-pill" id="flipCompareA" type="button">↻ ${escapeHtml(dispA.actualSide === "reverse" ? t("reverse") : t("obverse"))}</button>` : ""}
           </div>
-          <div class="stage-coin-box ${dispA.image?.crop ? "is-cropped" : ""}">
-            ${dispA.image ? imageMarkup(dispA.image, "theater-coin-img", true) : `<div class="coin-disc-fallback">${shortLabel(denominationText(coinA))}</div>`}
+          <div class="stage-coin-box">
+            ${dispA.image ? imageMarkup(dispA.image, "theater-coin-img", { eager: true }) : `<div class="coin-disc-fallback">${shortLabel(denominationText(coinA))}</div>`}
           </div>
           <div class="compare-slot-title">
             <strong>${escapeHtml(denominationText(coinA))}</strong>
@@ -1775,8 +1920,8 @@ function renderCompareStage(coinA, coinB) {
             <span class="compare-slot-tag">${escapeHtml(t("compareTarget"))}</span>
             ${hasImagePair(coinB) ? `<button class="stage-flip-pill" id="flipCompareB" type="button">↻ ${escapeHtml(dispB.actualSide === "reverse" ? t("reverse") : t("obverse"))}</button>` : ""}
           </div>
-          <div class="stage-coin-box ${dispB.image?.crop ? "is-cropped" : ""}">
-            ${dispB.image ? imageMarkup(dispB.image, "theater-coin-img", true) : `<div class="coin-disc-fallback">${shortLabel(denominationText(coinB))}</div>`}
+          <div class="stage-coin-box">
+            ${dispB.image ? imageMarkup(dispB.image, "theater-coin-img", { eager: true }) : `<div class="coin-disc-fallback">${shortLabel(denominationText(coinB))}</div>`}
           </div>
           <div class="compare-slot-title">
             <strong>${escapeHtml(denominationText(coinB))}</strong>
@@ -1928,7 +2073,7 @@ function renderFilmstrip(activeIndex) {
           title="${escapeAttr(`${countryLabel(row)} · ${denominationText(row)}`)}"
         >
           <span class="film-thumb">
-            ${thumb ? imageMarkup(thumb, "film-img", eager) : shortLabel(denominationText(row))}
+            ${thumb ? imageMarkup(thumb, "film-img", eager ? { eager: true } : { eager: false, fetchPriority: "low" }) : shortLabel(denominationText(row))}
           </span>
           <span class="film-label">${escapeHtml(denominationText(row))}</span>
         </button>
@@ -1946,7 +2091,11 @@ function renderFilmstrip(activeIndex) {
 
   const activeItem = els.theaterFilmstrip.querySelector(".film-item.active");
   if (activeItem && typeof activeItem.scrollIntoView === "function") {
-    activeItem.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+    activeItem.scrollIntoView({
+      inline: "center",
+      block: "nearest",
+      behavior: reducedMotionMedia?.matches ? "auto" : "smooth"
+    });
   }
 }
 
@@ -1958,7 +2107,7 @@ function preloadNeighborImages(activeIndex) {
     const neighbor = lastFilteredRows[(activeIndex + offset + total) % total];
     if (!neighbor?.images) continue;
     [neighbor.images.obverse, neighbor.images.reverse].forEach((side) => {
-      if (side?.url && !side.crop) {
+      if (side?.url) {
         const pre = new Image();
         pre.decoding = "async";
         pre.src = side.url;
@@ -1968,30 +2117,17 @@ function preloadNeighborImages(activeIndex) {
 }
 
 /* ==================== Image & Formatting Helpers ==================== */
-function imageMarkup(image, className, eager = false) {
+function imageMarkup(image, className, options = {}) {
+  const opts = typeof options === "boolean" ? { eager: options } : options || {};
   const alt = localImageAlt(image);
-  if (image.crop) {
-    return `<span class="coin-image-crop ${escapeAttr(className)}" role="img" aria-label="${escapeAttr(alt)}" style="${cropStyle(image)}"></span>`;
-  }
-  const loadingAttr = eager ? "eager" : "lazy";
-  return `<img class="${escapeAttr(className)}" src="${escapeAttr(image.url)}" alt="${escapeAttr(alt)}" loading="${loadingAttr}" decoding="async" referrerpolicy="no-referrer">`;
-}
-
-function cropStyle(image) {
-  const { crop } = image;
-  const sourceWidth = Number(crop.sourceWidth) || 1;
-  const sourceHeight = Number(crop.sourceHeight) || 1;
-  const cropWidth = Number(crop.width) || sourceWidth;
-  const cropHeight = Number(crop.height) || sourceHeight;
-  const x = Number(crop.x) || 0;
-  const y = Number(crop.y) || 0;
-  const positionX = cropWidth >= sourceWidth ? 50 : (x / (sourceWidth - cropWidth)) * 100;
-  const positionY = cropHeight >= sourceHeight ? 50 : (y / (sourceHeight - cropHeight)) * 100;
-  return [
-    `background-image: url('${cssUrl(image.url)}')`,
-    `background-size: ${(sourceWidth / cropWidth) * 100}% ${(sourceHeight / cropHeight) * 100}%`,
-    `background-position: ${positionX}% ${positionY}%`
-  ].join(";");
+  const loadingAttr = opts.eager ? "" : ' loading="lazy"';
+  const priorityAttr =
+    opts.fetchPriority === "high" && opts.eager
+      ? ' fetchpriority="high"'
+      : opts.fetchPriority === "low"
+        ? ' fetchpriority="low"'
+        : "";
+  return `<img class="${escapeAttr(className)}" src="${escapeAttr(image.url)}" alt="${escapeAttr(alt)}" width="512" height="512"${loadingAttr}${priorityAttr} decoding="async" referrerpolicy="no-referrer">`;
 }
 
 function mintYearPill(row) {
@@ -2304,15 +2440,6 @@ function escapeHtml(value) {
 
 function escapeAttr(value) {
   return escapeHtml(value);
-}
-
-function cssUrl(value) {
-  return String(value ?? "")
-    .replaceAll("\\", "\\\\")
-    .replaceAll("'", "\\'")
-    .replaceAll(")", "\\)")
-    .replaceAll("\r", "")
-    .replaceAll("\n", "");
 }
 
 function safeExternalUrl(value) {
